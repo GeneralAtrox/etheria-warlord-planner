@@ -42,3 +42,7 @@ Python 3.12 and nothing else is needed.
 
 This is a fan-made tool. It is not made or endorsed by the developers or publishers of Warlords IV. The names of
 the game's spells, units, skills and buildings belong to their owners.
+
+## Licence
+
+The planner code and its own text are under the MIT licence (see `LICENSE`). That does not cover the game itself or its names.
