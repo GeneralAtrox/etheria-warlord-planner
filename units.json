@@ -1,0 +1,1985 @@
+{
+ "source": "Warlords4.exe 1.06 Steam; unit table 0x6c7a70 stride 0x40; level 1 base values, before Gate/level-ups",
+ "mapping": "type = race*6 + slot; slot 5 = hero; race = planner races[].id",
+ "races": {
+  "Knights": {
+   "race_id": 0,
+   "slots": [
+    {
+     "slot": 0,
+     "name": "Swordsman",
+     "type": 0,
+     "combat": 5,
+     "life": 10,
+     "tier": 0,
+     "upkeep": 2,
+     "tags": [
+      "Human",
+      "Good",
+      "Infantry"
+     ],
+     "flier": false,
+     "innate": [
+      {
+       "id": 10,
+       "name": "Deathslayer",
+       "amount": 1
+      }
+     ],
+     "levelup_pref": {
+      "min_level": 3,
+      "skill": "Scouting",
+      "skill_id": 30,
+      "amount": 1
+     },
+     "movement": "unproven per unit (stack movement; see movement_model)",
+     "cost": "unproven",
+     "build_turns": "unproven"
+    },
+    {
+     "slot": 1,
+     "name": "Bowman",
+     "type": 1,
+     "combat": 4,
+     "life": 9,
+     "tier": 1,
+     "upkeep": 4,
+     "tags": [
+      "Human",
+      "Good",
+      "Archer"
+     ],
+     "flier": false,
+     "innate": [
+      {
+       "id": 1,
+       "name": "Archery",
+       "amount": 1
+      }
+     ],
+     "levelup_pref": {
+      "min_level": 2,
+      "skill": "First Strike",
+      "skill_id": 17,
+      "amount": 1
+     },
+     "movement": "unproven per unit (stack movement; see movement_model)",
+     "cost": "unproven",
+     "build_turns": "unproven"
+    },
+    {
+     "slot": 2,
+     "name": "Knight",
+     "type": 2,
+     "combat": 8,
+     "life": 16,
+     "tier": 2,
+     "upkeep": 8,
+     "tags": [
+      "Human",
+      "Good",
+      "Cavalry"
+     ],
+     "flier": false,
+     "innate": [
+      {
+       "id": 32,
+       "name": "Smite Evil",
+       "amount": 1
+      }
+     ],
+     "levelup_pref": {
+      "min_level": 5,
+      "skill": "Speed",
+      "skill_id": 34,
+      "amount": 1
+     },
+     "movement": "unproven per unit (stack movement; see movement_model)",
+     "cost": "unproven",
+     "build_turns": "unproven"
+    },
+    {
+     "slot": 3,
+     "name": "Trebuchet",
+     "type": 3,
+     "combat": 3,
+     "life": 15,
+     "tier": 2,
+     "upkeep": 12,
+     "tags": [
+      "Human",
+      "Siege",
+      "Good"
+     ],
+     "flier": false,
+     "innate": [
+      {
+       "id": 31,
+       "name": "Siege",
+       "amount": 1
+      }
+     ],
+     "levelup_pref": {
+      "min_level": 0,
+      "skill": null,
+      "skill_id": 0,
+      "amount": 0
+     },
+     "movement": "unproven per unit (stack movement; see movement_model)",
+     "cost": "unproven",
+     "build_turns": "unproven"
+    },
+    {
+     "slot": 4,
+     "name": "Archon",
+     "type": 4,
+     "combat": 11,
+     "life": 20,
+     "tier": 3,
+     "upkeep": 20,
+     "tags": [
+      "Monster",
+      "Good",
+      "Flier"
+     ],
+     "flier": true,
+     "innate": [
+      {
+       "id": 4,
+       "name": "Bless",
+       "amount": 1
+      }
+     ],
+     "levelup_pref": {
+      "min_level": 5,
+      "skill": "Heal",
+      "skill_id": 19,
+      "amount": 1
+     },
+     "movement": "unproven per unit (stack movement; see movement_model)",
+     "cost": "unproven",
+     "build_turns": "unproven"
+    },
+    {
+     "slot": 5,
+     "name": "Knight Hero",
+     "type": 5,
+     "combat": 10,
+     "life": 18,
+     "tier": 4,
+     "upkeep": 0,
+     "tags": [
+      "Human",
+      "Hero",
+      "Good"
+     ],
+     "flier": false,
+     "innate": [
+      {
+       "id": 22,
+       "name": "Leadership",
+       "amount": 1
+      }
+     ],
+     "levelup_pref": {
+      "min_level": 0,
+      "skill": null,
+      "skill_id": 0,
+      "amount": 0
+     },
+     "movement": "unproven per unit (stack movement; see movement_model)",
+     "cost": "unproven",
+     "build_turns": "unproven"
+    }
+   ]
+  },
+  "Empire": {
+   "race_id": 1,
+   "slots": [
+    {
+     "slot": 0,
+     "name": "Spearman",
+     "type": 6,
+     "combat": 4,
+     "life": 10,
+     "tier": 0,
+     "upkeep": 2,
+     "tags": [
+      "Human",
+      "Infantry"
+     ],
+     "flier": false,
+     "innate": [
+      {
+       "id": 17,
+       "name": "First Strike",
+       "amount": 1
+      }
+     ],
+     "levelup_pref": {
+      "min_level": 3,
+      "skill": "Armor",
+      "skill_id": 2,
+      "amount": 1
+     },
+     "movement": "unproven per unit (stack movement; see movement_model)",
+     "cost": "unproven",
+     "build_turns": "unproven"
+    },
+    {
+     "slot": 1,
+     "name": "Ballista",
+     "type": 7,
+     "combat": 5,
+     "life": 7,
+     "tier": 1,
+     "upkeep": 4,
+     "tags": [
+      "Human",
+      "Archer"
+     ],
+     "flier": false,
+     "innate": [
+      {
+       "id": 1,
+       "name": "Archery",
+       "amount": 1
+      }
+     ],
+     "levelup_pref": {
+      "min_level": 3,
+      "skill": "Siege",
+      "skill_id": 31,
+      "amount": 1
+     },
+     "movement": "unproven per unit (stack movement; see movement_model)",
+     "cost": "unproven",
+     "build_turns": "unproven"
+    },
+    {
+     "slot": 2,
+     "name": "Cavalry",
+     "type": 8,
+     "combat": 7,
+     "life": 15,
+     "tier": 2,
+     "upkeep": 8,
+     "tags": [
+      "Human",
+      "Cavalry"
+     ],
+     "flier": false,
+     "innate": [
+      {
+       "id": 34,
+       "name": "Speed",
+       "amount": 1
+      }
+     ],
+     "levelup_pref": {
+      "min_level": 2,
+      "skill": "Daemonslayer",
+      "skill_id": 59,
+      "amount": 1
+     },
+     "movement": "unproven per unit (stack movement; see movement_model)",
+     "cost": "unproven",
+     "build_turns": "unproven"
+    },
+    {
+     "slot": 3,
+     "name": "Twin Catapult",
+     "type": 9,
+     "combat": 2,
+     "life": 18,
+     "tier": 2,
+     "upkeep": 12,
+     "tags": [
+      "Human",
+      "Siege"
+     ],
+     "flier": false,
+     "innate": [
+      {
+       "id": 31,
+       "name": "Siege",
+       "amount": 1
+      }
+     ],
+     "levelup_pref": {
+      "min_level": 0,
+      "skill": null,
+      "skill_id": 0,
+      "amount": 0
+     },
+     "movement": "unproven per unit (stack movement; see movement_model)",
+     "cost": "unproven",
+     "build_turns": "unproven"
+    },
+    {
+     "slot": 4,
+     "name": "Pegasus",
+     "type": 10,
+     "combat": 10,
+     "life": 19,
+     "tier": 3,
+     "upkeep": 16,
+     "tags": [
+      "Monster",
+      "Good",
+      "Flier"
+     ],
+     "flier": true,
+     "innate": [
+      {
+       "id": 25,
+       "name": "Negate",
+       "amount": 1
+      }
+     ],
+     "levelup_pref": {
+      "min_level": 5,
+      "skill": "Scouting",
+      "skill_id": 30,
+      "amount": 1
+     },
+     "movement": "unproven per unit (stack movement; see movement_model)",
+     "cost": "unproven",
+     "build_turns": "unproven"
+    },
+    {
+     "slot": 5,
+     "name": "Empire Hero",
+     "type": 11,
+     "combat": 8,
+     "life": 20,
+     "tier": 4,
+     "upkeep": 0,
+     "tags": [
+      "Human",
+      "Hero"
+     ],
+     "flier": false,
+     "innate": [
+      {
+       "id": 22,
+       "name": "Leadership",
+       "amount": 1
+      }
+     ],
+     "levelup_pref": {
+      "min_level": 0,
+      "skill": null,
+      "skill_id": 0,
+      "amount": 0
+     },
+     "movement": "unproven per unit (stack movement; see movement_model)",
+     "cost": "unproven",
+     "build_turns": "unproven"
+    }
+   ]
+  },
+  "Dwarves": {
+   "race_id": 2,
+   "slots": [
+    {
+     "slot": 0,
+     "name": "Axeman",
+     "type": 12,
+     "combat": 5,
+     "life": 13,
+     "tier": 0,
+     "upkeep": 2,
+     "tags": [
+      "Dwarf",
+      "Infantry"
+     ],
+     "flier": false,
+     "innate": [
+      {
+       "id": 26,
+       "name": "Orcslayer",
+       "amount": 1
+      }
+     ],
+     "levelup_pref": {
+      "min_level": 2,
+      "skill": "Build",
+      "skill_id": 6,
+      "amount": 1
+     },
+     "movement": "unproven per unit (stack movement; see movement_model)",
+     "cost": "unproven",
+     "build_turns": "unproven"
+    },
+    {
+     "slot": 1,
+     "name": "Crossbow",
+     "type": 13,
+     "combat": 5,
+     "life": 12,
+     "tier": 1,
+     "upkeep": 4,
+     "tags": [
+      "Dwarf",
+      "Archer"
+     ],
+     "flier": false,
+     "innate": [
+      {
+       "id": 1,
+       "name": "Archery",
+       "amount": 1
+      }
+     ],
+     "levelup_pref": {
+      "min_level": 2,
+      "skill": 20,
+      "skill_id": 20,
+      "amount": 1
+     },
+     "movement": "unproven per unit (stack movement; see movement_model)",
+     "cost": "unproven",
+     "build_turns": "unproven"
+    },
+    {
+     "slot": 2,
+     "name": "Golem",
+     "type": 14,
+     "combat": 6,
+     "life": 22,
+     "tier": 2,
+     "upkeep": 12,
+     "tags": [
+      "Monster"
+     ],
+     "flier": false,
+     "innate": [
+      {
+       "id": 7,
+       "name": "Crushing Blow",
+       "amount": 1
+      }
+     ],
+     "levelup_pref": {
+      "min_level": 5,
+      "skill": "Armor",
+      "skill_id": 2,
+      "amount": 1
+     },
+     "movement": "unproven per unit (stack movement; see movement_model)",
+     "cost": "unproven",
+     "build_turns": "unproven"
+    },
+    {
+     "slot": 3,
+     "name": "Bolt Thrower",
+     "type": 15,
+     "combat": 5,
+     "life": 16,
+     "tier": 2,
+     "upkeep": 10,
+     "tags": [
+      "Dwarf",
+      "Siege"
+     ],
+     "flier": false,
+     "innate": [
+      {
+       "id": 31,
+       "name": "Siege",
+       "amount": 1
+      }
+     ],
+     "levelup_pref": {
+      "min_level": 0,
+      "skill": null,
+      "skill_id": 0,
+      "amount": 0
+     },
+     "movement": "unproven per unit (stack movement; see movement_model)",
+     "cost": "unproven",
+     "build_turns": "unproven"
+    },
+    {
+     "slot": 4,
+     "name": "Elemental",
+     "type": 16,
+     "combat": 7,
+     "life": 30,
+     "tier": 3,
+     "upkeep": 16,
+     "tags": [
+      "Monster"
+     ],
+     "flier": false,
+     "innate": [
+      {
+       "id": 38,
+       "name": "Warding",
+       "amount": 1
+      }
+     ],
+     "levelup_pref": {
+      "min_level": 5,
+      "skill": "Crushing Blow",
+      "skill_id": 7,
+      "amount": 1
+     },
+     "movement": "unproven per unit (stack movement; see movement_model)",
+     "cost": "unproven",
+     "build_turns": "unproven"
+    },
+    {
+     "slot": 5,
+     "name": "Dwarven Hero",
+     "type": 17,
+     "combat": 8,
+     "life": 24,
+     "tier": 4,
+     "upkeep": 0,
+     "tags": [
+      "Dwarf",
+      "Hero"
+     ],
+     "flier": false,
+     "innate": [
+      {
+       "id": 22,
+       "name": "Leadership",
+       "amount": 1
+      }
+     ],
+     "levelup_pref": {
+      "min_level": 0,
+      "skill": null,
+      "skill_id": 0,
+      "amount": 0
+     },
+     "movement": "unproven per unit (stack movement; see movement_model)",
+     "cost": "unproven",
+     "build_turns": "unproven"
+    }
+   ]
+  },
+  "Ogres": {
+   "race_id": 3,
+   "slots": [
+    {
+     "slot": 0,
+     "name": "Giant Bat",
+     "type": 18,
+     "combat": 4,
+     "life": 8,
+     "tier": 0,
+     "upkeep": 2,
+     "tags": [
+      "Monster",
+      "Flier"
+     ],
+     "flier": true,
+     "innate": [
+      {
+       "id": 30,
+       "name": "Scouting",
+       "amount": 1
+      }
+     ],
+     "levelup_pref": {
+      "min_level": 3,
+      "skill": "Vampirism",
+      "skill_id": 37,
+      "amount": 1
+     },
+     "movement": "unproven per unit (stack movement; see movement_model)",
+     "cost": "unproven",
+     "build_turns": "unproven"
+    },
+    {
+     "slot": 1,
+     "name": "Troll",
+     "type": 19,
+     "combat": 6,
+     "life": 10,
+     "tier": 1,
+     "upkeep": 6,
+     "tags": [
+      "Giant",
+      "Infantry"
+     ],
+     "flier": false,
+     "innate": [
+      {
+       "id": 28,
+       "name": "Regeneration",
+       "amount": 1
+      }
+     ],
+     "levelup_pref": {
+      "min_level": 5,
+      "skill": "Disease",
+      "skill_id": 11,
+      "amount": 1
+     },
+     "movement": "unproven per unit (stack movement; see movement_model)",
+     "cost": "unproven",
+     "build_turns": "unproven"
+    },
+    {
+     "slot": 2,
+     "name": "Minotaur",
+     "type": 20,
+     "combat": 9,
+     "life": 18,
+     "tier": 2,
+     "upkeep": 12,
+     "tags": [
+      "Giant",
+      "Infantry"
+     ],
+     "flier": false,
+     "innate": [
+      {
+       "id": 5,
+       "name": "Bloodlust",
+       "amount": 1
+      }
+     ],
+     "levelup_pref": {
+      "min_level": 5,
+      "skill": "Dragonslayer",
+      "skill_id": 12,
+      "amount": 1
+     },
+     "movement": "unproven per unit (stack movement; see movement_model)",
+     "cost": "unproven",
+     "build_turns": "unproven"
+    },
+    {
+     "slot": 3,
+     "name": "Rock Giant",
+     "type": 21,
+     "combat": 8,
+     "life": 20,
+     "tier": 2,
+     "upkeep": 14,
+     "tags": [
+      "Giant",
+      "Siege"
+     ],
+     "flier": false,
+     "innate": [
+      {
+       "id": 31,
+       "name": "Siege",
+       "amount": 1
+      }
+     ],
+     "levelup_pref": {
+      "min_level": 0,
+      "skill": null,
+      "skill_id": 0,
+      "amount": 0
+     },
+     "movement": "unproven per unit (stack movement; see movement_model)",
+     "cost": "unproven",
+     "build_turns": "unproven"
+    },
+    {
+     "slot": 4,
+     "name": "Ogre",
+     "type": 22,
+     "combat": 11,
+     "life": 21,
+     "tier": 3,
+     "upkeep": 20,
+     "tags": [
+      "Giant",
+      "Infantry"
+     ],
+     "flier": false,
+     "innate": [
+      {
+       "id": 7,
+       "name": "Crushing Blow",
+       "amount": 1
+      }
+     ],
+     "levelup_pref": {
+      "min_level": 3,
+      "skill": "Terror",
+      "skill_id": 36,
+      "amount": 1
+     },
+     "movement": "unproven per unit (stack movement; see movement_model)",
+     "cost": "unproven",
+     "build_turns": "unproven"
+    },
+    {
+     "slot": 5,
+     "name": "Ogre Hero",
+     "type": 23,
+     "combat": 10,
+     "life": 22,
+     "tier": 4,
+     "upkeep": 0,
+     "tags": [
+      "Giant",
+      "Hero"
+     ],
+     "flier": false,
+     "innate": [
+      {
+       "id": 15,
+       "name": "Fear",
+       "amount": 1
+      }
+     ],
+     "levelup_pref": {
+      "min_level": 0,
+      "skill": null,
+      "skill_id": 0,
+      "amount": 0
+     },
+     "movement": "unproven per unit (stack movement; see movement_model)",
+     "cost": "unproven",
+     "build_turns": "unproven"
+    }
+   ]
+  },
+  "Orcs": {
+   "race_id": 4,
+   "slots": [
+    {
+     "slot": 0,
+     "name": "Goblin",
+     "type": 24,
+     "combat": 4,
+     "life": 9,
+     "tier": 0,
+     "upkeep": 1,
+     "tags": [
+      "Orc",
+      "Infantry",
+      "Evil"
+     ],
+     "flier": false,
+     "innate": [
+      {
+       "id": 35,
+       "name": "Taunt",
+       "amount": 1
+      }
+     ],
+     "levelup_pref": {
+      "min_level": 2,
+      "skill": "Dwarfslayer",
+      "skill_id": 13,
+      "amount": 1
+     },
+     "movement": "unproven per unit (stack movement; see movement_model)",
+     "cost": "unproven",
+     "build_turns": "unproven"
+    },
+    {
+     "slot": 1,
+     "name": "Orc",
+     "type": 25,
+     "combat": 6,
+     "life": 12,
+     "tier": 1,
+     "upkeep": 3,
+     "tags": [
+      "Orc",
+      "Infantry",
+      "Evil"
+     ],
+     "flier": false,
+     "innate": [
+      {
+       "id": 5,
+       "name": "Bloodlust",
+       "amount": 1
+      }
+     ],
+     "levelup_pref": {
+      "min_level": 2,
+      "skill": "Extra Tough",
+      "skill_id": 41,
+      "amount": 1
+     },
+     "movement": "unproven per unit (stack movement; see movement_model)",
+     "cost": "unproven",
+     "build_turns": "unproven"
+    },
+    {
+     "slot": 2,
+     "name": "Wolfrider",
+     "type": 26,
+     "combat": 8,
+     "life": 15,
+     "tier": 2,
+     "upkeep": 5,
+     "tags": [
+      "Orc",
+      "Cavalry",
+      "Evil"
+     ],
+     "flier": false,
+     "innate": [
+      {
+       "id": 11,
+       "name": "Disease",
+       "amount": 1
+      }
+     ],
+     "levelup_pref": {
+      "min_level": 3,
+      "skill": "Speed",
+      "skill_id": 34,
+      "amount": 1
+     },
+     "movement": "unproven per unit (stack movement; see movement_model)",
+     "cost": "unproven",
+     "build_turns": "unproven"
+    },
+    {
+     "slot": 3,
+     "name": "Goblin Thrower",
+     "type": 27,
+     "combat": 4,
+     "life": 16,
+     "tier": 2,
+     "upkeep": 8,
+     "tags": [
+      "Orc",
+      "Siege",
+      "Evil"
+     ],
+     "flier": false,
+     "innate": [
+      {
+       "id": 31,
+       "name": "Siege",
+       "amount": 1
+      }
+     ],
+     "levelup_pref": {
+      "min_level": 0,
+      "skill": null,
+      "skill_id": 0,
+      "amount": 0
+     },
+     "movement": "unproven per unit (stack movement; see movement_model)",
+     "cost": "unproven",
+     "build_turns": "unproven"
+    },
+    {
+     "slot": 4,
+     "name": "Wyvern",
+     "type": 28,
+     "combat": 10,
+     "life": 20,
+     "tier": 3,
+     "upkeep": 20,
+     "tags": [
+      "Dragon",
+      "Flier",
+      "Evil"
+     ],
+     "flier": true,
+     "innate": [
+      {
+       "id": 27,
+       "name": "Poison",
+       "amount": 3
+      }
+     ],
+     "levelup_pref": {
+      "min_level": 0,
+      "skill": null,
+      "skill_id": 0,
+      "amount": 0
+     },
+     "movement": "unproven per unit (stack movement; see movement_model)",
+     "cost": "unproven",
+     "build_turns": "unproven"
+    },
+    {
+     "slot": 5,
+     "name": "Orkish Hero",
+     "type": 29,
+     "combat": 9,
+     "life": 20,
+     "tier": 4,
+     "upkeep": 0,
+     "tags": [
+      "Orc",
+      "Hero",
+      "Evil"
+     ],
+     "flier": false,
+     "innate": [
+      {
+       "id": 15,
+       "name": "Fear",
+       "amount": 1
+      }
+     ],
+     "levelup_pref": {
+      "min_level": 0,
+      "skill": null,
+      "skill_id": 0,
+      "amount": 0
+     },
+     "movement": "unproven per unit (stack movement; see movement_model)",
+     "cost": "unproven",
+     "build_turns": "unproven"
+    }
+   ]
+  },
+  "Undead": {
+   "race_id": 5,
+   "slots": [
+    {
+     "slot": 0,
+     "name": "Skeleton",
+     "type": 30,
+     "combat": 5,
+     "life": 9,
+     "tier": 0,
+     "upkeep": 2,
+     "tags": [
+      "Undead",
+      "Infantry",
+      "Evil"
+     ],
+     "flier": false,
+     "innate": [
+      {
+       "id": 21,
+       "name": "Kinslayer",
+       "amount": 1
+      }
+     ],
+     "levelup_pref": {
+      "min_level": 2,
+      "skill": "Warding",
+      "skill_id": 38,
+      "amount": 1
+     },
+     "movement": "unproven per unit (stack movement; see movement_model)",
+     "cost": "unproven",
+     "build_turns": "unproven"
+    },
+    {
+     "slot": 1,
+     "name": "Liche",
+     "type": 31,
+     "combat": 5,
+     "life": 13,
+     "tier": 1,
+     "upkeep": 4,
+     "tags": [
+      "Undead",
+      "Infantry",
+      "Evil"
+     ],
+     "flier": false,
+     "innate": [
+      {
+       "id": 9,
+       "name": "Death Gaze",
+       "amount": 1
+      }
+     ],
+     "levelup_pref": {
+      "min_level": 5,
+      "skill": "Magic Immunity",
+      "skill_id": 23,
+      "amount": 1
+     },
+     "movement": "unproven per unit (stack movement; see movement_model)",
+     "cost": "unproven",
+     "build_turns": "unproven"
+    },
+    {
+     "slot": 2,
+     "name": "Skeleton Rider",
+     "type": 32,
+     "combat": 9,
+     "life": 14,
+     "tier": 2,
+     "upkeep": 8,
+     "tags": [
+      "Undead",
+      "Cavalry",
+      "Evil"
+     ],
+     "flier": false,
+     "innate": [
+      {
+       "id": 33,
+       "name": "Smite Good",
+       "amount": 1
+      }
+     ],
+     "levelup_pref": {
+      "min_level": 5,
+      "skill": "Assassin",
+      "skill_id": 3,
+      "amount": 1
+     },
+     "movement": "unproven per unit (stack movement; see movement_model)",
+     "cost": "unproven",
+     "build_turns": "unproven"
+    },
+    {
+     "slot": 3,
+     "name": "Skull Thrower",
+     "type": 33,
+     "combat": 3,
+     "life": 10,
+     "tier": 2,
+     "upkeep": 12,
+     "tags": [
+      "Undead",
+      "Siege",
+      "Evil"
+     ],
+     "flier": false,
+     "innate": [
+      {
+       "id": 31,
+       "name": "Siege",
+       "amount": 1
+      }
+     ],
+     "levelup_pref": {
+      "min_level": 0,
+      "skill": null,
+      "skill_id": 0,
+      "amount": 0
+     },
+     "movement": "unproven per unit (stack movement; see movement_model)",
+     "cost": "unproven",
+     "build_turns": "unproven"
+    },
+    {
+     "slot": 4,
+     "name": "Dragonliche",
+     "type": 34,
+     "combat": 12,
+     "life": 21,
+     "tier": 4,
+     "upkeep": 20,
+     "tags": [
+      "Undead",
+      "Dragon",
+      "Evil"
+     ],
+     "flier": false,
+     "innate": [
+      {
+       "id": 8,
+       "name": "Curse",
+       "amount": 3
+      }
+     ],
+     "levelup_pref": {
+      "min_level": 0,
+      "skill": null,
+      "skill_id": 0,
+      "amount": 0
+     },
+     "movement": "unproven per unit (stack movement; see movement_model)",
+     "cost": "unproven",
+     "build_turns": "unproven"
+    },
+    {
+     "slot": 5,
+     "name": "Undead Hero",
+     "type": 35,
+     "combat": 8,
+     "life": 23,
+     "tier": 4,
+     "upkeep": 0,
+     "tags": [
+      "Undead",
+      "Hero",
+      "Evil"
+     ],
+     "flier": false,
+     "innate": [
+      {
+       "id": 15,
+       "name": "Fear",
+       "amount": 1
+      }
+     ],
+     "levelup_pref": {
+      "min_level": 0,
+      "skill": null,
+      "skill_id": 0,
+      "amount": 0
+     },
+     "movement": "unproven per unit (stack movement; see movement_model)",
+     "cost": "unproven",
+     "build_turns": "unproven"
+    }
+   ]
+  },
+  "Dark Elves": {
+   "race_id": 6,
+   "slots": [
+    {
+     "slot": 0,
+     "name": "Spider",
+     "type": 36,
+     "combat": 5,
+     "life": 9,
+     "tier": 0,
+     "upkeep": 1,
+     "tags": [
+      "Monster",
+      "Evil"
+     ],
+     "flier": false,
+     "innate": [
+      {
+       "id": 27,
+       "name": "Poison",
+       "amount": 1
+      }
+     ],
+     "levelup_pref": {
+      "min_level": 2,
+      "skill": "Elfslayer",
+      "skill_id": 14,
+      "amount": 1
+     },
+     "movement": "unproven per unit (stack movement; see movement_model)",
+     "cost": "unproven",
+     "build_turns": "unproven"
+    },
+    {
+     "slot": 1,
+     "name": "Assassin",
+     "type": 37,
+     "combat": 6,
+     "life": 11,
+     "tier": 1,
+     "upkeep": 3,
+     "tags": [
+      "Dark Elf",
+      "Evil",
+      "Infantry"
+     ],
+     "flier": false,
+     "innate": [
+      {
+       "id": 3,
+       "name": "Assassin",
+       "amount": 1
+      }
+     ],
+     "levelup_pref": {
+      "min_level": 3,
+      "skill": "First Strike",
+      "skill_id": 17,
+      "amount": 1
+     },
+     "movement": "unproven per unit (stack movement; see movement_model)",
+     "cost": "unproven",
+     "build_turns": "unproven"
+    },
+    {
+     "slot": 2,
+     "name": "Shadowrider",
+     "type": 38,
+     "combat": 8,
+     "life": 15,
+     "tier": 2,
+     "upkeep": 10,
+     "tags": [
+      "Dark Elf",
+      "Cavalry",
+      "Evil"
+     ],
+     "flier": false,
+     "innate": [
+      {
+       "id": 25,
+       "name": "Negate",
+       "amount": 1
+      }
+     ],
+     "levelup_pref": {
+      "min_level": 3,
+      "skill": "Speed",
+      "skill_id": 34,
+      "amount": 1
+     },
+     "movement": "unproven per unit (stack movement; see movement_model)",
+     "cost": "unproven",
+     "build_turns": "unproven"
+    },
+    {
+     "slot": 3,
+     "name": "Manticore",
+     "type": 39,
+     "combat": 4,
+     "life": 12,
+     "tier": 2,
+     "upkeep": 8,
+     "tags": [
+      "Dark Elf",
+      "Siege",
+      "Evil"
+     ],
+     "flier": false,
+     "innate": [
+      {
+       "id": 31,
+       "name": "Siege",
+       "amount": 1
+      }
+     ],
+     "levelup_pref": {
+      "min_level": 2,
+      "skill": "Archery",
+      "skill_id": 1,
+      "amount": 1
+     },
+     "movement": "unproven per unit (stack movement; see movement_model)",
+     "cost": "unproven",
+     "build_turns": "unproven"
+    },
+    {
+     "slot": 4,
+     "name": "Harpy",
+     "type": 40,
+     "combat": 9,
+     "life": 19,
+     "tier": 3,
+     "upkeep": 16,
+     "tags": [
+      "Monster",
+      "Evil",
+      "Flier"
+     ],
+     "flier": true,
+     "innate": [
+      {
+       "id": 36,
+       "name": "Terror",
+       "amount": 1
+      }
+     ],
+     "levelup_pref": {
+      "min_level": 5,
+      "skill": 29,
+      "skill_id": 29,
+      "amount": 1
+     },
+     "movement": "unproven per unit (stack movement; see movement_model)",
+     "cost": "unproven",
+     "build_turns": "unproven"
+    },
+    {
+     "slot": 5,
+     "name": "Dark Elven Hero",
+     "type": 41,
+     "combat": 8,
+     "life": 20,
+     "tier": 4,
+     "upkeep": 0,
+     "tags": [
+      "Dark Elf",
+      "Hero",
+      "Evil"
+     ],
+     "flier": false,
+     "innate": [
+      {
+       "id": 15,
+       "name": "Fear",
+       "amount": 1
+      }
+     ],
+     "levelup_pref": {
+      "min_level": 0,
+      "skill": null,
+      "skill_id": 0,
+      "amount": 0
+     },
+     "movement": "unproven per unit (stack movement; see movement_model)",
+     "cost": "unproven",
+     "build_turns": "unproven"
+    }
+   ]
+  },
+  "Daemons": {
+   "race_id": 7,
+   "slots": [
+    {
+     "slot": 0,
+     "name": "Imp",
+     "type": 42,
+     "combat": 4,
+     "life": 8,
+     "tier": 0,
+     "upkeep": 2,
+     "tags": [
+      "Daemon",
+      "Evil",
+      "Flier"
+     ],
+     "flier": true,
+     "innate": [
+      {
+       "id": 35,
+       "name": "Taunt",
+       "amount": 1
+      }
+     ],
+     "levelup_pref": {
+      "min_level": 3,
+      "skill": 29,
+      "skill_id": 29,
+      "amount": 1
+     },
+     "movement": "unproven per unit (stack movement; see movement_model)",
+     "cost": "unproven",
+     "build_turns": "unproven"
+    },
+    {
+     "slot": 1,
+     "name": "Soul Gatherer",
+     "type": 43,
+     "combat": 5,
+     "life": 9,
+     "tier": 1,
+     "upkeep": 4,
+     "tags": [
+      "Daemon",
+      "Infantry",
+      "Evil"
+     ],
+     "flier": false,
+     "innate": [
+      {
+       "id": 37,
+       "name": "Vampirism",
+       "amount": 1
+      }
+     ],
+     "levelup_pref": {
+      "min_level": 3,
+      "skill": "Kinslayer",
+      "skill_id": 21,
+      "amount": 1
+     },
+     "movement": "unproven per unit (stack movement; see movement_model)",
+     "cost": "unproven",
+     "build_turns": "unproven"
+    },
+    {
+     "slot": 2,
+     "name": "Daemon Minion",
+     "type": 44,
+     "combat": 6,
+     "life": 19,
+     "tier": 2,
+     "upkeep": 8,
+     "tags": [
+      "Daemon",
+      "Infantry",
+      "Evil"
+     ],
+     "flier": false,
+     "innate": [
+      {
+       "id": 16,
+       "name": "Fire",
+       "amount": 1
+      }
+     ],
+     "levelup_pref": {
+      "min_level": 5,
+      "skill": "Taunt",
+      "skill_id": 35,
+      "amount": 1
+     },
+     "movement": "unproven per unit (stack movement; see movement_model)",
+     "cost": "unproven",
+     "build_turns": "unproven"
+    },
+    {
+     "slot": 3,
+     "name": "Hellbore",
+     "type": 45,
+     "combat": 5,
+     "life": 11,
+     "tier": 2,
+     "upkeep": 12,
+     "tags": [
+      "Daemon",
+      "Siege",
+      "Evil"
+     ],
+     "flier": false,
+     "innate": [
+      {
+       "id": 31,
+       "name": "Siege",
+       "amount": 1
+      }
+     ],
+     "levelup_pref": {
+      "min_level": 0,
+      "skill": null,
+      "skill_id": 0,
+      "amount": 0
+     },
+     "movement": "unproven per unit (stack movement; see movement_model)",
+     "cost": "unproven",
+     "build_turns": "unproven"
+    },
+    {
+     "slot": 4,
+     "name": "Hydra",
+     "type": 46,
+     "combat": 9,
+     "life": 23,
+     "tier": 3,
+     "upkeep": 20,
+     "tags": [
+      "Daemon",
+      "Monster",
+      "Evil"
+     ],
+     "flier": false,
+     "innate": [
+      {
+       "id": 24,
+       "name": "Multi-attack",
+       "amount": 1
+      }
+     ],
+     "levelup_pref": {
+      "min_level": 5,
+      "skill": "Poison",
+      "skill_id": 27,
+      "amount": 1
+     },
+     "movement": "unproven per unit (stack movement; see movement_model)",
+     "cost": "unproven",
+     "build_turns": "unproven"
+    },
+    {
+     "slot": 5,
+     "name": "Daemon Hero",
+     "type": 47,
+     "combat": 10,
+     "life": 22,
+     "tier": 4,
+     "upkeep": 0,
+     "tags": [
+      "Daemon",
+      "Hero",
+      "Evil"
+     ],
+     "flier": false,
+     "innate": [
+      {
+       "id": 15,
+       "name": "Fear",
+       "amount": 1
+      }
+     ],
+     "levelup_pref": {
+      "min_level": 0,
+      "skill": null,
+      "skill_id": 0,
+      "amount": 0
+     },
+     "movement": "unproven per unit (stack movement; see movement_model)",
+     "cost": "unproven",
+     "build_turns": "unproven"
+    }
+   ]
+  },
+  "Dragons": {
+   "race_id": 8,
+   "slots": [
+    {
+     "slot": 0,
+     "name": "Dragonknight",
+     "type": 48,
+     "combat": 4,
+     "life": 13,
+     "tier": 1,
+     "upkeep": 2,
+     "tags": [
+      "Human",
+      "Infantry"
+     ],
+     "flier": false,
+     "innate": [
+      {
+       "id": 17,
+       "name": "First Strike",
+       "amount": 1
+      }
+     ],
+     "levelup_pref": {
+      "min_level": 3,
+      "skill": "Giantslayer",
+      "skill_id": 18,
+      "amount": 1
+     },
+     "movement": "unproven per unit (stack movement; see movement_model)",
+     "cost": "unproven",
+     "build_turns": "unproven"
+    },
+    {
+     "slot": 1,
+     "name": "Swamp Dragon",
+     "type": 49,
+     "combat": 6,
+     "life": 16,
+     "tier": 3,
+     "upkeep": 8,
+     "tags": [
+      "Dragon",
+      "Flier"
+     ],
+     "flier": true,
+     "innate": [
+      {
+       "id": 11,
+       "name": "Disease",
+       "amount": 3
+      }
+     ],
+     "levelup_pref": {
+      "min_level": 0,
+      "skill": null,
+      "skill_id": 0,
+      "amount": 0
+     },
+     "movement": "unproven per unit (stack movement; see movement_model)",
+     "cost": "unproven",
+     "build_turns": "unproven"
+    },
+    {
+     "slot": 2,
+     "name": "Storm Dragon",
+     "type": 50,
+     "combat": 9,
+     "life": 20,
+     "tier": 3,
+     "upkeep": 12,
+     "tags": [
+      "Dragon",
+      "Flier"
+     ],
+     "flier": true,
+     "innate": [
+      {
+       "id": 36,
+       "name": "Terror",
+       "amount": 3
+      }
+     ],
+     "levelup_pref": {
+      "min_level": 0,
+      "skill": null,
+      "skill_id": 0,
+      "amount": 0
+     },
+     "movement": "unproven per unit (stack movement; see movement_model)",
+     "cost": "unproven",
+     "build_turns": "unproven"
+    },
+    {
+     "slot": 3,
+     "name": "Flame Cannon",
+     "type": 51,
+     "combat": 3,
+     "life": 15,
+     "tier": 2,
+     "upkeep": 10,
+     "tags": [
+      "Siege"
+     ],
+     "flier": false,
+     "innate": [
+      {
+       "id": 31,
+       "name": "Siege",
+       "amount": 1
+      }
+     ],
+     "levelup_pref": {
+      "min_level": 3,
+      "skill": "Fire",
+      "skill_id": 16,
+      "amount": 1
+     },
+     "movement": "unproven per unit (stack movement; see movement_model)",
+     "cost": "unproven",
+     "build_turns": "unproven"
+    },
+    {
+     "slot": 4,
+     "name": "Fire Dragon",
+     "type": 52,
+     "combat": 12,
+     "life": 22,
+     "tier": 4,
+     "upkeep": 20,
+     "tags": [
+      "Dragon",
+      "Flier"
+     ],
+     "flier": true,
+     "innate": [
+      {
+       "id": 16,
+       "name": "Fire",
+       "amount": 3
+      }
+     ],
+     "levelup_pref": {
+      "min_level": 0,
+      "skill": null,
+      "skill_id": 0,
+      "amount": 0
+     },
+     "movement": "unproven per unit (stack movement; see movement_model)",
+     "cost": "unproven",
+     "build_turns": "unproven"
+    },
+    {
+     "slot": 5,
+     "name": "Dragonlord Hero",
+     "type": 53,
+     "combat": 9,
+     "life": 21,
+     "tier": 4,
+     "upkeep": 0,
+     "tags": [
+      "Human",
+      "Hero"
+     ],
+     "flier": false,
+     "innate": [
+      {
+       "id": 22,
+       "name": "Leadership",
+       "amount": 1
+      }
+     ],
+     "levelup_pref": {
+      "min_level": 0,
+      "skill": null,
+      "skill_id": 0,
+      "amount": 0
+     },
+     "movement": "unproven per unit (stack movement; see movement_model)",
+     "cost": "unproven",
+     "build_turns": "unproven"
+    }
+   ]
+  },
+  "Elves": {
+   "race_id": 9,
+   "slots": [
+    {
+     "slot": 0,
+     "name": "Elven Archer",
+     "type": 54,
+     "combat": 3,
+     "life": 8,
+     "tier": 0,
+     "upkeep": 3,
+     "tags": [
+      "Elf",
+      "Archer",
+      "Good"
+     ],
+     "flier": false,
+     "innate": [
+      {
+       "id": 1,
+       "name": "Archery",
+       "amount": 1
+      }
+     ],
+     "levelup_pref": {
+      "min_level": 2,
+      "skill": "Scouting",
+      "skill_id": 30,
+      "amount": 1
+     },
+     "movement": "unproven per unit (stack movement; see movement_model)",
+     "cost": "unproven",
+     "build_turns": "unproven"
+    },
+    {
+     "slot": 1,
+     "name": "Elfguard",
+     "type": 55,
+     "combat": 5,
+     "life": 9,
+     "tier": 1,
+     "upkeep": 2,
+     "tags": [
+      "Elf",
+      "Infantry",
+      "Good"
+     ],
+     "flier": false,
+     "innate": [
+      {
+       "id": 14,
+       "name": "Elfslayer",
+       "amount": 1
+      }
+     ],
+     "levelup_pref": {
+      "min_level": 3,
+      "skill": "Magic Immunity",
+      "skill_id": 23,
+      "amount": 1
+     },
+     "movement": "unproven per unit (stack movement; see movement_model)",
+     "cost": "unproven",
+     "build_turns": "unproven"
+    },
+    {
+     "slot": 2,
+     "name": "Elven Knight",
+     "type": 56,
+     "combat": 9,
+     "life": 14,
+     "tier": 2,
+     "upkeep": 4,
+     "tags": [
+      "Elf",
+      "Cavalry",
+      "Good"
+     ],
+     "flier": false,
+     "innate": [
+      {
+       "id": 34,
+       "name": "Speed",
+       "amount": 1
+      }
+     ],
+     "levelup_pref": {
+      "min_level": 2,
+      "skill": "Speed",
+      "skill_id": 34,
+      "amount": 2
+     },
+     "movement": "unproven per unit (stack movement; see movement_model)",
+     "cost": "unproven",
+     "build_turns": "unproven"
+    },
+    {
+     "slot": 3,
+     "name": "Unicorn",
+     "type": 57,
+     "combat": 7,
+     "life": 15,
+     "tier": 2,
+     "upkeep": 10,
+     "tags": [
+      "Monster",
+      "Good"
+     ],
+     "flier": false,
+     "innate": [
+      {
+       "id": 19,
+       "name": "Heal",
+       "amount": 1
+      }
+     ],
+     "levelup_pref": {
+      "min_level": 5,
+      "skill": "Smite Evil",
+      "skill_id": 32,
+      "amount": 1
+     },
+     "movement": "unproven per unit (stack movement; see movement_model)",
+     "cost": "unproven",
+     "build_turns": "unproven"
+    },
+    {
+     "slot": 4,
+     "name": "Treant",
+     "type": 58,
+     "combat": 8,
+     "life": 27,
+     "tier": 3,
+     "upkeep": 20,
+     "tags": [
+      "Monster",
+      "Good"
+     ],
+     "flier": false,
+     "innate": [
+      {
+       "id": 38,
+       "name": "Warding",
+       "amount": 1
+      }
+     ],
+     "levelup_pref": {
+      "min_level": 3,
+      "skill": "Siege",
+      "skill_id": 31,
+      "amount": 1
+     },
+     "movement": "unproven per unit (stack movement; see movement_model)",
+     "cost": "unproven",
+     "build_turns": "unproven"
+    },
+    {
+     "slot": 5,
+     "name": "Elven Hero",
+     "type": 59,
+     "combat": 10,
+     "life": 18,
+     "tier": 4,
+     "upkeep": 0,
+     "tags": [
+      "Elf",
+      "Hero",
+      "Good"
+     ],
+     "flier": false,
+     "innate": [
+      {
+       "id": 22,
+       "name": "Leadership",
+       "amount": 1
+      }
+     ],
+     "levelup_pref": {
+      "min_level": 0,
+      "skill": null,
+      "skill_id": 0,
+      "amount": 0
+     },
+     "movement": "unproven per unit (stack movement; see movement_model)",
+     "cost": "unproven",
+     "build_turns": "unproven"
+    }
+   ]
+  }
+ },
+ "other": {
+  "type60": {
+   "note": "race 10 (fixed defences/placeholder); stats zero in table",
+   "type": 60,
+   "combat": 0,
+   "life": 0,
+   "tier": 0,
+   "upkeep": 0,
+   "tags": [],
+   "flier": false,
+   "innate": [],
+   "levelup_pref": {
+    "min_level": 65535,
+    "skill": null,
+    "skill_id": 0,
+    "amount": 0
+   },
+   "movement": "unproven per unit (stack movement; see movement_model)",
+   "cost": "unproven",
+   "build_turns": "unproven"
+  },
+  "type61": {
+   "note": "race 10 (fixed defences/placeholder); stats zero in table",
+   "type": 61,
+   "combat": 0,
+   "life": 0,
+   "tier": 0,
+   "upkeep": 2,
+   "tags": [],
+   "flier": false,
+   "innate": [],
+   "levelup_pref": {
+    "min_level": 1,
+    "skill": 254,
+    "skill_id": 254,
+    "amount": 255
+   },
+   "movement": "unproven per unit (stack movement; see movement_model)",
+   "cost": "unproven",
+   "build_turns": "unproven"
+  },
+  "type62": {
+   "note": "race 10 (fixed defences/placeholder); stats zero in table",
+   "type": 62,
+   "combat": 0,
+   "life": 0,
+   "tier": 0,
+   "upkeep": 0,
+   "tags": [],
+   "flier": false,
+   "innate": [],
+   "levelup_pref": {
+    "min_level": 65535,
+    "skill": null,
+    "skill_id": 0,
+    "amount": 0
+   },
+   "movement": "unproven per unit (stack movement; see movement_model)",
+   "cost": "unproven",
+   "build_turns": "unproven"
+  }
+ },
+ "movement_model": {
+  "note": "no per-type movement. Stack movement points each turn = race_base[race of player] (0x50d770 -> table 0x6ca128, read at 0x547fe8) + player word 0x7f3216 + sum of unit Speed(34) (0x5146a0 call at 0x548036) + best Leadership(22) + AI difficulty bonus (0x575910)",
+  "race_base_by_race_id": [
+   19,
+   18,
+   16,
+   19,
+   18,
+   17,
+   20,
+   18,
+   21,
+   20,
+   400
+  ]
+ },
+ "tag_names": {
+  "1": "Human",
+  "2": "Dwarf",
+  "3": "Giant",
+  "4": "Orc",
+  "5": "Undead",
+  "6": "Dark Elf",
+  "7": "Daemon",
+  "8": "Dragon",
+  "9": "Elf",
+  "10": "Good",
+  "11": "Evil",
+  "12": "Infantry",
+  "13": "Archer",
+  "14": "Siege",
+  "15": "Monster",
+  "16": "Hero",
+  "17": "Cavalry",
+  "18": "Flier"
+ }
+}

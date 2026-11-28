@@ -1,0 +1,7367 @@
+{
+ "races": [
+  {
+   "id": 0,
+   "name": "Knights",
+   "units": [
+    "Swordsman",
+    "Bowman",
+    "Knight",
+    "Trebuchet",
+    "Archon",
+    "Knight Hero"
+   ],
+   "wheelPosition": 0,
+   "wheelNeighbours": [
+    2,
+    9
+   ],
+   "opposite": 5,
+   "heroRacialAbilities": [
+    "Monsterslayer",
+    "Bless",
+    "Armor",
+    "Heal",
+    "Smite Evil"
+   ],
+   "heroRacialAbilityIds": [
+    66,
+    0,
+    4,
+    0,
+    2
+   ],
+   "confidence": "text"
+  },
+  {
+   "id": 1,
+   "name": "Empire",
+   "units": [
+    "Spearman",
+    "Ballista",
+    "Cavalry",
+    "Twin Catapult",
+    "Pegasus",
+    "Empire Hero"
+   ],
+   "wheelPosition": 2,
+   "wheelNeighbours": [
+    9,
+    3
+   ],
+   "opposite": 7,
+   "heroRacialAbilities": [
+    "Monsterslayer",
+    "Assassin",
+    "Armor",
+    "Scouting",
+    "Archery"
+   ],
+   "heroRacialAbilityIds": [
+    0,
+    19,
+    0,
+    32,
+    0
+   ],
+   "confidence": "text"
+  },
+  {
+   "id": 2,
+   "name": "Dwarves",
+   "units": [
+    "Axeman",
+    "Crossbow",
+    "Golem",
+    "Bolt Thrower",
+    "Elemental",
+    "Dwarven Hero"
+   ],
+   "wheelPosition": 9,
+   "wheelNeighbours": [
+    8,
+    0
+   ],
+   "opposite": 4,
+   "heroRacialAbilities": [
+    "Build",
+    "Monsterslayer",
+    "Armor",
+    "Warding",
+    "Siege"
+   ],
+   "heroRacialAbilityIds": [
+    66,
+    0,
+    3,
+    0,
+    2
+   ],
+   "confidence": "text"
+  },
+  {
+   "id": 3,
+   "name": "Ogres",
+   "units": [
+    "Giant Bat",
+    "Troll",
+    "Minotaur",
+    "Rock Giant",
+    "Ogre",
+    "Ogre Hero"
+   ],
+   "wheelPosition": 3,
+   "wheelNeighbours": [
+    1,
+    4
+   ],
+   "opposite": 8,
+   "heroRacialAbilities": [
+    "Monsterslayer",
+    "Poison",
+    "Terror",
+    "Bloodlust",
+    "Crushing Blow"
+   ],
+   "heroRacialAbilityIds": [
+    0,
+    30,
+    0,
+    1,
+    0
+   ],
+   "confidence": "text"
+  },
+  {
+   "id": 4,
+   "name": "Orcs",
+   "units": [
+    "Goblin",
+    "Orc",
+    "Wolfrider",
+    "Goblin Thrower",
+    "Wyvern",
+    "Orkish Hero"
+   ],
+   "wheelPosition": 4,
+   "wheelNeighbours": [
+    3,
+    5
+   ],
+   "opposite": 2,
+   "heroRacialAbilities": [
+    "Monsterslayer",
+    "Disease",
+    "Curse",
+    "Bloodlust",
+    "Warding"
+   ],
+   "heroRacialAbilityIds": [
+    6,
+    0,
+    66,
+    0,
+    2
+   ],
+   "confidence": "text"
+  },
+  {
+   "id": 5,
+   "name": "Undead",
+   "units": [
+    "Skeleton",
+    "Liche",
+    "Skeleton Rider",
+    "Skull Thrower",
+    "Dragonliche",
+    "Undead Hero"
+   ],
+   "wheelPosition": 5,
+   "wheelNeighbours": [
+    4,
+    6
+   ],
+   "opposite": 0,
+   "heroRacialAbilities": [
+    "Monsterslayer",
+    "Assassin",
+    "Curse",
+    "Terror",
+    "Vampirism"
+   ],
+   "heroRacialAbilityIds": [
+    0,
+    38,
+    0,
+    31,
+    0
+   ],
+   "confidence": "text"
+  },
+  {
+   "id": 6,
+   "name": "Dark Elves",
+   "units": [
+    "Spider",
+    "Assassin",
+    "Shadowrider",
+    "Manticore",
+    "Harpy",
+    "Dark Elven Hero"
+   ],
+   "wheelPosition": 6,
+   "wheelNeighbours": [
+    5,
+    7
+   ],
+   "opposite": 9,
+   "heroRacialAbilities": [
+    "Taunt",
+    "Assassin",
+    "Curse",
+    "Terror",
+    "Negate"
+   ],
+   "heroRacialAbilityIds": [
+    66,
+    0,
+    27,
+    0,
+    36
+   ],
+   "confidence": "text"
+  },
+  {
+   "id": 7,
+   "name": "Daemons",
+   "units": [
+    "Imp",
+    "Soul Gatherer",
+    "Daemon Minion",
+    "Hellbore",
+    "Hydra",
+    "Daemon Hero"
+   ],
+   "wheelPosition": 7,
+   "wheelNeighbours": [
+    6,
+    8
+   ],
+   "opposite": 1,
+   "heroRacialAbilities": [
+    "Terror",
+    "Death Gaze",
+    "Warding",
+    "Regeneration",
+    "Fire"
+   ],
+   "heroRacialAbilityIds": [
+    0,
+    5,
+    0,
+    7,
+    0
+   ],
+   "confidence": "text"
+  },
+  {
+   "id": 8,
+   "name": "Dragons",
+   "units": [
+    "Dragonknight",
+    "Swamp Dragon",
+    "Storm Dragon",
+    "Flame Cannon",
+    "Fire Dragon",
+    "Dragonlord Hero"
+   ],
+   "wheelPosition": 8,
+   "wheelNeighbours": [
+    7,
+    2
+   ],
+   "opposite": 3,
+   "heroRacialAbilities": [
+    "Monsterslayer",
+    "Fire",
+    "Warding",
+    "First Strike",
+    "Heal"
+   ],
+   "heroRacialAbilityIds": [
+    66,
+    0,
+    11,
+    0,
+    8
+   ],
+   "confidence": "text"
+  },
+  {
+   "id": 9,
+   "name": "Elves",
+   "units": [
+    "Elven Archer",
+    "Elfguard",
+    "Elven Knight",
+    "Unicorn",
+    "Treant",
+    "Elven Hero"
+   ],
+   "wheelPosition": 1,
+   "wheelNeighbours": [
+    0,
+    1
+   ],
+   "opposite": 6,
+   "heroRacialAbilities": [
+    "Scouting",
+    "Heal",
+    "Archery",
+    "Magic Immunity",
+    "Monsterslayer"
+   ],
+   "heroRacialAbilityIds": [
+    0,
+    5,
+    0,
+    38,
+    0
+   ],
+   "confidence": "text"
+  }
+ ],
+ "classes": [
+  {
+   "id": 0,
+   "name": "Warrior",
+   "major": 0,
+   "minor": 0,
+   "majorName": "Combat",
+   "minorName": "Combat",
+   "skills": [
+    9,
+    8,
+    6,
+    0
+   ],
+   "skillNames": [
+    "Morale",
+    "Weaponmaster",
+    "Chaos",
+    "Fame"
+   ],
+   "startingSkills": {
+    "Morale": 1,
+    "Weaponmaster": 1,
+    "Chaos": 1,
+    "Fame": 1
+   },
+   "skillMax": {
+    "Morale": 10,
+    "Weaponmaster": 10,
+    "Chaos": 10,
+    "Fame": 10
+   },
+   "confidence": "confirmed"
+  },
+  {
+   "id": 1,
+   "name": "Templar",
+   "major": 0,
+   "minor": 1,
+   "majorName": "Combat",
+   "minorName": "Divine Magic",
+   "skills": [
+    9,
+    8,
+    2,
+    12
+   ],
+   "skillNames": [
+    "Morale",
+    "Weaponmaster",
+    "Glory",
+    "Divine Magic"
+   ],
+   "startingSkills": {
+    "Morale": 1,
+    "Weaponmaster": 1,
+    "Glory": 1,
+    "Divine Magic": 1
+   },
+   "skillMax": {
+    "Morale": 10,
+    "Weaponmaster": 10,
+    "Glory": 10,
+    "Divine Magic": 10
+   },
+   "confidence": "confirmed"
+  },
+  {
+   "id": 2,
+   "name": "Barbarian",
+   "major": 0,
+   "minor": 2,
+   "majorName": "Combat",
+   "minorName": "Rune Magic",
+   "skills": [
+    9,
+    8,
+    10,
+    13
+   ],
+   "skillNames": [
+    "Morale",
+    "Weaponmaster",
+    "Engineer",
+    "Rune Magic"
+   ],
+   "startingSkills": {
+    "Morale": 1,
+    "Weaponmaster": 1,
+    "Engineer": 1,
+    "Rune Magic": 1
+   },
+   "skillMax": {
+    "Morale": 10,
+    "Weaponmaster": 10,
+    "Engineer": 10,
+    "Rune Magic": 10
+   },
+   "confidence": "confirmed"
+  },
+  {
+   "id": 3,
+   "name": "Ranger",
+   "major": 0,
+   "minor": 3,
+   "majorName": "Combat",
+   "minorName": "Nature Magic",
+   "skills": [
+    9,
+    8,
+    11,
+    14
+   ],
+   "skillNames": [
+    "Morale",
+    "Weaponmaster",
+    "Archmage",
+    "Nature Magic"
+   ],
+   "startingSkills": {
+    "Morale": 1,
+    "Weaponmaster": 1,
+    "Archmage": 1,
+    "Nature Magic": 1
+   },
+   "skillMax": {
+    "Morale": 10,
+    "Weaponmaster": 10,
+    "Archmage": 10,
+    "Nature Magic": 10
+   },
+   "confidence": "confirmed"
+  },
+  {
+   "id": 4,
+   "name": "Flameknight",
+   "major": 0,
+   "minor": 4,
+   "majorName": "Combat",
+   "minorName": "Summoning",
+   "skills": [
+    9,
+    8,
+    11,
+    15
+   ],
+   "skillNames": [
+    "Morale",
+    "Weaponmaster",
+    "Archmage",
+    "Summoning"
+   ],
+   "startingSkills": {
+    "Morale": 1,
+    "Weaponmaster": 1,
+    "Archmage": 1,
+    "Summoning": 1
+   },
+   "skillMax": {
+    "Morale": 10,
+    "Weaponmaster": 10,
+    "Archmage": 10,
+    "Summoning": 10
+   },
+   "confidence": "confirmed"
+  },
+  {
+   "id": 5,
+   "name": "Blackguard",
+   "major": 0,
+   "minor": 5,
+   "majorName": "Combat",
+   "minorName": "Necromancy",
+   "skills": [
+    9,
+    8,
+    11,
+    16
+   ],
+   "skillNames": [
+    "Morale",
+    "Weaponmaster",
+    "Archmage",
+    "Necromancy"
+   ],
+   "startingSkills": {
+    "Morale": 1,
+    "Weaponmaster": 1,
+    "Archmage": 1,
+    "Necromancy": 1
+   },
+   "skillMax": {
+    "Morale": 10,
+    "Weaponmaster": 10,
+    "Archmage": 10,
+    "Necromancy": 10
+   },
+   "confidence": "confirmed"
+  },
+  {
+   "id": 6,
+   "name": "Paladin",
+   "major": 1,
+   "minor": 0,
+   "majorName": "Divine Magic",
+   "minorName": "Combat",
+   "skills": [
+    12,
+    7,
+    6,
+    0
+   ],
+   "skillNames": [
+    "Divine Magic",
+    "Crusader",
+    "Chaos",
+    "Fame"
+   ],
+   "startingSkills": {
+    "Divine Magic": 1,
+    "Crusader": 1,
+    "Chaos": 1,
+    "Fame": 1
+   },
+   "skillMax": {
+    "Divine Magic": 10,
+    "Crusader": 10,
+    "Chaos": 10,
+    "Fame": 10
+   },
+   "confidence": "confirmed"
+  },
+  {
+   "id": 7,
+   "name": "Priest",
+   "major": 1,
+   "minor": 1,
+   "majorName": "Divine Magic",
+   "minorName": "Divine Magic",
+   "skills": [
+    12,
+    7,
+    2
+   ],
+   "skillNames": [
+    "Divine Magic",
+    "Crusader",
+    "Glory"
+   ],
+   "startingSkills": {
+    "Divine Magic": 5,
+    "Crusader": 1,
+    "Glory": 1
+   },
+   "skillMax": {
+    "Divine Magic": 15,
+    "Crusader": 10,
+    "Glory": 10
+   },
+   "confidence": "confirmed"
+  },
+  {
+   "id": 8,
+   "name": "Cleric",
+   "major": 1,
+   "minor": 2,
+   "majorName": "Divine Magic",
+   "minorName": "Rune Magic",
+   "skills": [
+    12,
+    7,
+    10,
+    13
+   ],
+   "skillNames": [
+    "Divine Magic",
+    "Crusader",
+    "Engineer",
+    "Rune Magic"
+   ],
+   "startingSkills": {
+    "Divine Magic": 1,
+    "Crusader": 1,
+    "Engineer": 1,
+    "Rune Magic": 1
+   },
+   "skillMax": {
+    "Divine Magic": 10,
+    "Crusader": 10,
+    "Engineer": 10,
+    "Rune Magic": 10
+   },
+   "confidence": "confirmed"
+  },
+  {
+   "id": 9,
+   "name": "Monk",
+   "major": 1,
+   "minor": 3,
+   "majorName": "Divine Magic",
+   "minorName": "Nature Magic",
+   "skills": [
+    12,
+    7,
+    11,
+    14
+   ],
+   "skillNames": [
+    "Divine Magic",
+    "Crusader",
+    "Archmage",
+    "Nature Magic"
+   ],
+   "startingSkills": {
+    "Divine Magic": 1,
+    "Crusader": 1,
+    "Archmage": 1,
+    "Nature Magic": 1
+   },
+   "skillMax": {
+    "Divine Magic": 10,
+    "Crusader": 10,
+    "Archmage": 10,
+    "Nature Magic": 10
+   },
+   "confidence": "confirmed"
+  },
+  {
+   "id": 10,
+   "name": "Heretic",
+   "major": 1,
+   "minor": 4,
+   "majorName": "Divine Magic",
+   "minorName": "Summoning",
+   "skills": [
+    12,
+    7,
+    11,
+    15
+   ],
+   "skillNames": [
+    "Divine Magic",
+    "Crusader",
+    "Archmage",
+    "Summoning"
+   ],
+   "startingSkills": {
+    "Divine Magic": 1,
+    "Crusader": 1,
+    "Archmage": 1,
+    "Summoning": 1
+   },
+   "skillMax": {
+    "Divine Magic": 10,
+    "Crusader": 10,
+    "Archmage": 10,
+    "Summoning": 10
+   },
+   "confidence": "confirmed"
+  },
+  {
+   "id": 11,
+   "name": "Deathpriest",
+   "major": 1,
+   "minor": 5,
+   "majorName": "Divine Magic",
+   "minorName": "Necromancy",
+   "skills": [
+    12,
+    7,
+    11,
+    16
+   ],
+   "skillNames": [
+    "Divine Magic",
+    "Crusader",
+    "Archmage",
+    "Necromancy"
+   ],
+   "startingSkills": {
+    "Divine Magic": 1,
+    "Crusader": 1,
+    "Archmage": 1,
+    "Necromancy": 1
+   },
+   "skillMax": {
+    "Divine Magic": 10,
+    "Crusader": 10,
+    "Archmage": 10,
+    "Necromancy": 10
+   },
+   "confidence": "confirmed"
+  },
+  {
+   "id": 12,
+   "name": "Runelord",
+   "major": 2,
+   "minor": 0,
+   "majorName": "Rune Magic",
+   "minorName": "Combat",
+   "skills": [
+    13,
+    3,
+    6,
+    0
+   ],
+   "skillNames": [
+    "Rune Magic",
+    "Merchant",
+    "Chaos",
+    "Fame"
+   ],
+   "startingSkills": {
+    "Rune Magic": 1,
+    "Merchant": 1,
+    "Chaos": 1,
+    "Fame": 1
+   },
+   "skillMax": {
+    "Rune Magic": 10,
+    "Merchant": 10,
+    "Chaos": 10,
+    "Fame": 10
+   },
+   "confidence": "confirmed"
+  },
+  {
+   "id": 13,
+   "name": "Runepriest",
+   "major": 2,
+   "minor": 1,
+   "majorName": "Rune Magic",
+   "minorName": "Divine Magic",
+   "skills": [
+    13,
+    3,
+    2,
+    12
+   ],
+   "skillNames": [
+    "Rune Magic",
+    "Merchant",
+    "Glory",
+    "Divine Magic"
+   ],
+   "startingSkills": {
+    "Rune Magic": 1,
+    "Merchant": 1,
+    "Glory": 1,
+    "Divine Magic": 1
+   },
+   "skillMax": {
+    "Rune Magic": 10,
+    "Merchant": 10,
+    "Glory": 10,
+    "Divine Magic": 10
+   },
+   "confidence": "confirmed"
+  },
+  {
+   "id": 14,
+   "name": "Runemaster",
+   "major": 2,
+   "minor": 2,
+   "majorName": "Rune Magic",
+   "minorName": "Rune Magic",
+   "skills": [
+    13,
+    3,
+    10
+   ],
+   "skillNames": [
+    "Rune Magic",
+    "Merchant",
+    "Engineer"
+   ],
+   "startingSkills": {
+    "Rune Magic": 5,
+    "Merchant": 1,
+    "Engineer": 1
+   },
+   "skillMax": {
+    "Rune Magic": 15,
+    "Merchant": 10,
+    "Engineer": 10
+   },
+   "confidence": "confirmed"
+  },
+  {
+   "id": 15,
+   "name": "Runesmith",
+   "major": 2,
+   "minor": 3,
+   "majorName": "Rune Magic",
+   "minorName": "Nature Magic",
+   "skills": [
+    13,
+    3,
+    11,
+    14
+   ],
+   "skillNames": [
+    "Rune Magic",
+    "Merchant",
+    "Archmage",
+    "Nature Magic"
+   ],
+   "startingSkills": {
+    "Rune Magic": 1,
+    "Merchant": 1,
+    "Archmage": 1,
+    "Nature Magic": 1
+   },
+   "skillMax": {
+    "Rune Magic": 10,
+    "Merchant": 10,
+    "Archmage": 10,
+    "Nature Magic": 10
+   },
+   "confidence": "confirmed"
+  },
+  {
+   "id": 16,
+   "name": "Seer",
+   "major": 2,
+   "minor": 4,
+   "majorName": "Rune Magic",
+   "minorName": "Summoning",
+   "skills": [
+    13,
+    3,
+    11,
+    15
+   ],
+   "skillNames": [
+    "Rune Magic",
+    "Merchant",
+    "Archmage",
+    "Summoning"
+   ],
+   "startingSkills": {
+    "Rune Magic": 1,
+    "Merchant": 1,
+    "Archmage": 1,
+    "Summoning": 1
+   },
+   "skillMax": {
+    "Rune Magic": 10,
+    "Merchant": 10,
+    "Archmage": 10,
+    "Summoning": 10
+   },
+   "confidence": "confirmed"
+  },
+  {
+   "id": 17,
+   "name": "Gorgon",
+   "major": 2,
+   "minor": 5,
+   "majorName": "Rune Magic",
+   "minorName": "Necromancy",
+   "skills": [
+    13,
+    3,
+    11,
+    16
+   ],
+   "skillNames": [
+    "Rune Magic",
+    "Merchant",
+    "Archmage",
+    "Necromancy"
+   ],
+   "startingSkills": {
+    "Rune Magic": 1,
+    "Merchant": 1,
+    "Archmage": 1,
+    "Necromancy": 1
+   },
+   "skillMax": {
+    "Rune Magic": 10,
+    "Merchant": 10,
+    "Archmage": 10,
+    "Necromancy": 10
+   },
+   "confidence": "confirmed"
+  },
+  {
+   "id": 18,
+   "name": "Beastmaster",
+   "major": 3,
+   "minor": 0,
+   "majorName": "Nature Magic",
+   "minorName": "Combat",
+   "skills": [
+    14,
+    4,
+    6,
+    0
+   ],
+   "skillNames": [
+    "Nature Magic",
+    "Defender",
+    "Chaos",
+    "Fame"
+   ],
+   "startingSkills": {
+    "Nature Magic": 1,
+    "Defender": 1,
+    "Chaos": 1,
+    "Fame": 1
+   },
+   "skillMax": {
+    "Nature Magic": 10,
+    "Defender": 10,
+    "Chaos": 10,
+    "Fame": 10
+   },
+   "confidence": "confirmed"
+  },
+  {
+   "id": 19,
+   "name": "Heirophant",
+   "major": 3,
+   "minor": 1,
+   "majorName": "Nature Magic",
+   "minorName": "Divine Magic",
+   "skills": [
+    14,
+    4,
+    2,
+    12
+   ],
+   "skillNames": [
+    "Nature Magic",
+    "Defender",
+    "Glory",
+    "Divine Magic"
+   ],
+   "startingSkills": {
+    "Nature Magic": 1,
+    "Defender": 1,
+    "Glory": 1,
+    "Divine Magic": 1
+   },
+   "skillMax": {
+    "Nature Magic": 10,
+    "Defender": 10,
+    "Glory": 10,
+    "Divine Magic": 10
+   },
+   "confidence": "confirmed"
+  },
+  {
+   "id": 20,
+   "name": "Alchemist",
+   "major": 3,
+   "minor": 2,
+   "majorName": "Nature Magic",
+   "minorName": "Rune Magic",
+   "skills": [
+    14,
+    4,
+    10,
+    13
+   ],
+   "skillNames": [
+    "Nature Magic",
+    "Defender",
+    "Engineer",
+    "Rune Magic"
+   ],
+   "startingSkills": {
+    "Nature Magic": 1,
+    "Defender": 1,
+    "Engineer": 1,
+    "Rune Magic": 1
+   },
+   "skillMax": {
+    "Nature Magic": 10,
+    "Defender": 10,
+    "Engineer": 10,
+    "Rune Magic": 10
+   },
+   "confidence": "confirmed"
+  },
+  {
+   "id": 21,
+   "name": "Druid",
+   "major": 3,
+   "minor": 3,
+   "majorName": "Nature Magic",
+   "minorName": "Nature Magic",
+   "skills": [
+    14,
+    4,
+    11
+   ],
+   "skillNames": [
+    "Nature Magic",
+    "Defender",
+    "Archmage"
+   ],
+   "startingSkills": {
+    "Nature Magic": 5,
+    "Defender": 1,
+    "Archmage": 1
+   },
+   "skillMax": {
+    "Nature Magic": 15,
+    "Defender": 10,
+    "Archmage": 10
+   },
+   "confidence": "confirmed"
+  },
+  {
+   "id": 22,
+   "name": "Shaman",
+   "major": 3,
+   "minor": 4,
+   "majorName": "Nature Magic",
+   "minorName": "Summoning",
+   "skills": [
+    14,
+    4,
+    11,
+    15
+   ],
+   "skillNames": [
+    "Nature Magic",
+    "Defender",
+    "Archmage",
+    "Summoning"
+   ],
+   "startingSkills": {
+    "Nature Magic": 1,
+    "Defender": 1,
+    "Archmage": 1,
+    "Summoning": 1
+   },
+   "skillMax": {
+    "Nature Magic": 10,
+    "Defender": 10,
+    "Archmage": 10,
+    "Summoning": 10
+   },
+   "confidence": "confirmed"
+  },
+  {
+   "id": 23,
+   "name": "Black Druid",
+   "major": 3,
+   "minor": 5,
+   "majorName": "Nature Magic",
+   "minorName": "Necromancy",
+   "skills": [
+    14,
+    4,
+    11,
+    16
+   ],
+   "skillNames": [
+    "Nature Magic",
+    "Defender",
+    "Archmage",
+    "Necromancy"
+   ],
+   "startingSkills": {
+    "Nature Magic": 1,
+    "Defender": 1,
+    "Archmage": 1,
+    "Necromancy": 1
+   },
+   "skillMax": {
+    "Nature Magic": 10,
+    "Defender": 10,
+    "Archmage": 10,
+    "Necromancy": 10
+   },
+   "confidence": "confirmed"
+  },
+  {
+   "id": 24,
+   "name": "Battlemage",
+   "major": 4,
+   "minor": 0,
+   "majorName": "Summoning",
+   "minorName": "Combat",
+   "skills": [
+    15,
+    1,
+    6,
+    0
+   ],
+   "skillNames": [
+    "Summoning",
+    "Gate",
+    "Chaos",
+    "Fame"
+   ],
+   "startingSkills": {
+    "Summoning": 1,
+    "Gate": 1,
+    "Chaos": 1,
+    "Fame": 1
+   },
+   "skillMax": {
+    "Summoning": 10,
+    "Gate": 10,
+    "Chaos": 10,
+    "Fame": 10
+   },
+   "confidence": "confirmed"
+  },
+  {
+   "id": 25,
+   "name": "Mystic",
+   "major": 4,
+   "minor": 1,
+   "majorName": "Summoning",
+   "minorName": "Divine Magic",
+   "skills": [
+    15,
+    1,
+    2,
+    12
+   ],
+   "skillNames": [
+    "Summoning",
+    "Gate",
+    "Glory",
+    "Divine Magic"
+   ],
+   "startingSkills": {
+    "Summoning": 1,
+    "Gate": 1,
+    "Glory": 1,
+    "Divine Magic": 1
+   },
+   "skillMax": {
+    "Summoning": 10,
+    "Gate": 10,
+    "Glory": 10,
+    "Divine Magic": 10
+   },
+   "confidence": "confirmed"
+  },
+  {
+   "id": 26,
+   "name": "Conjuror",
+   "major": 4,
+   "minor": 2,
+   "majorName": "Summoning",
+   "minorName": "Rune Magic",
+   "skills": [
+    15,
+    1,
+    10,
+    13
+   ],
+   "skillNames": [
+    "Summoning",
+    "Gate",
+    "Engineer",
+    "Rune Magic"
+   ],
+   "startingSkills": {
+    "Summoning": 1,
+    "Gate": 1,
+    "Engineer": 1,
+    "Rune Magic": 1
+   },
+   "skillMax": {
+    "Summoning": 10,
+    "Gate": 10,
+    "Engineer": 10,
+    "Rune Magic": 10
+   },
+   "confidence": "confirmed"
+  },
+  {
+   "id": 27,
+   "name": "Elementalist",
+   "major": 4,
+   "minor": 3,
+   "majorName": "Summoning",
+   "minorName": "Nature Magic",
+   "skills": [
+    15,
+    1,
+    11,
+    14
+   ],
+   "skillNames": [
+    "Summoning",
+    "Gate",
+    "Archmage",
+    "Nature Magic"
+   ],
+   "startingSkills": {
+    "Summoning": 1,
+    "Gate": 1,
+    "Archmage": 1,
+    "Nature Magic": 1
+   },
+   "skillMax": {
+    "Summoning": 10,
+    "Gate": 10,
+    "Archmage": 10,
+    "Nature Magic": 10
+   },
+   "confidence": "confirmed"
+  },
+  {
+   "id": 28,
+   "name": "Summoner",
+   "major": 4,
+   "minor": 4,
+   "majorName": "Summoning",
+   "minorName": "Summoning",
+   "skills": [
+    15,
+    1,
+    11
+   ],
+   "skillNames": [
+    "Summoning",
+    "Gate",
+    "Archmage"
+   ],
+   "startingSkills": {
+    "Summoning": 5,
+    "Gate": 1,
+    "Archmage": 1
+   },
+   "skillMax": {
+    "Summoning": 15,
+    "Gate": 10,
+    "Archmage": 10
+   },
+   "confidence": "confirmed"
+  },
+  {
+   "id": 29,
+   "name": "Sorceror",
+   "major": 4,
+   "minor": 5,
+   "majorName": "Summoning",
+   "minorName": "Necromancy",
+   "skills": [
+    15,
+    1,
+    11,
+    16
+   ],
+   "skillNames": [
+    "Summoning",
+    "Gate",
+    "Archmage",
+    "Necromancy"
+   ],
+   "startingSkills": {
+    "Summoning": 1,
+    "Gate": 1,
+    "Archmage": 1,
+    "Necromancy": 1
+   },
+   "skillMax": {
+    "Summoning": 10,
+    "Gate": 10,
+    "Archmage": 10,
+    "Necromancy": 10
+   },
+   "confidence": "confirmed"
+  },
+  {
+   "id": 30,
+   "name": "Death Knight",
+   "major": 5,
+   "minor": 0,
+   "majorName": "Necromancy",
+   "minorName": "Combat",
+   "skills": [
+    16,
+    5,
+    6,
+    0
+   ],
+   "skillNames": [
+    "Necromancy",
+    "Anti-Magic",
+    "Chaos",
+    "Fame"
+   ],
+   "startingSkills": {
+    "Necromancy": 1,
+    "Anti-Magic": 1,
+    "Chaos": 1,
+    "Fame": 1
+   },
+   "skillMax": {
+    "Necromancy": 10,
+    "Anti-Magic": 10,
+    "Chaos": 10,
+    "Fame": 10
+   },
+   "confidence": "confirmed"
+  },
+  {
+   "id": 31,
+   "name": "Plague Priest",
+   "major": 5,
+   "minor": 1,
+   "majorName": "Necromancy",
+   "minorName": "Divine Magic",
+   "skills": [
+    16,
+    5,
+    2,
+    12
+   ],
+   "skillNames": [
+    "Necromancy",
+    "Anti-Magic",
+    "Glory",
+    "Divine Magic"
+   ],
+   "startingSkills": {
+    "Necromancy": 1,
+    "Anti-Magic": 1,
+    "Glory": 1,
+    "Divine Magic": 1
+   },
+   "skillMax": {
+    "Necromancy": 10,
+    "Anti-Magic": 10,
+    "Glory": 10,
+    "Divine Magic": 10
+   },
+   "confidence": "confirmed"
+  },
+  {
+   "id": 32,
+   "name": "Cabalist",
+   "major": 5,
+   "minor": 2,
+   "majorName": "Necromancy",
+   "minorName": "Rune Magic",
+   "skills": [
+    16,
+    5,
+    10,
+    13
+   ],
+   "skillNames": [
+    "Necromancy",
+    "Anti-Magic",
+    "Engineer",
+    "Rune Magic"
+   ],
+   "startingSkills": {
+    "Necromancy": 1,
+    "Anti-Magic": 1,
+    "Engineer": 1,
+    "Rune Magic": 1
+   },
+   "skillMax": {
+    "Necromancy": 10,
+    "Anti-Magic": 10,
+    "Engineer": 10,
+    "Rune Magic": 10
+   },
+   "confidence": "confirmed"
+  },
+  {
+   "id": 33,
+   "name": "Warlock",
+   "major": 5,
+   "minor": 3,
+   "majorName": "Necromancy",
+   "minorName": "Nature Magic",
+   "skills": [
+    16,
+    5,
+    11,
+    14
+   ],
+   "skillNames": [
+    "Necromancy",
+    "Anti-Magic",
+    "Archmage",
+    "Nature Magic"
+   ],
+   "startingSkills": {
+    "Necromancy": 1,
+    "Anti-Magic": 1,
+    "Archmage": 1,
+    "Nature Magic": 1
+   },
+   "skillMax": {
+    "Necromancy": 10,
+    "Anti-Magic": 10,
+    "Archmage": 10,
+    "Nature Magic": 10
+   },
+   "confidence": "confirmed"
+  },
+  {
+   "id": 34,
+   "name": "Ghoul",
+   "major": 5,
+   "minor": 4,
+   "majorName": "Necromancy",
+   "minorName": "Summoning",
+   "skills": [
+    16,
+    5,
+    11,
+    15
+   ],
+   "skillNames": [
+    "Necromancy",
+    "Anti-Magic",
+    "Archmage",
+    "Summoning"
+   ],
+   "startingSkills": {
+    "Necromancy": 1,
+    "Anti-Magic": 1,
+    "Archmage": 1,
+    "Summoning": 1
+   },
+   "skillMax": {
+    "Necromancy": 10,
+    "Anti-Magic": 10,
+    "Archmage": 10,
+    "Summoning": 10
+   },
+   "confidence": "confirmed"
+  },
+  {
+   "id": 35,
+   "name": "Necromancer",
+   "major": 5,
+   "minor": 5,
+   "majorName": "Necromancy",
+   "minorName": "Necromancy",
+   "skills": [
+    16,
+    5,
+    11
+   ],
+   "skillNames": [
+    "Necromancy",
+    "Anti-Magic",
+    "Archmage"
+   ],
+   "startingSkills": {
+    "Necromancy": 5,
+    "Anti-Magic": 1,
+    "Archmage": 1
+   },
+   "skillMax": {
+    "Necromancy": 15,
+    "Anti-Magic": 10,
+    "Archmage": 10
+   },
+   "confidence": "confirmed"
+  }
+ ],
+ "trees": [
+  {
+   "id": 0,
+   "major": "Combat",
+   "buildings": [
+    "COMBAT0",
+    "COMBAT1",
+    "COMBAT2",
+    "COMBAT3",
+    "COMBAT4",
+    "COMBAT5",
+    "COMBAT6",
+    "COMBAT7",
+    "COMBAT8",
+    "COMBAT9",
+    "COMBAT10",
+    "COMBAT11",
+    "COMBAT12",
+    "COMBAT13",
+    "COMBAT14",
+    "COMBAT15",
+    "COMBAT16",
+    "COMBAT17",
+    "COMBAT18",
+    "COMBAT19",
+    "COMBAT20",
+    "COMBAT21",
+    "COMBAT22"
+   ],
+   "slotsUsed": 23,
+   "startingBuildings": [
+    "COMBAT0",
+    "COMBAT4"
+   ],
+   "confidence": "confirmed"
+  },
+  {
+   "id": 1,
+   "major": "Divine Magic",
+   "buildings": [
+    "DIVINE0",
+    "DIVINE1",
+    "DIVINE2",
+    "DIVINE3",
+    "DIVINE4",
+    "DIVINE5",
+    "DIVINE6",
+    "DIVINE7",
+    "DIVINE8",
+    "DIVINE9",
+    "DIVINE10",
+    "DIVINE11",
+    "DIVINE12",
+    "DIVINE13",
+    "DIVINE14",
+    "DIVINE15",
+    "DIVINE16",
+    "DIVINE17",
+    "DIVINE18",
+    "DIVINE19",
+    "DIVINE20",
+    "DIVINE21",
+    "DIVINE22"
+   ],
+   "slotsUsed": 23,
+   "startingBuildings": [
+    "DIVINE0",
+    "DIVINE4"
+   ],
+   "confidence": "confirmed"
+  },
+  {
+   "id": 2,
+   "major": "Rune Magic",
+   "buildings": [
+    "RUNE0",
+    "RUNE1",
+    "RUNE2",
+    "RUNE3",
+    "RUNE4",
+    "RUNE5",
+    "RUNE6",
+    "RUNE7",
+    "RUNE8",
+    "RUNE9",
+    "RUNE10",
+    "RUNE11",
+    "RUNE12",
+    "RUNE13",
+    "RUNE14",
+    "RUNE15",
+    "RUNE16",
+    "RUNE17",
+    "RUNE18",
+    "RUNE19",
+    "RUNE20",
+    "RUNE21",
+    "RUNE22"
+   ],
+   "slotsUsed": 23,
+   "startingBuildings": [
+    "RUNE0",
+    "RUNE4"
+   ],
+   "confidence": "confirmed"
+  },
+  {
+   "id": 3,
+   "major": "Nature Magic",
+   "buildings": [
+    "NATURE0",
+    "NATURE1",
+    "NATURE2",
+    "NATURE3",
+    "NATURE4",
+    "NATURE5",
+    "NATURE6",
+    "NATURE7",
+    "NATURE8",
+    "NATURE9",
+    "NATURE10",
+    "NATURE11",
+    "NATURE12",
+    "NATURE13",
+    "NATURE14",
+    "NATURE15",
+    "NATURE16",
+    "NATURE17",
+    "NATURE18",
+    "NATURE19",
+    "NATURE20",
+    "NATURE21",
+    "NATURE22"
+   ],
+   "slotsUsed": 23,
+   "startingBuildings": [
+    "NATURE0",
+    "NATURE4"
+   ],
+   "confidence": "confirmed"
+  },
+  {
+   "id": 4,
+   "major": "Summoning",
+   "buildings": [
+    "SUMMONING0",
+    "SUMMONING1",
+    "SUMMONING2",
+    "SUMMONING3",
+    "SUMMONING4",
+    "SUMMONING5",
+    "SUMMONING6",
+    "SUMMONING7",
+    "SUMMONING8",
+    "SUMMONING9",
+    "SUMMONING10",
+    "SUMMONING11",
+    "SUMMONING12",
+    "SUMMONING13",
+    "SUMMONING14",
+    "SUMMONING15",
+    "SUMMONING16",
+    "SUMMONING17",
+    "SUMMONING18",
+    "SUMMONING19",
+    "SUMMONING20",
+    "SUMMONING21",
+    "SUMMONING22"
+   ],
+   "slotsUsed": 23,
+   "startingBuildings": [
+    "SUMMONING0",
+    "SUMMONING4"
+   ],
+   "confidence": "confirmed"
+  },
+  {
+   "id": 5,
+   "major": "Necromancy",
+   "buildings": [
+    "NECROMANCY0",
+    "NECROMANCY1",
+    "NECROMANCY2",
+    "NECROMANCY3",
+    "NECROMANCY4",
+    "NECROMANCY5",
+    "NECROMANCY6",
+    "NECROMANCY7",
+    "NECROMANCY8",
+    "NECROMANCY9",
+    "NECROMANCY10",
+    "NECROMANCY11",
+    "NECROMANCY12",
+    "NECROMANCY13",
+    "NECROMANCY14",
+    "NECROMANCY15",
+    "NECROMANCY16",
+    "NECROMANCY17",
+    "NECROMANCY18",
+    "NECROMANCY19",
+    "NECROMANCY20",
+    "NECROMANCY21",
+    "NECROMANCY22"
+   ],
+   "slotsUsed": 23,
+   "startingBuildings": [
+    "NECROMANCY0",
+    "NECROMANCY4"
+   ],
+   "confidence": "confirmed"
+  }
+ ],
+ "skills": [
+  {
+   "id": 0,
+   "name": "Fame",
+   "description": "",
+   "maxLevel": 10,
+   "confidence": "confirmed",
+   "perLevel": {
+    "allyChancePct": [
+     4,
+     8,
+     12,
+     16,
+     20,
+     24,
+     28,
+     32,
+     36,
+     40
+    ],
+    "allyDiscountPct": [
+     5,
+     10,
+     15,
+     20,
+     25,
+     30,
+     35,
+     40,
+     45,
+     50
+    ]
+   },
+   "perLevelConfidence": "text"
+  },
+  {
+   "id": 1,
+   "name": "Gate",
+   "description": "",
+   "maxLevel": 10,
+   "confidence": "confirmed",
+   "perLevel": {
+    "summonCombat": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "summonLife": [
+     0,
+     1,
+     2,
+     3,
+     3,
+     3,
+     4,
+     5,
+     6,
+     6
+    ],
+    "summonExtraLevels": [
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2
+    ],
+    "note": "code table (magic.md); Help text differs"
+   },
+   "perLevelConfidence": "confirmed"
+  },
+  {
+   "id": 2,
+   "name": "Glory",
+   "description": "",
+   "maxLevel": 10,
+   "confidence": "confirmed",
+   "perLevel": {
+    "heroChancePct": [
+     4,
+     8,
+     12,
+     16,
+     20,
+     24,
+     28,
+     32,
+     36,
+     40
+    ],
+    "heroDiscountPct": [
+     5,
+     10,
+     15,
+     20,
+     25,
+     30,
+     35,
+     40,
+     45,
+     50
+    ],
+    "note": "Help shows 26% at level 9 (typo for 36%)"
+   },
+   "perLevelConfidence": "text"
+  },
+  {
+   "id": 3,
+   "name": "Merchant",
+   "description": "",
+   "maxLevel": 10,
+   "confidence": "confirmed",
+   "perLevel": {
+    "incomePct": [
+     10,
+     20,
+     30,
+     40,
+     50,
+     60,
+     70,
+     80,
+     90,
+     100
+    ],
+    "itemOfferPct": [
+     3,
+     6,
+     9,
+     12,
+     15,
+     18,
+     21,
+     24,
+     27,
+     30
+    ],
+    "itemPriceCutPct": [
+     2,
+     4,
+     6,
+     8,
+     10,
+     12,
+     14,
+     16,
+     18,
+     20
+    ]
+   },
+   "perLevelConfidence": "text"
+  },
+  {
+   "id": 4,
+   "name": "Defender",
+   "description": "",
+   "maxLevel": 10,
+   "confidence": "confirmed",
+   "perLevel": {
+    "unitLifeInCity": [
+     2,
+     2,
+     3,
+     3,
+     4,
+     4,
+     5,
+     5,
+     6,
+     7
+    ],
+    "towerDamage": [
+     1,
+     2,
+     2,
+     3,
+     3,
+     4,
+     4,
+     5,
+     5,
+     6
+    ]
+   },
+   "perLevelConfidence": "text"
+  },
+  {
+   "id": 5,
+   "name": "Anti-Magic",
+   "description": "",
+   "maxLevel": 10,
+   "confidence": "confirmed",
+   "perLevel": {
+    "magicResistPct": [
+     5,
+     10,
+     15,
+     20,
+     25,
+     30,
+     35,
+     40,
+     45,
+     50
+    ],
+    "suppressEnemySpellPctPerUnit": [
+     5,
+     10,
+     15,
+     20,
+     25,
+     30,
+     35,
+     40,
+     45,
+     50
+    ]
+   },
+   "perLevelConfidence": "text"
+  },
+  {
+   "id": 6,
+   "name": "Chaos",
+   "description": "",
+   "maxLevel": 10,
+   "confidence": "confirmed",
+   "perLevel": {
+    "enemyMorale": [
+     -1,
+     -1,
+     -2,
+     -2,
+     -3,
+     -3,
+     -4,
+     -4,
+     -5,
+     -5
+    ],
+    "enemyMoraleFloor": [
+     0,
+     -1,
+     -1,
+     -2,
+     -2,
+     -3,
+     -3,
+     -4,
+     -4,
+     -5
+    ]
+   },
+   "perLevelConfidence": "text"
+  },
+  {
+   "id": 7,
+   "name": "Crusader",
+   "description": "",
+   "maxLevel": 10,
+   "confidence": "confirmed",
+   "perLevel": {
+    "moveBonus": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     2,
+     2,
+     3
+    ],
+    "unitLifeWhenAttacking": [
+     1,
+     1,
+     1,
+     2,
+     2,
+     2,
+     3,
+     3,
+     4,
+     4
+    ],
+    "siegePct": [
+     10,
+     20,
+     30,
+     30,
+     40,
+     40,
+     40,
+     50,
+     50,
+     60
+    ]
+   },
+   "perLevelConfidence": "text"
+  },
+  {
+   "id": 8,
+   "name": "Weaponmaster",
+   "description": "",
+   "maxLevel": 10,
+   "confidence": "confirmed",
+   "perLevel": {
+    "stackXpPct": [
+     10,
+     20,
+     30,
+     40,
+     50,
+     60,
+     70,
+     80,
+     90,
+     100
+    ],
+    "newUnitStartXp": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ]
+   },
+   "perLevelConfidence": "text"
+  },
+  {
+   "id": 9,
+   "name": "Morale",
+   "description": "",
+   "maxLevel": 10,
+   "confidence": "confirmed",
+   "perLevel": {
+    "morale": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ]
+   },
+   "perLevelConfidence": "text"
+  },
+  {
+   "id": 10,
+   "name": "Engineer",
+   "description": "",
+   "maxLevel": 10,
+   "confidence": "confirmed",
+   "perLevel": {
+    "fortifyDiscountPct": [
+     10,
+     20,
+     25,
+     30,
+     35,
+     40,
+     45,
+     50,
+     55,
+     60
+    ],
+    "towerLife": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "freeCityLevel2From": 6,
+    "freeCityLevel3From": 10,
+    "siteUpgrades": {
+     "1": "Well -> Aqueduct (1000)",
+     "4": "Forge -> Foundry (1000)",
+     "7": "Farm -> Inn (1000)",
+     "10": "Timbermill -> Windmill (2000)"
+    },
+    "note": "site upgrade levels from Readme_105; Help lists another order"
+   },
+   "perLevelConfidence": "text"
+  },
+  {
+   "id": 11,
+   "name": "Archmage",
+   "description": "",
+   "maxLevel": 10,
+   "confidence": "confirmed",
+   "perLevel": {
+    "startManaBonus": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "maxManaBonus": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "manaRegenBonus": [
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     2,
+     2,
+     3,
+     3
+    ]
+   },
+   "perLevelConfidence": "confirmed"
+  },
+  {
+   "id": 12,
+   "name": "Divine Magic",
+   "description": "",
+   "maxLevel": 10,
+   "confidence": "confirmed",
+   "perLevel": {
+    "researchTurnsOffCommon": "1 per 3 points",
+    "researchTurnsOffRare": "1 per 2 points",
+    "researchTurnsOffArcane": "1 per point to 10, then at 13 and 15",
+    "distanceSurchargeOffPerPoint": 1
+   },
+   "maxLevelIfMajorEqualsMinor": 15,
+   "classSphere": 1,
+   "perLevelConfidence": "text"
+  },
+  {
+   "id": 13,
+   "name": "Rune Magic",
+   "description": "",
+   "maxLevel": 10,
+   "confidence": "confirmed",
+   "perLevel": {
+    "researchTurnsOffCommon": "1 per 3 points",
+    "researchTurnsOffRare": "1 per 2 points",
+    "researchTurnsOffArcane": "1 per point to 10, then at 13 and 15",
+    "distanceSurchargeOffPerPoint": 1
+   },
+   "maxLevelIfMajorEqualsMinor": 15,
+   "classSphere": 2,
+   "perLevelConfidence": "text"
+  },
+  {
+   "id": 14,
+   "name": "Nature Magic",
+   "description": "",
+   "maxLevel": 10,
+   "confidence": "confirmed",
+   "perLevel": {
+    "researchTurnsOffCommon": "1 per 3 points",
+    "researchTurnsOffRare": "1 per 2 points",
+    "researchTurnsOffArcane": "1 per point to 10, then at 13 and 15",
+    "distanceSurchargeOffPerPoint": 1
+   },
+   "maxLevelIfMajorEqualsMinor": 15,
+   "classSphere": 3,
+   "perLevelConfidence": "text"
+  },
+  {
+   "id": 15,
+   "name": "Summoning",
+   "description": "",
+   "maxLevel": 10,
+   "confidence": "confirmed",
+   "perLevel": {
+    "researchTurnsOffCommon": "1 per 3 points",
+    "researchTurnsOffRare": "1 per 2 points",
+    "researchTurnsOffArcane": "1 per point to 10, then at 13 and 15",
+    "distanceSurchargeOffPerPoint": 1
+   },
+   "maxLevelIfMajorEqualsMinor": 15,
+   "classSphere": 4,
+   "perLevelConfidence": "text"
+  },
+  {
+   "id": 16,
+   "name": "Necromancy",
+   "description": "",
+   "maxLevel": 10,
+   "confidence": "confirmed",
+   "perLevel": {
+    "researchTurnsOffCommon": "1 per 3 points",
+    "researchTurnsOffRare": "1 per 2 points",
+    "researchTurnsOffArcane": "1 per point to 10, then at 13 and 15",
+    "distanceSurchargeOffPerPoint": 1
+   },
+   "maxLevelIfMajorEqualsMinor": 15,
+   "classSphere": 5,
+   "perLevelConfidence": "text"
+  }
+ ],
+ "buildings": [
+  {
+   "id": "COMBAT0",
+   "tree": 0,
+   "slot": 0,
+   "name": "Level 1 Walls",
+   "effectId": 0,
+   "value": 1,
+   "effect": "Tower Damage +1",
+   "requires": null,
+   "builtAtStart": true,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "COMBAT1",
+   "tree": 0,
+   "slot": 1,
+   "name": "Level 2 Walls",
+   "effectId": 0,
+   "value": 1,
+   "effect": "Tower Damage +1",
+   "requires": "COMBAT0",
+   "builtAtStart": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "COMBAT2",
+   "tree": 0,
+   "slot": 2,
+   "name": "Level 3 Walls",
+   "effectId": 0,
+   "value": 1,
+   "effect": "Tower Damage +1",
+   "requires": "COMBAT1",
+   "builtAtStart": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "COMBAT3",
+   "tree": 0,
+   "slot": 3,
+   "name": "Level 4 Walls",
+   "effectId": 0,
+   "value": 1,
+   "effect": "Tower Damage +1",
+   "requires": "COMBAT2",
+   "builtAtStart": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "COMBAT4",
+   "tree": 0,
+   "slot": 4,
+   "name": "Village Hall",
+   "effectId": 1,
+   "value": 4,
+   "effect": "Tower Life +4",
+   "requires": null,
+   "builtAtStart": true,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "COMBAT5",
+   "tree": 0,
+   "slot": 5,
+   "name": "Town Hall",
+   "effectId": 1,
+   "value": 4,
+   "effect": "Tower Life +4",
+   "requires": "COMBAT4",
+   "builtAtStart": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "COMBAT6",
+   "tree": 0,
+   "slot": 6,
+   "name": "City Hall",
+   "effectId": 1,
+   "value": 4,
+   "effect": "Tower Life +4",
+   "requires": "COMBAT5",
+   "builtAtStart": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "COMBAT7",
+   "tree": 0,
+   "slot": 7,
+   "name": "Capital",
+   "effectId": 1,
+   "value": 4,
+   "effect": "Tower Life +4",
+   "requires": "COMBAT6",
+   "builtAtStart": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "COMBAT8",
+   "tree": 0,
+   "slot": 8,
+   "name": "Sty",
+   "effectId": 3,
+   "value": 2,
+   "effect": "Unit Combat +2",
+   "requires": null,
+   "builtAtStart": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "COMBAT9",
+   "tree": 0,
+   "slot": 9,
+   "name": "Pit",
+   "effectId": 3,
+   "value": 2,
+   "effect": "Unit Combat +2",
+   "requires": null,
+   "builtAtStart": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "COMBAT10",
+   "tree": 0,
+   "slot": 10,
+   "name": "Sink Hole",
+   "effectId": 3,
+   "value": 2,
+   "effect": "Unit Combat +2",
+   "requires": null,
+   "builtAtStart": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "COMBAT11",
+   "tree": 0,
+   "slot": 11,
+   "name": "Vat",
+   "effectId": 14,
+   "value": 3,
+   "effect": "Unit Life +3",
+   "requires": null,
+   "builtAtStart": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "COMBAT12",
+   "tree": 0,
+   "slot": 12,
+   "name": "Rock Quarry",
+   "effectId": 10,
+   "value": 30,
+   "effect": "Income +30",
+   "requires": null,
+   "builtAtStart": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "COMBAT13",
+   "tree": 0,
+   "slot": 13,
+   "name": "Shaman Spire",
+   "effectId": 5,
+   "value": 1,
+   "effect": "Mana Regeneration +1",
+   "requires": null,
+   "builtAtStart": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "COMBAT14",
+   "tree": 0,
+   "slot": 14,
+   "name": "Shaman Turret",
+   "effectId": 6,
+   "value": 2,
+   "effect": "Maximum Mana +2",
+   "requires": "COMBAT13",
+   "builtAtStart": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "COMBAT15",
+   "tree": 0,
+   "slot": 15,
+   "name": "Shaman Tower",
+   "effectId": 6,
+   "value": 2,
+   "effect": "Maximum Mana +2",
+   "requires": "COMBAT14",
+   "builtAtStart": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "COMBAT16",
+   "tree": 0,
+   "slot": 16,
+   "name": "Pen",
+   "effectId": 10,
+   "value": 30,
+   "effect": "Income +30",
+   "requires": null,
+   "builtAtStart": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "COMBAT17",
+   "tree": 0,
+   "slot": 17,
+   "name": "Hovel",
+   "effectId": 13,
+   "value": 1,
+   "effect": "Morale +1",
+   "requires": null,
+   "builtAtStart": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "COMBAT18",
+   "tree": 0,
+   "slot": 18,
+   "name": "Overseer",
+   "effectId": 13,
+   "value": 1,
+   "effect": "Morale +1",
+   "requires": "COMBAT6",
+   "builtAtStart": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "COMBAT19",
+   "tree": 0,
+   "slot": 19,
+   "name": "Gateway of Thorns",
+   "effectId": 4,
+   "value": 1,
+   "effect": "Unit Movement +1",
+   "requires": null,
+   "builtAtStart": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "COMBAT20",
+   "tree": 0,
+   "slot": 20,
+   "name": "Prison Cages",
+   "effectId": 9,
+   "value": 20,
+   "effect": "Gold per defending unit +20",
+   "requires": null,
+   "builtAtStart": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "COMBAT21",
+   "tree": 0,
+   "slot": 21,
+   "name": "Temple of War",
+   "effectId": 8,
+   "value": 1,
+   "effect": "Quests",
+   "requires": null,
+   "builtAtStart": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "COMBAT22",
+   "tree": 0,
+   "slot": 22,
+   "name": "Grinder",
+   "effectId": 14,
+   "value": 3,
+   "effect": "Unit Life +3",
+   "requires": "COMBAT11",
+   "builtAtStart": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "DIVINE0",
+   "tree": 1,
+   "slot": 0,
+   "name": "Level 1 Walls",
+   "effectId": 0,
+   "value": 1,
+   "effect": "Tower Damage +1",
+   "requires": null,
+   "builtAtStart": true,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "DIVINE1",
+   "tree": 1,
+   "slot": 1,
+   "name": "Level 2 Walls",
+   "effectId": 0,
+   "value": 1,
+   "effect": "Tower Damage +1",
+   "requires": "DIVINE0",
+   "builtAtStart": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "DIVINE2",
+   "tree": 1,
+   "slot": 2,
+   "name": "Level 3 Walls",
+   "effectId": 0,
+   "value": 1,
+   "effect": "Tower Damage +1",
+   "requires": "DIVINE1",
+   "builtAtStart": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "DIVINE3",
+   "tree": 1,
+   "slot": 3,
+   "name": "Level 4 Walls",
+   "effectId": 0,
+   "value": 1,
+   "effect": "Tower Damage +1",
+   "requires": "DIVINE2",
+   "builtAtStart": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "DIVINE4",
+   "tree": 1,
+   "slot": 4,
+   "name": "Village Hall",
+   "effectId": 1,
+   "value": 4,
+   "effect": "Tower Life +4",
+   "requires": null,
+   "builtAtStart": true,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "DIVINE5",
+   "tree": 1,
+   "slot": 5,
+   "name": "Town Hall",
+   "effectId": 1,
+   "value": 4,
+   "effect": "Tower Life +4",
+   "requires": "DIVINE4",
+   "builtAtStart": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "DIVINE6",
+   "tree": 1,
+   "slot": 6,
+   "name": "City Hall",
+   "effectId": 1,
+   "value": 4,
+   "effect": "Tower Life +4",
+   "requires": "DIVINE5",
+   "builtAtStart": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "DIVINE7",
+   "tree": 1,
+   "slot": 7,
+   "name": "Capital",
+   "effectId": 1,
+   "value": 4,
+   "effect": "Tower Life +4",
+   "requires": "DIVINE6",
+   "builtAtStart": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "DIVINE8",
+   "tree": 1,
+   "slot": 8,
+   "name": "Barracks",
+   "effectId": 2,
+   "value": 1,
+   "effect": "Production Time -1",
+   "requires": null,
+   "builtAtStart": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "DIVINE9",
+   "tree": 1,
+   "slot": 9,
+   "name": "Armory",
+   "effectId": 14,
+   "value": 3,
+   "effect": "Unit Life +3",
+   "requires": null,
+   "builtAtStart": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "DIVINE10",
+   "tree": 1,
+   "slot": 10,
+   "name": "Archery Range",
+   "effectId": 3,
+   "value": 2,
+   "effect": "Unit Combat +2",
+   "requires": null,
+   "builtAtStart": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "DIVINE11",
+   "tree": 1,
+   "slot": 11,
+   "name": "Stables",
+   "effectId": 4,
+   "value": 1,
+   "effect": "Unit Movement +1",
+   "requires": null,
+   "builtAtStart": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "DIVINE12",
+   "tree": 1,
+   "slot": 12,
+   "name": "Mage Spire",
+   "effectId": 5,
+   "value": 1,
+   "effect": "Mana Regeneration +1",
+   "requires": null,
+   "builtAtStart": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "DIVINE13",
+   "tree": 1,
+   "slot": 13,
+   "name": "Mage Turret",
+   "effectId": 5,
+   "value": 1,
+   "effect": "Mana Regeneration +1",
+   "requires": "DIVINE12",
+   "builtAtStart": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "DIVINE14",
+   "tree": 1,
+   "slot": 14,
+   "name": "Mage Tower",
+   "effectId": 5,
+   "value": 1,
+   "effect": "Mana Regeneration +1",
+   "requires": "DIVINE13",
+   "builtAtStart": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "DIVINE15",
+   "tree": 1,
+   "slot": 15,
+   "name": "Inn",
+   "effectId": 7,
+   "value": 20,
+   "effect": "Hero Cost -20%",
+   "requires": null,
+   "builtAtStart": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "DIVINE16",
+   "tree": 1,
+   "slot": 16,
+   "name": "Bureau",
+   "effectId": 4,
+   "value": 1,
+   "effect": "Unit Movement +1",
+   "requires": null,
+   "builtAtStart": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "DIVINE17",
+   "tree": 1,
+   "slot": 17,
+   "name": "Temple",
+   "effectId": 8,
+   "value": 1,
+   "effect": "Quests",
+   "requires": null,
+   "builtAtStart": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "DIVINE18",
+   "tree": 1,
+   "slot": 18,
+   "name": "Prison",
+   "effectId": 9,
+   "value": 20,
+   "effect": "Gold per defending unit +20",
+   "requires": null,
+   "builtAtStart": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "DIVINE19",
+   "tree": 1,
+   "slot": 19,
+   "name": "Marketplace",
+   "effectId": 10,
+   "value": 30,
+   "effect": "Income +30",
+   "requires": null,
+   "builtAtStart": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "DIVINE20",
+   "tree": 1,
+   "slot": 20,
+   "name": "Banking Center",
+   "effectId": 10,
+   "value": 30,
+   "effect": "Income +30",
+   "requires": "DIVINE19",
+   "builtAtStart": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "DIVINE21",
+   "tree": 1,
+   "slot": 21,
+   "name": "Mint",
+   "effectId": 10,
+   "value": 30,
+   "effect": "Income +30",
+   "requires": "DIVINE19",
+   "builtAtStart": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "DIVINE22",
+   "tree": 1,
+   "slot": 22,
+   "name": "Recruiting Office",
+   "effectId": 7,
+   "value": 20,
+   "effect": "Hero Cost -20%",
+   "requires": null,
+   "builtAtStart": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "RUNE0",
+   "tree": 2,
+   "slot": 0,
+   "name": "Level 1 Walls",
+   "effectId": 0,
+   "value": 1,
+   "effect": "Tower Damage +1",
+   "requires": null,
+   "builtAtStart": true,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "RUNE1",
+   "tree": 2,
+   "slot": 1,
+   "name": "Level 2 Walls",
+   "effectId": 0,
+   "value": 1,
+   "effect": "Tower Damage +1",
+   "requires": "RUNE0",
+   "builtAtStart": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "RUNE2",
+   "tree": 2,
+   "slot": 2,
+   "name": "Level 3 Walls",
+   "effectId": 0,
+   "value": 1,
+   "effect": "Tower Damage +1",
+   "requires": "RUNE1",
+   "builtAtStart": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "RUNE3",
+   "tree": 2,
+   "slot": 3,
+   "name": "Level 4 Walls",
+   "effectId": 0,
+   "value": 1,
+   "effect": "Tower Damage +1",
+   "requires": "RUNE2",
+   "builtAtStart": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "RUNE4",
+   "tree": 2,
+   "slot": 4,
+   "name": "Camp",
+   "effectId": 1,
+   "value": 5,
+   "effect": "Tower Life +5",
+   "requires": null,
+   "builtAtStart": true,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "RUNE5",
+   "tree": 2,
+   "slot": 5,
+   "name": "Fort",
+   "effectId": 1,
+   "value": 5,
+   "effect": "Tower Life +5",
+   "requires": "RUNE4",
+   "builtAtStart": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "RUNE6",
+   "tree": 2,
+   "slot": 6,
+   "name": "Bailey",
+   "effectId": 1,
+   "value": 5,
+   "effect": "Tower Life +5",
+   "requires": "RUNE5",
+   "builtAtStart": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "RUNE7",
+   "tree": 2,
+   "slot": 7,
+   "name": "Keep",
+   "effectId": 1,
+   "value": 5,
+   "effect": "Tower Life +5",
+   "requires": "RUNE6",
+   "builtAtStart": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "RUNE8",
+   "tree": 2,
+   "slot": 8,
+   "name": "Lodge",
+   "effectId": 7,
+   "value": 15,
+   "effect": "Hero Cost -15%",
+   "requires": null,
+   "builtAtStart": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "RUNE9",
+   "tree": 2,
+   "slot": 9,
+   "name": "Eyrie",
+   "effectId": 4,
+   "value": 1,
+   "effect": "Unit Movement +1",
+   "requires": null,
+   "builtAtStart": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "RUNE10",
+   "tree": 2,
+   "slot": 10,
+   "name": "Foundry",
+   "effectId": 2,
+   "value": 1,
+   "effect": "Production Time -1",
+   "requires": null,
+   "builtAtStart": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "RUNE11",
+   "tree": 2,
+   "slot": 11,
+   "name": "Armory",
+   "effectId": 14,
+   "value": 3,
+   "effect": "Unit Life +3",
+   "requires": null,
+   "builtAtStart": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "RUNE12",
+   "tree": 2,
+   "slot": 12,
+   "name": "Iron Works",
+   "effectId": 3,
+   "value": 2,
+   "effect": "Unit Combat +2",
+   "requires": null,
+   "builtAtStart": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "RUNE13",
+   "tree": 2,
+   "slot": 13,
+   "name": "Rune Spire",
+   "effectId": 5,
+   "value": 1,
+   "effect": "Mana Regeneration +1",
+   "requires": null,
+   "builtAtStart": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "RUNE14",
+   "tree": 2,
+   "slot": 14,
+   "name": "Rune Turret",
+   "effectId": 5,
+   "value": 1,
+   "effect": "Mana Regeneration +1",
+   "requires": "RUNE13",
+   "builtAtStart": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "RUNE15",
+   "tree": 2,
+   "slot": 15,
+   "name": "Rune Tower",
+   "effectId": 5,
+   "value": 1,
+   "effect": "Mana Regeneration +1",
+   "requires": "RUNE14",
+   "builtAtStart": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "RUNE16",
+   "tree": 2,
+   "slot": 16,
+   "name": "Refectory",
+   "effectId": 7,
+   "value": 20,
+   "effect": "Hero Cost -20%",
+   "requires": null,
+   "builtAtStart": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "RUNE17",
+   "tree": 2,
+   "slot": 17,
+   "name": "Quarry",
+   "effectId": 10,
+   "value": 50,
+   "effect": "Income +50",
+   "requires": null,
+   "builtAtStart": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "RUNE18",
+   "tree": 2,
+   "slot": 18,
+   "name": "Obelisk",
+   "effectId": 13,
+   "value": 1,
+   "effect": "Morale +1",
+   "requires": null,
+   "builtAtStart": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "RUNE19",
+   "tree": 2,
+   "slot": 19,
+   "name": "Gaol",
+   "effectId": 9,
+   "value": 20,
+   "effect": "Gold per defending unit +20",
+   "requires": null,
+   "builtAtStart": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "RUNE20",
+   "tree": 2,
+   "slot": 20,
+   "name": "Trading Post",
+   "effectId": 10,
+   "value": 40,
+   "effect": "Income +40",
+   "requires": null,
+   "builtAtStart": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "RUNE21",
+   "tree": 2,
+   "slot": 21,
+   "name": "Gold Mine",
+   "effectId": 10,
+   "value": 40,
+   "effect": "Income +40",
+   "requires": null,
+   "builtAtStart": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "RUNE22",
+   "tree": 2,
+   "slot": 22,
+   "name": "Blast Furnace",
+   "effectId": 3,
+   "value": 2,
+   "effect": "Unit Combat +2",
+   "requires": "RUNE12",
+   "builtAtStart": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "NATURE0",
+   "tree": 3,
+   "slot": 0,
+   "name": "Level 1 Walls",
+   "effectId": 0,
+   "value": 1,
+   "effect": "Tower Damage +1",
+   "requires": null,
+   "builtAtStart": true,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "NATURE1",
+   "tree": 3,
+   "slot": 1,
+   "name": "Level 2 Walls",
+   "effectId": 0,
+   "value": 1,
+   "effect": "Tower Damage +1",
+   "requires": "NATURE0",
+   "builtAtStart": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "NATURE2",
+   "tree": 3,
+   "slot": 2,
+   "name": "Level 3 Walls",
+   "effectId": 0,
+   "value": 1,
+   "effect": "Tower Damage +1",
+   "requires": "NATURE1",
+   "builtAtStart": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "NATURE3",
+   "tree": 3,
+   "slot": 3,
+   "name": "Level 4 Walls",
+   "effectId": 0,
+   "value": 1,
+   "effect": "Tower Damage +1",
+   "requires": "NATURE2",
+   "builtAtStart": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "NATURE4",
+   "tree": 3,
+   "slot": 4,
+   "name": "Green Palace",
+   "effectId": 1,
+   "value": 3,
+   "effect": "Tower Life +3",
+   "requires": null,
+   "builtAtStart": true,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "NATURE5",
+   "tree": 3,
+   "slot": 5,
+   "name": "Emerald Palace",
+   "effectId": 1,
+   "value": 3,
+   "effect": "Tower Life +3",
+   "requires": "NATURE4",
+   "builtAtStart": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "NATURE6",
+   "tree": 3,
+   "slot": 6,
+   "name": "Jade Palace",
+   "effectId": 1,
+   "value": 3,
+   "effect": "Tower Life +3",
+   "requires": "NATURE5",
+   "builtAtStart": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "NATURE7",
+   "tree": 3,
+   "slot": 7,
+   "name": "Sage Palace",
+   "effectId": 1,
+   "value": 3,
+   "effect": "Tower Life +3",
+   "requires": "NATURE6",
+   "builtAtStart": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "NATURE8",
+   "tree": 3,
+   "slot": 8,
+   "name": "Tree of Life",
+   "effectId": 14,
+   "value": 3,
+   "effect": "Unit Life +3",
+   "requires": null,
+   "builtAtStart": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "NATURE9",
+   "tree": 3,
+   "slot": 9,
+   "name": "Circle of Power",
+   "effectId": 5,
+   "value": 1,
+   "effect": "Mana Regeneration +1",
+   "requires": null,
+   "builtAtStart": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "NATURE10",
+   "tree": 3,
+   "slot": 10,
+   "name": "Workshop",
+   "effectId": 3,
+   "value": 2,
+   "effect": "Unit Combat +2",
+   "requires": null,
+   "builtAtStart": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "NATURE11",
+   "tree": 3,
+   "slot": 11,
+   "name": "Forest Forge",
+   "effectId": 2,
+   "value": 1,
+   "effect": "Production Time -1",
+   "requires": null,
+   "builtAtStart": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "NATURE12",
+   "tree": 3,
+   "slot": 12,
+   "name": "Sylvan Fletcher",
+   "effectId": 3,
+   "value": 2,
+   "effect": "Unit Combat +2",
+   "requires": null,
+   "builtAtStart": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "NATURE13",
+   "tree": 3,
+   "slot": 13,
+   "name": "Adept Spire",
+   "effectId": 5,
+   "value": 1,
+   "effect": "Mana Regeneration +1",
+   "requires": null,
+   "builtAtStart": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "NATURE14",
+   "tree": 3,
+   "slot": 14,
+   "name": "Adept Turret",
+   "effectId": 6,
+   "value": 2,
+   "effect": "Maximum Mana +2",
+   "requires": "NATURE13",
+   "builtAtStart": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "NATURE15",
+   "tree": 3,
+   "slot": 15,
+   "name": "Adept Tower",
+   "effectId": 6,
+   "value": 2,
+   "effect": "Maximum Mana +2",
+   "requires": "NATURE14",
+   "builtAtStart": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "NATURE16",
+   "tree": 3,
+   "slot": 16,
+   "name": "Sweetwater Well",
+   "effectId": 14,
+   "value": 3,
+   "effect": "Unit Life +3",
+   "requires": null,
+   "builtAtStart": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "NATURE17",
+   "tree": 3,
+   "slot": 17,
+   "name": "Hostel",
+   "effectId": 7,
+   "value": 20,
+   "effect": "Hero Cost -20%",
+   "requires": null,
+   "builtAtStart": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "NATURE18",
+   "tree": 3,
+   "slot": 18,
+   "name": "Rangers' Hall",
+   "effectId": 4,
+   "value": 1,
+   "effect": "Unit Movement +1",
+   "requires": "NATURE6",
+   "builtAtStart": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "NATURE19",
+   "tree": 3,
+   "slot": 19,
+   "name": "Magic Pool",
+   "effectId": 4,
+   "value": 1,
+   "effect": "Unit Movement +1",
+   "requires": null,
+   "builtAtStart": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "NATURE20",
+   "tree": 3,
+   "slot": 20,
+   "name": "Reformatory",
+   "effectId": 9,
+   "value": 20,
+   "effect": "Gold per defending unit +20",
+   "requires": null,
+   "builtAtStart": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "NATURE21",
+   "tree": 3,
+   "slot": 21,
+   "name": "Trade Center",
+   "effectId": 10,
+   "value": 30,
+   "effect": "Income +30",
+   "requires": null,
+   "builtAtStart": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "NATURE22",
+   "tree": 3,
+   "slot": 22,
+   "name": "Evergreen Shrine",
+   "effectId": 8,
+   "value": 1,
+   "effect": "Quests",
+   "requires": null,
+   "builtAtStart": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "SUMMONING0",
+   "tree": 4,
+   "slot": 0,
+   "name": "Level 1 Walls",
+   "effectId": 0,
+   "value": 1,
+   "effect": "Tower Damage +1",
+   "requires": null,
+   "builtAtStart": true,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "SUMMONING1",
+   "tree": 4,
+   "slot": 1,
+   "name": "Level 2 Walls",
+   "effectId": 0,
+   "value": 1,
+   "effect": "Tower Damage +1",
+   "requires": "SUMMONING0",
+   "builtAtStart": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "SUMMONING2",
+   "tree": 4,
+   "slot": 2,
+   "name": "Level 3 Walls",
+   "effectId": 0,
+   "value": 1,
+   "effect": "Tower Damage +1",
+   "requires": "SUMMONING1",
+   "builtAtStart": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "SUMMONING3",
+   "tree": 4,
+   "slot": 3,
+   "name": "Level 4 Walls",
+   "effectId": 0,
+   "value": 1,
+   "effect": "Tower Damage +1",
+   "requires": "SUMMONING2",
+   "builtAtStart": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "SUMMONING4",
+   "tree": 4,
+   "slot": 4,
+   "name": "Citadel of Fear",
+   "effectId": 1,
+   "value": 4,
+   "effect": "Tower Life +4",
+   "requires": null,
+   "builtAtStart": true,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "SUMMONING5",
+   "tree": 4,
+   "slot": 5,
+   "name": "Citadel of Dread",
+   "effectId": 1,
+   "value": 4,
+   "effect": "Tower Life +4",
+   "requires": "SUMMONING4",
+   "builtAtStart": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "SUMMONING6",
+   "tree": 4,
+   "slot": 6,
+   "name": "Citadel of Despair",
+   "effectId": 1,
+   "value": 4,
+   "effect": "Tower Life +4",
+   "requires": "SUMMONING5",
+   "builtAtStart": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "SUMMONING7",
+   "tree": 4,
+   "slot": 7,
+   "name": "Citadel of Horror",
+   "effectId": 1,
+   "value": 4,
+   "effect": "Tower Life +4",
+   "requires": "SUMMONING6",
+   "builtAtStart": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "SUMMONING8",
+   "tree": 4,
+   "slot": 8,
+   "name": "Cadaver Hall",
+   "effectId": 3,
+   "value": 2,
+   "effect": "Unit Combat +2",
+   "requires": null,
+   "builtAtStart": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "SUMMONING9",
+   "tree": 4,
+   "slot": 9,
+   "name": "Portal of Hades",
+   "effectId": 2,
+   "value": 1,
+   "effect": "Production Time -1",
+   "requires": null,
+   "builtAtStart": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "SUMMONING10",
+   "tree": 4,
+   "slot": 10,
+   "name": "Gate of Ctharos",
+   "effectId": 4,
+   "value": 1,
+   "effect": "Unit Movement +1",
+   "requires": "SUMMONING9",
+   "builtAtStart": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "SUMMONING11",
+   "tree": 4,
+   "slot": 11,
+   "name": "Fumerole",
+   "effectId": 4,
+   "value": 1,
+   "effect": "Unit Movement +1",
+   "requires": null,
+   "builtAtStart": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "SUMMONING12",
+   "tree": 4,
+   "slot": 12,
+   "name": "Vulcanic Mills",
+   "effectId": 10,
+   "value": 30,
+   "effect": "Income +30",
+   "requires": null,
+   "builtAtStart": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "SUMMONING13",
+   "tree": 4,
+   "slot": 13,
+   "name": "Occult Spire",
+   "effectId": 5,
+   "value": 1,
+   "effect": "Mana Regeneration +1",
+   "requires": null,
+   "builtAtStart": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "SUMMONING14",
+   "tree": 4,
+   "slot": 14,
+   "name": "Occult Turret",
+   "effectId": 5,
+   "value": 1,
+   "effect": "Mana Regeneration +1",
+   "requires": "SUMMONING13",
+   "builtAtStart": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "SUMMONING15",
+   "tree": 4,
+   "slot": 15,
+   "name": "Occult Tower",
+   "effectId": 6,
+   "value": 3,
+   "effect": "Maximum Mana +3",
+   "requires": "SUMMONING14",
+   "builtAtStart": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "SUMMONING16",
+   "tree": 4,
+   "slot": 16,
+   "name": "Stygian Shrine",
+   "effectId": 13,
+   "value": 1,
+   "effect": "Morale +1",
+   "requires": null,
+   "builtAtStart": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "SUMMONING17",
+   "tree": 4,
+   "slot": 17,
+   "name": "Infernal Cloister",
+   "effectId": 3,
+   "value": 2,
+   "effect": "Unit Combat +2",
+   "requires": null,
+   "builtAtStart": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "SUMMONING18",
+   "tree": 4,
+   "slot": 18,
+   "name": "Thralls' Quarters",
+   "effectId": 10,
+   "value": 30,
+   "effect": "Income +30",
+   "requires": null,
+   "builtAtStart": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "SUMMONING19",
+   "tree": 4,
+   "slot": 19,
+   "name": "Blood Altar",
+   "effectId": 12,
+   "value": 1,
+   "effect": "Enemy Morale -1",
+   "requires": null,
+   "builtAtStart": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "SUMMONING20",
+   "tree": 4,
+   "slot": 20,
+   "name": "House of Penitence",
+   "effectId": 9,
+   "value": 20,
+   "effect": "Gold per defending unit +20",
+   "requires": null,
+   "builtAtStart": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "SUMMONING21",
+   "tree": 4,
+   "slot": 21,
+   "name": "Pool of Lethe",
+   "effectId": 14,
+   "value": 2,
+   "effect": "Unit Life +2",
+   "requires": null,
+   "builtAtStart": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "SUMMONING22",
+   "tree": 4,
+   "slot": 22,
+   "name": "Sacrificial Shrine",
+   "effectId": 8,
+   "value": 1,
+   "effect": "Quests",
+   "requires": null,
+   "builtAtStart": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "NECROMANCY0",
+   "tree": 5,
+   "slot": 0,
+   "name": "Level 1 Walls",
+   "effectId": 0,
+   "value": 1,
+   "effect": "Tower Damage +1",
+   "requires": null,
+   "builtAtStart": true,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "NECROMANCY1",
+   "tree": 5,
+   "slot": 1,
+   "name": "Level 2 Walls",
+   "effectId": 0,
+   "value": 1,
+   "effect": "Tower Damage +1",
+   "requires": "NECROMANCY0",
+   "builtAtStart": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "NECROMANCY2",
+   "tree": 5,
+   "slot": 2,
+   "name": "Level 3 Walls",
+   "effectId": 0,
+   "value": 1,
+   "effect": "Tower Damage +1",
+   "requires": "NECROMANCY1",
+   "builtAtStart": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "NECROMANCY3",
+   "tree": 5,
+   "slot": 3,
+   "name": "Level 4 Walls",
+   "effectId": 0,
+   "value": 1,
+   "effect": "Tower Damage +1",
+   "requires": "NECROMANCY2",
+   "builtAtStart": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "NECROMANCY4",
+   "tree": 5,
+   "slot": 4,
+   "name": "Cell of the Undead",
+   "effectId": 1,
+   "value": 4,
+   "effect": "Tower Life +4",
+   "requires": null,
+   "builtAtStart": true,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "NECROMANCY5",
+   "tree": 5,
+   "slot": 5,
+   "name": "Chamber of the Undead",
+   "effectId": 1,
+   "value": 4,
+   "effect": "Tower Life +4",
+   "requires": "NECROMANCY4",
+   "builtAtStart": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "NECROMANCY6",
+   "tree": 5,
+   "slot": 6,
+   "name": "Hall of the Undead",
+   "effectId": 1,
+   "value": 4,
+   "effect": "Tower Life +4",
+   "requires": "NECROMANCY5",
+   "builtAtStart": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "NECROMANCY7",
+   "tree": 5,
+   "slot": 7,
+   "name": "Great Hall of the Undead",
+   "effectId": 1,
+   "value": 4,
+   "effect": "Tower Life +4",
+   "requires": "NECROMANCY6",
+   "builtAtStart": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "NECROMANCY8",
+   "tree": 5,
+   "slot": 8,
+   "name": "Graveyard",
+   "effectId": 3,
+   "value": 2,
+   "effect": "Unit Combat +2",
+   "requires": null,
+   "builtAtStart": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "NECROMANCY9",
+   "tree": 5,
+   "slot": 9,
+   "name": "Mausoleum",
+   "effectId": 3,
+   "value": 2,
+   "effect": "Unit Combat +2",
+   "requires": null,
+   "builtAtStart": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "NECROMANCY10",
+   "tree": 5,
+   "slot": 10,
+   "name": "Dark Mills",
+   "effectId": 2,
+   "value": 1,
+   "effect": "Production Time -1",
+   "requires": null,
+   "builtAtStart": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "NECROMANCY11",
+   "tree": 5,
+   "slot": 11,
+   "name": "Necromantic Chamber",
+   "effectId": 12,
+   "value": 1,
+   "effect": "Enemy Morale -1",
+   "requires": null,
+   "builtAtStart": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "NECROMANCY12",
+   "tree": 5,
+   "slot": 12,
+   "name": "Barrow",
+   "effectId": 3,
+   "value": 2,
+   "effect": "Unit Combat +2",
+   "requires": null,
+   "builtAtStart": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "NECROMANCY13",
+   "tree": 5,
+   "slot": 13,
+   "name": "Dead Spire",
+   "effectId": 5,
+   "value": 1,
+   "effect": "Mana Regeneration +1",
+   "requires": null,
+   "builtAtStart": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "NECROMANCY14",
+   "tree": 5,
+   "slot": 14,
+   "name": "Dead Turret",
+   "effectId": 5,
+   "value": 1,
+   "effect": "Mana Regeneration +1",
+   "requires": "NECROMANCY13",
+   "builtAtStart": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "NECROMANCY15",
+   "tree": 5,
+   "slot": 15,
+   "name": "Dead Tower",
+   "effectId": 6,
+   "value": 4,
+   "effect": "Maximum Mana +4",
+   "requires": "NECROMANCY14",
+   "builtAtStart": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "NECROMANCY16",
+   "tree": 5,
+   "slot": 16,
+   "name": "Royal Tomb",
+   "effectId": 10,
+   "value": 30,
+   "effect": "Income +30",
+   "requires": null,
+   "builtAtStart": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "NECROMANCY17",
+   "tree": 5,
+   "slot": 17,
+   "name": "Chateau",
+   "effectId": 7,
+   "value": 20,
+   "effect": "Hero Cost -20%",
+   "requires": null,
+   "builtAtStart": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "NECROMANCY18",
+   "tree": 5,
+   "slot": 18,
+   "name": "Hard Labor Camp",
+   "effectId": 9,
+   "value": 20,
+   "effect": "Gold per defending unit +20",
+   "requires": null,
+   "builtAtStart": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "NECROMANCY19",
+   "tree": 5,
+   "slot": 19,
+   "name": "Lightning Spire",
+   "effectId": 4,
+   "value": 1,
+   "effect": "Unit Movement +1",
+   "requires": null,
+   "builtAtStart": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "NECROMANCY20",
+   "tree": 5,
+   "slot": 20,
+   "name": "Cage",
+   "effectId": 12,
+   "value": 1,
+   "effect": "Enemy Morale -1",
+   "requires": null,
+   "builtAtStart": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "NECROMANCY21",
+   "tree": 5,
+   "slot": 21,
+   "name": "Office of Blight",
+   "effectId": 10,
+   "value": 30,
+   "effect": "Income +30",
+   "requires": null,
+   "builtAtStart": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": "NECROMANCY22",
+   "tree": 5,
+   "slot": 22,
+   "name": "Death Shrine",
+   "effectId": 8,
+   "value": 1,
+   "effect": "Quests",
+   "requires": null,
+   "builtAtStart": false,
+   "confidence": "confirmed"
+  }
+ ],
+ "spheres": [
+  {
+   "id": 0,
+   "name": "Divine",
+   "magicSkillId": 12,
+   "classSphere": 1,
+   "spellCount": 20,
+   "confidence": "confirmed"
+  },
+  {
+   "id": 1,
+   "name": "Rune",
+   "magicSkillId": 13,
+   "classSphere": 2,
+   "spellCount": 20,
+   "confidence": "confirmed"
+  },
+  {
+   "id": 2,
+   "name": "Necromancy",
+   "magicSkillId": 16,
+   "classSphere": 5,
+   "spellCount": 20,
+   "confidence": "confirmed"
+  },
+  {
+   "id": 3,
+   "name": "Summoning",
+   "magicSkillId": 15,
+   "classSphere": 4,
+   "spellCount": 20,
+   "confidence": "confirmed"
+  },
+  {
+   "id": 4,
+   "name": "Nature",
+   "magicSkillId": 14,
+   "classSphere": 3,
+   "spellCount": 20,
+   "confidence": "confirmed"
+  },
+  {
+   "id": 5,
+   "name": "Heroes",
+   "magicSkillId": null,
+   "classSphere": null,
+   "spellCount": 5,
+   "confidence": "confirmed"
+  }
+ ],
+ "spells": [
+  {
+   "id": 0,
+   "name": "Heal",
+   "sphere": 0,
+   "sphereName": "Divine",
+   "level": 0,
+   "levelName": "Common",
+   "kind": "Invocation",
+   "manaCost": 6,
+   "upkeep": 0,
+   "distanceSurcharge": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": 1,
+   "name": "Paladin",
+   "sphere": 0,
+   "sphereName": "Divine",
+   "level": 0,
+   "levelName": "Common",
+   "kind": "Creature Spell",
+   "manaCost": 10,
+   "upkeep": 0,
+   "distanceSurcharge": true,
+   "confidence": "confirmed"
+  },
+  {
+   "id": 2,
+   "name": "Inspiration",
+   "sphere": 0,
+   "sphereName": "Divine",
+   "level": 0,
+   "levelName": "Common",
+   "kind": "Enchantment",
+   "manaCost": 10,
+   "upkeep": 1,
+   "distanceSurcharge": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": 3,
+   "name": "Holy Weapon",
+   "sphere": 0,
+   "sphereName": "Divine",
+   "level": 0,
+   "levelName": "Common",
+   "kind": "Battle Spell",
+   "manaCost": 9,
+   "upkeep": 0,
+   "distanceSurcharge": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": 4,
+   "name": "Prosperity",
+   "sphere": 0,
+   "sphereName": "Divine",
+   "level": 0,
+   "levelName": "Common",
+   "kind": "Enchantment",
+   "manaCost": 10,
+   "upkeep": 1,
+   "distanceSurcharge": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": 5,
+   "name": "Holy Armor",
+   "sphere": 0,
+   "sphereName": "Divine",
+   "level": 0,
+   "levelName": "Common",
+   "kind": "Battle Spell",
+   "manaCost": 12,
+   "upkeep": 0,
+   "distanceSurcharge": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": 6,
+   "name": "Disrupt Undead",
+   "sphere": 0,
+   "sphereName": "Divine",
+   "level": 1,
+   "levelName": "Rare",
+   "kind": "Invocation",
+   "manaCost": 18,
+   "upkeep": 0,
+   "distanceSurcharge": true,
+   "confidence": "confirmed"
+  },
+  {
+   "id": 7,
+   "name": "Summon Unicorn",
+   "sphere": 0,
+   "sphereName": "Divine",
+   "level": 1,
+   "levelName": "Rare",
+   "kind": "Creature Spell",
+   "manaCost": 15,
+   "upkeep": 0,
+   "distanceSurcharge": true,
+   "confidence": "confirmed"
+  },
+  {
+   "id": 8,
+   "name": "Endurance",
+   "sphere": 0,
+   "sphereName": "Divine",
+   "level": 1,
+   "levelName": "Rare",
+   "kind": "Enchantment",
+   "manaCost": 14,
+   "upkeep": 1,
+   "distanceSurcharge": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": 9,
+   "name": "Justice",
+   "sphere": 0,
+   "sphereName": "Divine",
+   "level": 1,
+   "levelName": "Rare",
+   "kind": "Battle Spell",
+   "manaCost": 14,
+   "upkeep": 0,
+   "distanceSurcharge": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": 10,
+   "name": "Tranquility",
+   "sphere": 0,
+   "sphereName": "Divine",
+   "level": 1,
+   "levelName": "Rare",
+   "kind": "Invocation",
+   "manaCost": 14,
+   "upkeep": 0,
+   "distanceSurcharge": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": 11,
+   "name": "Archangel",
+   "sphere": 0,
+   "sphereName": "Divine",
+   "level": 2,
+   "levelName": "Arcane",
+   "kind": "Creature Spell",
+   "manaCost": 20,
+   "upkeep": 0,
+   "distanceSurcharge": true,
+   "confidence": "confirmed"
+  },
+  {
+   "id": 12,
+   "name": "Resurrection",
+   "sphere": 0,
+   "sphereName": "Divine",
+   "level": 2,
+   "levelName": "Arcane",
+   "kind": "Invocation",
+   "manaCost": 20,
+   "upkeep": 0,
+   "distanceSurcharge": true,
+   "confidence": "confirmed"
+  },
+  {
+   "id": 13,
+   "name": "Holy Word",
+   "sphere": 0,
+   "sphereName": "Divine",
+   "level": 2,
+   "levelName": "Arcane",
+   "kind": "Invocation",
+   "manaCost": 20,
+   "upkeep": 0,
+   "distanceSurcharge": true,
+   "confidence": "confirmed"
+  },
+  {
+   "id": 14,
+   "name": "Divine Grace",
+   "sphere": 0,
+   "sphereName": "Divine",
+   "level": 2,
+   "levelName": "Arcane",
+   "kind": "Enchantment",
+   "manaCost": 20,
+   "upkeep": 3,
+   "distanceSurcharge": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": 15,
+   "name": "Shield",
+   "sphere": 1,
+   "sphereName": "Rune",
+   "level": 0,
+   "levelName": "Common",
+   "kind": "Battle Spell",
+   "manaCost": 10,
+   "upkeep": 0,
+   "distanceSurcharge": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": 16,
+   "name": "Dispel",
+   "sphere": 1,
+   "sphereName": "Rune",
+   "level": 0,
+   "levelName": "Common",
+   "kind": "Invocation",
+   "manaCost": 12,
+   "upkeep": 0,
+   "distanceSurcharge": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": 17,
+   "name": "Create Golem",
+   "sphere": 1,
+   "sphereName": "Rune",
+   "level": 0,
+   "levelName": "Common",
+   "kind": "Creature Spell",
+   "manaCost": 10,
+   "upkeep": 0,
+   "distanceSurcharge": true,
+   "confidence": "confirmed"
+  },
+  {
+   "id": 18,
+   "name": "Strength",
+   "sphere": 1,
+   "sphereName": "Rune",
+   "level": 0,
+   "levelName": "Common",
+   "kind": "Battle Spell",
+   "manaCost": 10,
+   "upkeep": 0,
+   "distanceSurcharge": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": 19,
+   "name": "Pathfinding",
+   "sphere": 1,
+   "sphereName": "Rune",
+   "level": 0,
+   "levelName": "Common",
+   "kind": "Enchantment",
+   "manaCost": 14,
+   "upkeep": 1,
+   "distanceSurcharge": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": 20,
+   "name": "Storm",
+   "sphere": 1,
+   "sphereName": "Rune",
+   "level": 0,
+   "levelName": "Common",
+   "kind": "Battle Spell",
+   "manaCost": 10,
+   "upkeep": 0,
+   "distanceSurcharge": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": 21,
+   "name": "Summon Giant",
+   "sphere": 1,
+   "sphereName": "Rune",
+   "level": 1,
+   "levelName": "Rare",
+   "kind": "Creature Spell",
+   "manaCost": 16,
+   "upkeep": 0,
+   "distanceSurcharge": true,
+   "confidence": "confirmed"
+  },
+  {
+   "id": 22,
+   "name": "Flame Blade",
+   "sphere": 1,
+   "sphereName": "Rune",
+   "level": 1,
+   "levelName": "Rare",
+   "kind": "Battle Spell",
+   "manaCost": 13,
+   "upkeep": 0,
+   "distanceSurcharge": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": 23,
+   "name": "Earthpower",
+   "sphere": 1,
+   "sphereName": "Rune",
+   "level": 1,
+   "levelName": "Rare",
+   "kind": "Enchantment",
+   "manaCost": 15,
+   "upkeep": 2,
+   "distanceSurcharge": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": 24,
+   "name": "Doomstones",
+   "sphere": 1,
+   "sphereName": "Rune",
+   "level": 1,
+   "levelName": "Rare",
+   "kind": "Battle Spell",
+   "manaCost": 14,
+   "upkeep": 0,
+   "distanceSurcharge": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": 25,
+   "name": "Slow",
+   "sphere": 1,
+   "sphereName": "Rune",
+   "level": 1,
+   "levelName": "Rare",
+   "kind": "Enchantment",
+   "manaCost": 18,
+   "upkeep": 2,
+   "distanceSurcharge": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": 26,
+   "name": "Colossus",
+   "sphere": 1,
+   "sphereName": "Rune",
+   "level": 2,
+   "levelName": "Arcane",
+   "kind": "Creature Spell",
+   "manaCost": 20,
+   "upkeep": 0,
+   "distanceSurcharge": true,
+   "confidence": "confirmed"
+  },
+  {
+   "id": 27,
+   "name": "Shatter",
+   "sphere": 1,
+   "sphereName": "Rune",
+   "level": 2,
+   "levelName": "Arcane",
+   "kind": "Invocation",
+   "manaCost": 20,
+   "upkeep": 0,
+   "distanceSurcharge": true,
+   "confidence": "confirmed"
+  },
+  {
+   "id": 28,
+   "name": "Meteor Storm",
+   "sphere": 1,
+   "sphereName": "Rune",
+   "level": 2,
+   "levelName": "Arcane",
+   "kind": "Invocation",
+   "manaCost": 20,
+   "upkeep": 0,
+   "distanceSurcharge": true,
+   "confidence": "confirmed"
+  },
+  {
+   "id": 29,
+   "name": "Earthquake",
+   "sphere": 1,
+   "sphereName": "Rune",
+   "level": 2,
+   "levelName": "Arcane",
+   "kind": "Invocation",
+   "manaCost": 20,
+   "upkeep": 0,
+   "distanceSurcharge": true,
+   "confidence": "confirmed"
+  },
+  {
+   "id": 30,
+   "name": "Unholy Blade",
+   "sphere": 2,
+   "sphereName": "Necromancy",
+   "level": 0,
+   "levelName": "Common",
+   "kind": "Battle Spell",
+   "manaCost": 8,
+   "upkeep": 0,
+   "distanceSurcharge": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": 31,
+   "name": "Summon Liche",
+   "sphere": 2,
+   "sphereName": "Necromancy",
+   "level": 0,
+   "levelName": "Common",
+   "kind": "Creature Spell",
+   "manaCost": 12,
+   "upkeep": 0,
+   "distanceSurcharge": true,
+   "confidence": "confirmed"
+  },
+  {
+   "id": 32,
+   "name": "Unholy Armor",
+   "sphere": 2,
+   "sphereName": "Necromancy",
+   "level": 0,
+   "levelName": "Common",
+   "kind": "Battle Spell",
+   "manaCost": 12,
+   "upkeep": 0,
+   "distanceSurcharge": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": 33,
+   "name": "Stolen Memories",
+   "sphere": 2,
+   "sphereName": "Necromancy",
+   "level": 0,
+   "levelName": "Common",
+   "kind": "Enchantment",
+   "manaCost": 12,
+   "upkeep": 1,
+   "distanceSurcharge": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": 34,
+   "name": "Bonedance",
+   "sphere": 2,
+   "sphereName": "Necromancy",
+   "level": 0,
+   "levelName": "Common",
+   "kind": "Invocation",
+   "manaCost": 12,
+   "upkeep": 0,
+   "distanceSurcharge": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": 35,
+   "name": "Phantom Steed",
+   "sphere": 2,
+   "sphereName": "Necromancy",
+   "level": 0,
+   "levelName": "Common",
+   "kind": "Enchantment",
+   "manaCost": 10,
+   "upkeep": 1,
+   "distanceSurcharge": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": 36,
+   "name": "Skeleton Horde",
+   "sphere": 2,
+   "sphereName": "Necromancy",
+   "level": 1,
+   "levelName": "Rare",
+   "kind": "Creature Spell",
+   "manaCost": 14,
+   "upkeep": 0,
+   "distanceSurcharge": true,
+   "confidence": "confirmed"
+  },
+  {
+   "id": 37,
+   "name": "Void",
+   "sphere": 2,
+   "sphereName": "Necromancy",
+   "level": 1,
+   "levelName": "Rare",
+   "kind": "Invocation",
+   "manaCost": 12,
+   "upkeep": 0,
+   "distanceSurcharge": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": 38,
+   "name": "Veil of Force",
+   "sphere": 2,
+   "sphereName": "Necromancy",
+   "level": 1,
+   "levelName": "Rare",
+   "kind": "Battle Spell",
+   "manaCost": 15,
+   "upkeep": 0,
+   "distanceSurcharge": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": 39,
+   "name": "Deathplague",
+   "sphere": 2,
+   "sphereName": "Necromancy",
+   "level": 1,
+   "levelName": "Rare",
+   "kind": "Enchantment",
+   "manaCost": 14,
+   "upkeep": 1,
+   "distanceSurcharge": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": 40,
+   "name": "Mana Drain",
+   "sphere": 2,
+   "sphereName": "Necromancy",
+   "level": 1,
+   "levelName": "Rare",
+   "kind": "Invocation",
+   "manaCost": 15,
+   "upkeep": 0,
+   "distanceSurcharge": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": 41,
+   "name": "Legion of Doom",
+   "sphere": 2,
+   "sphereName": "Necromancy",
+   "level": 2,
+   "levelName": "Arcane",
+   "kind": "Creature Spell",
+   "manaCost": 20,
+   "upkeep": 0,
+   "distanceSurcharge": true,
+   "confidence": "confirmed"
+  },
+  {
+   "id": 42,
+   "name": "Raise Dragon",
+   "sphere": 2,
+   "sphereName": "Necromancy",
+   "level": 2,
+   "levelName": "Arcane",
+   "kind": "Creature Spell",
+   "manaCost": 20,
+   "upkeep": 0,
+   "distanceSurcharge": true,
+   "confidence": "confirmed"
+  },
+  {
+   "id": 43,
+   "name": "Blood Ritual",
+   "sphere": 2,
+   "sphereName": "Necromancy",
+   "level": 2,
+   "levelName": "Arcane",
+   "kind": "Enchantment",
+   "manaCost": 20,
+   "upkeep": 4,
+   "distanceSurcharge": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": 44,
+   "name": "Bane",
+   "sphere": 2,
+   "sphereName": "Necromancy",
+   "level": 2,
+   "levelName": "Arcane",
+   "kind": "Invocation",
+   "manaCost": 20,
+   "upkeep": 0,
+   "distanceSurcharge": true,
+   "confidence": "confirmed"
+  },
+  {
+   "id": 45,
+   "name": "Banish",
+   "sphere": 3,
+   "sphereName": "Summoning",
+   "level": 0,
+   "levelName": "Common",
+   "kind": "Invocation",
+   "manaCost": 10,
+   "upkeep": 0,
+   "distanceSurcharge": true,
+   "confidence": "confirmed"
+  },
+  {
+   "id": 46,
+   "name": "Summon Imps",
+   "sphere": 3,
+   "sphereName": "Summoning",
+   "level": 0,
+   "levelName": "Common",
+   "kind": "Creature Spell",
+   "manaCost": 12,
+   "upkeep": 0,
+   "distanceSurcharge": true,
+   "confidence": "confirmed"
+  },
+  {
+   "id": 47,
+   "name": "Souleater",
+   "sphere": 3,
+   "sphereName": "Summoning",
+   "level": 0,
+   "levelName": "Common",
+   "kind": "Creature Spell",
+   "manaCost": 15,
+   "upkeep": 0,
+   "distanceSurcharge": true,
+   "confidence": "confirmed"
+  },
+  {
+   "id": 48,
+   "name": "Hellfire",
+   "sphere": 3,
+   "sphereName": "Summoning",
+   "level": 0,
+   "levelName": "Common",
+   "kind": "Battle Spell",
+   "manaCost": 12,
+   "upkeep": 0,
+   "distanceSurcharge": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": 49,
+   "name": "Fireward",
+   "sphere": 3,
+   "sphereName": "Summoning",
+   "level": 0,
+   "levelName": "Common",
+   "kind": "Battle Spell",
+   "manaCost": 12,
+   "upkeep": 0,
+   "distanceSurcharge": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": 50,
+   "name": "Ring of Fire",
+   "sphere": 3,
+   "sphereName": "Summoning",
+   "level": 0,
+   "levelName": "Common",
+   "kind": "Invocation",
+   "manaCost": 12,
+   "upkeep": 0,
+   "distanceSurcharge": true,
+   "confidence": "confirmed"
+  },
+  {
+   "id": 51,
+   "name": "Soulharvest",
+   "sphere": 3,
+   "sphereName": "Summoning",
+   "level": 1,
+   "levelName": "Rare",
+   "kind": "Creature Spell",
+   "manaCost": 16,
+   "upkeep": 0,
+   "distanceSurcharge": true,
+   "confidence": "confirmed"
+  },
+  {
+   "id": 52,
+   "name": "Planar Rift",
+   "sphere": 3,
+   "sphereName": "Summoning",
+   "level": 1,
+   "levelName": "Rare",
+   "kind": "Invocation",
+   "manaCost": 14,
+   "upkeep": 0,
+   "distanceSurcharge": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": 53,
+   "name": "Recall",
+   "sphere": 3,
+   "sphereName": "Summoning",
+   "level": 1,
+   "levelName": "Rare",
+   "kind": "Invocation",
+   "manaCost": 16,
+   "upkeep": 0,
+   "distanceSurcharge": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": 54,
+   "name": "Visage",
+   "sphere": 3,
+   "sphereName": "Summoning",
+   "level": 1,
+   "levelName": "Rare",
+   "kind": "Battle Spell",
+   "manaCost": 15,
+   "upkeep": 0,
+   "distanceSurcharge": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": 55,
+   "name": "Pyrohydra",
+   "sphere": 3,
+   "sphereName": "Summoning",
+   "level": 1,
+   "levelName": "Rare",
+   "kind": "Creature Spell",
+   "manaCost": 17,
+   "upkeep": 0,
+   "distanceSurcharge": true,
+   "confidence": "confirmed"
+  },
+  {
+   "id": 56,
+   "name": "Doombat",
+   "sphere": 3,
+   "sphereName": "Summoning",
+   "level": 2,
+   "levelName": "Arcane",
+   "kind": "Creature Spell",
+   "manaCost": 20,
+   "upkeep": 0,
+   "distanceSurcharge": true,
+   "confidence": "confirmed"
+  },
+  {
+   "id": 57,
+   "name": "Daemon Prince",
+   "sphere": 3,
+   "sphereName": "Summoning",
+   "level": 2,
+   "levelName": "Arcane",
+   "kind": "Creature Spell",
+   "manaCost": 20,
+   "upkeep": 0,
+   "distanceSurcharge": true,
+   "confidence": "confirmed"
+  },
+  {
+   "id": 58,
+   "name": "Gate",
+   "sphere": 3,
+   "sphereName": "Summoning",
+   "level": 2,
+   "levelName": "Arcane",
+   "kind": "Creature Spell",
+   "manaCost": 20,
+   "upkeep": 0,
+   "distanceSurcharge": true,
+   "confidence": "confirmed"
+  },
+  {
+   "id": 59,
+   "name": "Flame of Khazdhul",
+   "sphere": 3,
+   "sphereName": "Summoning",
+   "level": 2,
+   "levelName": "Arcane",
+   "kind": "Enchantment",
+   "manaCost": 20,
+   "upkeep": 2,
+   "distanceSurcharge": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": 60,
+   "name": "Growth",
+   "sphere": 4,
+   "sphereName": "Nature",
+   "level": 0,
+   "levelName": "Common",
+   "kind": "Invocation",
+   "manaCost": 14,
+   "upkeep": 0,
+   "distanceSurcharge": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": 61,
+   "name": "Bounty",
+   "sphere": 4,
+   "sphereName": "Nature",
+   "level": 0,
+   "levelName": "Common",
+   "kind": "Enchantment",
+   "manaCost": 12,
+   "upkeep": 1,
+   "distanceSurcharge": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": 62,
+   "name": "Herbalism",
+   "sphere": 4,
+   "sphereName": "Nature",
+   "level": 0,
+   "levelName": "Common",
+   "kind": "Battle Spell",
+   "manaCost": 10,
+   "upkeep": 0,
+   "distanceSurcharge": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": 63,
+   "name": "Blessing of Iris",
+   "sphere": 4,
+   "sphereName": "Nature",
+   "level": 0,
+   "levelName": "Common",
+   "kind": "Enchantment",
+   "manaCost": 12,
+   "upkeep": 1,
+   "distanceSurcharge": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": 64,
+   "name": "Venom",
+   "sphere": 4,
+   "sphereName": "Nature",
+   "level": 0,
+   "levelName": "Common",
+   "kind": "Battle Spell",
+   "manaCost": 10,
+   "upkeep": 0,
+   "distanceSurcharge": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": 65,
+   "name": "Wind",
+   "sphere": 4,
+   "sphereName": "Nature",
+   "level": 0,
+   "levelName": "Common",
+   "kind": "Enchantment",
+   "manaCost": 12,
+   "upkeep": 1,
+   "distanceSurcharge": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": 66,
+   "name": "Pegasus",
+   "sphere": 4,
+   "sphereName": "Nature",
+   "level": 1,
+   "levelName": "Rare",
+   "kind": "Creature Spell",
+   "manaCost": 14,
+   "upkeep": 0,
+   "distanceSurcharge": true,
+   "confidence": "confirmed"
+  },
+  {
+   "id": 67,
+   "name": "Regeneration",
+   "sphere": 4,
+   "sphereName": "Nature",
+   "level": 1,
+   "levelName": "Rare",
+   "kind": "Battle Spell",
+   "manaCost": 16,
+   "upkeep": 0,
+   "distanceSurcharge": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": 68,
+   "name": "Eagle Eye",
+   "sphere": 4,
+   "sphereName": "Nature",
+   "level": 1,
+   "levelName": "Rare",
+   "kind": "Enchantment",
+   "manaCost": 14,
+   "upkeep": 2,
+   "distanceSurcharge": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": 69,
+   "name": "Gladeward",
+   "sphere": 4,
+   "sphereName": "Nature",
+   "level": 1,
+   "levelName": "Rare",
+   "kind": "Invocation",
+   "manaCost": 14,
+   "upkeep": 0,
+   "distanceSurcharge": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": 70,
+   "name": "Thorns",
+   "sphere": 4,
+   "sphereName": "Nature",
+   "level": 1,
+   "levelName": "Rare",
+   "kind": "Battle Spell",
+   "manaCost": 14,
+   "upkeep": 0,
+   "distanceSurcharge": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": 71,
+   "name": "Call of Kargoth",
+   "sphere": 4,
+   "sphereName": "Nature",
+   "level": 2,
+   "levelName": "Arcane",
+   "kind": "Creature Spell",
+   "manaCost": 20,
+   "upkeep": 0,
+   "distanceSurcharge": true,
+   "confidence": "confirmed"
+  },
+  {
+   "id": 72,
+   "name": "Ancient Treant",
+   "sphere": 4,
+   "sphereName": "Nature",
+   "level": 2,
+   "levelName": "Arcane",
+   "kind": "Creature Spell",
+   "manaCost": 20,
+   "upkeep": 0,
+   "distanceSurcharge": true,
+   "confidence": "confirmed"
+  },
+  {
+   "id": 73,
+   "name": "Tentacles",
+   "sphere": 4,
+   "sphereName": "Nature",
+   "level": 2,
+   "levelName": "Arcane",
+   "kind": "Battle Spell",
+   "manaCost": 20,
+   "upkeep": 0,
+   "distanceSurcharge": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": 74,
+   "name": "Nature's Feast",
+   "sphere": 4,
+   "sphereName": "Nature",
+   "level": 2,
+   "levelName": "Arcane",
+   "kind": "Enchantment",
+   "manaCost": 20,
+   "upkeep": 3,
+   "distanceSurcharge": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": 75,
+   "name": "White Ward",
+   "sphere": 0,
+   "sphereName": "Divine",
+   "level": 0,
+   "levelName": "Common",
+   "kind": "Enchantment",
+   "manaCost": 12,
+   "upkeep": 1,
+   "distanceSurcharge": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": 76,
+   "name": "Guardian",
+   "sphere": 0,
+   "sphereName": "Divine",
+   "level": 0,
+   "levelName": "Common",
+   "kind": "Creature Spell",
+   "manaCost": 10,
+   "upkeep": 0,
+   "distanceSurcharge": true,
+   "confidence": "confirmed"
+  },
+  {
+   "id": 77,
+   "name": "Circle of Protection",
+   "sphere": 0,
+   "sphereName": "Divine",
+   "level": 1,
+   "levelName": "Rare",
+   "kind": "Enchantment",
+   "manaCost": 15,
+   "upkeep": 2,
+   "distanceSurcharge": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": 78,
+   "name": "Templar",
+   "sphere": 0,
+   "sphereName": "Divine",
+   "level": 1,
+   "levelName": "Rare",
+   "kind": "Creature Spell",
+   "manaCost": 15,
+   "upkeep": 0,
+   "distanceSurcharge": true,
+   "confidence": "confirmed"
+  },
+  {
+   "id": 79,
+   "name": "Altar of Battle",
+   "sphere": 0,
+   "sphereName": "Divine",
+   "level": 2,
+   "levelName": "Arcane",
+   "kind": "Enchantment",
+   "manaCost": 20,
+   "upkeep": 4,
+   "distanceSurcharge": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": 80,
+   "name": "Hail",
+   "sphere": 1,
+   "sphereName": "Rune",
+   "level": 0,
+   "levelName": "Common",
+   "kind": "Invocation",
+   "manaCost": 10,
+   "upkeep": 0,
+   "distanceSurcharge": true,
+   "confidence": "confirmed"
+  },
+  {
+   "id": 81,
+   "name": "Earth Spirit",
+   "sphere": 1,
+   "sphereName": "Rune",
+   "level": 0,
+   "levelName": "Common",
+   "kind": "Creature Spell",
+   "manaCost": 9,
+   "upkeep": 0,
+   "distanceSurcharge": true,
+   "confidence": "confirmed"
+  },
+  {
+   "id": 82,
+   "name": "Fire Golem",
+   "sphere": 1,
+   "sphereName": "Rune",
+   "level": 1,
+   "levelName": "Rare",
+   "kind": "Creature Spell",
+   "manaCost": 15,
+   "upkeep": 0,
+   "distanceSurcharge": true,
+   "confidence": "confirmed"
+  },
+  {
+   "id": 83,
+   "name": "Iron Golem",
+   "sphere": 1,
+   "sphereName": "Rune",
+   "level": 1,
+   "levelName": "Rare",
+   "kind": "Creature Spell",
+   "manaCost": 14,
+   "upkeep": 0,
+   "distanceSurcharge": true,
+   "confidence": "confirmed"
+  },
+  {
+   "id": 84,
+   "name": "Altar of Stone",
+   "sphere": 1,
+   "sphereName": "Rune",
+   "level": 2,
+   "levelName": "Arcane",
+   "kind": "Enchantment",
+   "manaCost": 20,
+   "upkeep": 3,
+   "distanceSurcharge": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": 85,
+   "name": "Raise Dead",
+   "sphere": 2,
+   "sphereName": "Necromancy",
+   "level": 0,
+   "levelName": "Common",
+   "kind": "Creature Spell",
+   "manaCost": 6,
+   "upkeep": 0,
+   "distanceSurcharge": true,
+   "confidence": "confirmed"
+  },
+  {
+   "id": 86,
+   "name": "Flaming Skulls",
+   "sphere": 2,
+   "sphereName": "Necromancy",
+   "level": 0,
+   "levelName": "Common",
+   "kind": "Creature Spell",
+   "manaCost": 7,
+   "upkeep": 0,
+   "distanceSurcharge": true,
+   "confidence": "confirmed"
+  },
+  {
+   "id": 87,
+   "name": "Raise Champion",
+   "sphere": 2,
+   "sphereName": "Necromancy",
+   "level": 1,
+   "levelName": "Rare",
+   "kind": "Creature Spell",
+   "manaCost": 14,
+   "upkeep": 0,
+   "distanceSurcharge": true,
+   "confidence": "confirmed"
+  },
+  {
+   "id": 88,
+   "name": "Death Knight",
+   "sphere": 2,
+   "sphereName": "Necromancy",
+   "level": 1,
+   "levelName": "Rare",
+   "kind": "Creature Spell",
+   "manaCost": 15,
+   "upkeep": 0,
+   "distanceSurcharge": true,
+   "confidence": "confirmed"
+  },
+  {
+   "id": 89,
+   "name": "Altar of Night",
+   "sphere": 2,
+   "sphereName": "Necromancy",
+   "level": 2,
+   "levelName": "Arcane",
+   "kind": "Enchantment",
+   "manaCost": 20,
+   "upkeep": 3,
+   "distanceSurcharge": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": 90,
+   "name": "Summon Minion",
+   "sphere": 3,
+   "sphereName": "Summoning",
+   "level": 0,
+   "levelName": "Common",
+   "kind": "Creature Spell",
+   "manaCost": 6,
+   "upkeep": 0,
+   "distanceSurcharge": true,
+   "confidence": "confirmed"
+  },
+  {
+   "id": 91,
+   "name": "Enrage",
+   "sphere": 3,
+   "sphereName": "Summoning",
+   "level": 0,
+   "levelName": "Common",
+   "kind": "Battle Spell",
+   "manaCost": 12,
+   "upkeep": 0,
+   "distanceSurcharge": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": 92,
+   "name": "Slayer Daemon",
+   "sphere": 3,
+   "sphereName": "Summoning",
+   "level": 1,
+   "levelName": "Rare",
+   "kind": "Creature Spell",
+   "manaCost": 15,
+   "upkeep": 0,
+   "distanceSurcharge": true,
+   "confidence": "confirmed"
+  },
+  {
+   "id": 93,
+   "name": "Bone Daemon",
+   "sphere": 3,
+   "sphereName": "Summoning",
+   "level": 1,
+   "levelName": "Rare",
+   "kind": "Creature Spell",
+   "manaCost": 15,
+   "upkeep": 0,
+   "distanceSurcharge": true,
+   "confidence": "confirmed"
+  },
+  {
+   "id": 94,
+   "name": "Altar of Fire",
+   "sphere": 3,
+   "sphereName": "Summoning",
+   "level": 2,
+   "levelName": "Arcane",
+   "kind": "Enchantment",
+   "manaCost": 20,
+   "upkeep": 4,
+   "distanceSurcharge": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": 95,
+   "name": "Accuracy",
+   "sphere": 4,
+   "sphereName": "Nature",
+   "level": 0,
+   "levelName": "Common",
+   "kind": "Battle Spell",
+   "manaCost": 13,
+   "upkeep": 0,
+   "distanceSurcharge": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": 96,
+   "name": "Forestguard",
+   "sphere": 4,
+   "sphereName": "Nature",
+   "level": 0,
+   "levelName": "Common",
+   "kind": "Creature Spell",
+   "manaCost": 6,
+   "upkeep": 0,
+   "distanceSurcharge": true,
+   "confidence": "confirmed"
+  },
+  {
+   "id": 97,
+   "name": "Ironbark",
+   "sphere": 4,
+   "sphereName": "Nature",
+   "level": 1,
+   "levelName": "Rare",
+   "kind": "Creature Spell",
+   "manaCost": 16,
+   "upkeep": 0,
+   "distanceSurcharge": true,
+   "confidence": "confirmed"
+  },
+  {
+   "id": 98,
+   "name": "Mandrake",
+   "sphere": 4,
+   "sphereName": "Nature",
+   "level": 1,
+   "levelName": "Rare",
+   "kind": "Creature Spell",
+   "manaCost": 15,
+   "upkeep": 0,
+   "distanceSurcharge": true,
+   "confidence": "confirmed"
+  },
+  {
+   "id": 99,
+   "name": "Altar of Wind",
+   "sphere": 4,
+   "sphereName": "Nature",
+   "level": 2,
+   "levelName": "Arcane",
+   "kind": "Enchantment",
+   "manaCost": 20,
+   "upkeep": 3,
+   "distanceSurcharge": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": 100,
+   "name": "Heroes Mount",
+   "sphere": 5,
+   "sphereName": "Heroes",
+   "level": 1,
+   "levelName": "Rare",
+   "kind": "Creature Spell",
+   "manaCost": 18,
+   "upkeep": 0,
+   "distanceSurcharge": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": 101,
+   "name": "Heroic Strike",
+   "sphere": 5,
+   "sphereName": "Heroes",
+   "level": 0,
+   "levelName": "Common",
+   "kind": "Battle Spell",
+   "manaCost": 8,
+   "upkeep": 0,
+   "distanceSurcharge": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": 102,
+   "name": "Heroic Presence",
+   "sphere": 5,
+   "sphereName": "Heroes",
+   "level": 0,
+   "levelName": "Common",
+   "kind": "Battle Spell",
+   "manaCost": 6,
+   "upkeep": 0,
+   "distanceSurcharge": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": 103,
+   "name": "Heroic Expertise",
+   "sphere": 5,
+   "sphereName": "Heroes",
+   "level": 0,
+   "levelName": "Common",
+   "kind": "Battle Spell",
+   "manaCost": 12,
+   "upkeep": 0,
+   "distanceSurcharge": false,
+   "confidence": "confirmed"
+  },
+  {
+   "id": 104,
+   "name": "Heroes Feast",
+   "sphere": 5,
+   "sphereName": "Heroes",
+   "level": 0,
+   "levelName": "Common",
+   "kind": "Battle Spell",
+   "manaCost": 10,
+   "upkeep": 0,
+   "distanceSurcharge": false,
+   "confidence": "confirmed"
+  }
+ ],
+ "levelRules": {
+  "xpPerLevel": 10,
+  "levelFormula": "level = floor(XP / 10) + 1",
+  "picksPerLevel": 1,
+  "pick": "each level gained gives one pick: +1 to one of the class's skills, or one capital building whose prerequisite is built",
+  "startingState": "level 1, 0 XP; each class skill at +1 (same-sphere magic skill at +5); slot 0 (Level 1 Walls) and slot 4 (Village Hall) built",
+  "picksAtLevel": "level - 1 picks on top of the starting state (35 of 36 premade warlords match; Mankor has 2 extra)",
+  "skillCap": 10,
+  "skillCapSameSphereMagic": 15,
+  "noMoreLevels": "NOMORELEVELS when every building is built and 4 skill slots are maxed (a +15 magic skill counts as 2)",
+  "maxPicks": "normal class: 4 x 9 skill + 21 buildings = 57 picks (level 58); same-sphere magic class (Priest, Runemaster, Druid, Summoner, Necromancer): 9 + 9 + 10 + 21 = 49 picks (level 50)",
+  "xpAward": "end of scenario: won = min(max(8 + E/2 - A/2, 1), turn/3); lost = min(4, turn/3); no XP from PBEM games; once per scenario",
+  "levelUpScreenText": "You may choose to build one building or increase one skill.",
+  "confidence": "confirmed"
+ },
+ "retinue": {
+  "slots": 3,
+  "arrivalTurn": "(retinue unit level + 1) // 2 + max(1, unit tier); tier 0,1,2,2,3,4 by unit class (hero 4)",
+  "restock": "restocked at the end of each scenario; a retinue unit that dies is lost for good (manual)",
+  "premadePattern": "slot 1 and 2 class 2-4, slot 3 a hero (class 5); levels 4/6/8 at warlord L10, 8/10/12 at L15, 12/14/16 at L20; XP = 10 x (level - 1)",
+  "uberRetinue": [
+   "Slayer of Champions",
+   "Deathdealer",
+   "Battlemaster"
+  ],
+  "record": "+0 race, +1 unit class, +0x0c word XP, +0x0e word level, +0x10 name (32 bytes)",
+  "howChosen": "not found",
+  "confidence": "likely"
+ },
+ "meta": {
+  "game": "Warlords IV: Heroes of Etheria 1.06 (Steam)",
+  "exeMd5Prefix": "d82459d1",
+  "textSource": "English/Warlords4Names.xml (live; Names1.xml is not referenced by the exe)",
+  "raceWheel": [
+   0,
+   9,
+   1,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   2
+  ],
+  "difficultyTitles": [
+   "Knight",
+   "Prince",
+   "King",
+   "Emperor",
+   "Emperor + Uber Retinue"
+  ],
+  "portraits": {
+   "count": 36,
+   "files": "Assets/Portraits/Portrait00.png .. Portrait35.png",
+   "newWarlord": "Assets/Portraits/NewWarlord.png"
+  },
+  "warFile": {
+   "encoding": "XOR 0xFF",
+   "header": "premade files (Assets/Warlords/Level N) have a 12-byte header and an 8-byte trailer; player files none and a 4-byte trailer",
+   "fields": {
+    "0x00": "name (32)",
+    "0x20": "capital name (32)",
+    "0x40": "portrait",
+    "0x44": "major",
+    "0x48": "minor",
+    "0x4c": "favored race",
+    "0x50": "unknown (0-7)",
+    "0x58": "level",
+    "0x60": "class id (major*6+minor)",
+    "0x64": "XP",
+    "0x68": "17 skill levels (dword)",
+    "0xac": "24 building flags (1 built; slot 23 unused)",
+    "0x1f4": "3 retinue records of 0x38"
+   }
+  },
+  "premadeWarlords": [
+   {
+    "file": "Assets/Warlords/Level 10/Adraxia.war",
+    "name": "Adraxia",
+    "capital": "Draxon",
+    "portrait": 15,
+    "class": 25,
+    "className": "Mystic",
+    "favoredRace": 6,
+    "level": 10,
+    "xp": 90,
+    "skills": {
+     "Gate": 1,
+     "Glory": 1,
+     "Divine Magic": 3,
+     "Summoning": 3
+    },
+    "buildings": [
+     "SUMMONING0",
+     "SUMMONING4",
+     "SUMMONING9",
+     "SUMMONING13",
+     "SUMMONING14",
+     "SUMMONING16",
+     "SUMMONING19"
+    ],
+    "picksUsed": 15,
+    "retinue": [
+     {
+      "race": 6,
+      "unitClass": 3,
+      "unit": "Manticore",
+      "name": "Altuhn",
+      "xp": 30,
+      "level": 4
+     },
+     {
+      "race": 7,
+      "unitClass": 4,
+      "unit": "Hydra",
+      "name": "Belpel",
+      "xp": 50,
+      "level": 6
+     },
+     {
+      "race": 6,
+      "unitClass": 5,
+      "unit": "Dark Elven Hero",
+      "name": "Ionala",
+      "xp": 70,
+      "level": 8
+     }
+    ],
+    "confidence": "confirmed"
+   },
+   {
+    "file": "Assets/Warlords/Level 10/Asmodeus.war",
+    "name": "Asmodeus",
+    "capital": "Aurum",
+    "portrait": 14,
+    "class": 1,
+    "className": "Templar",
+    "favoredRace": 6,
+    "level": 10,
+    "xp": 90,
+    "skills": {
+     "Glory": 2,
+     "Weaponmaster": 1,
+     "Morale": 4,
+     "Divine Magic": 3
+    },
+    "buildings": [
+     "COMBAT0",
+     "COMBAT4",
+     "COMBAT10",
+     "COMBAT13",
+     "COMBAT17"
+    ],
+    "picksUsed": 15,
+    "retinue": [
+     {
+      "race": 7,
+      "unitClass": 4,
+      "unit": "Hydra",
+      "name": "Krinric",
+      "xp": 30,
+      "level": 4
+     },
+     {
+      "race": 5,
+      "unitClass": 4,
+      "unit": "Dragonliche",
+      "name": "Gelbron",
+      "xp": 50,
+      "level": 6
+     },
+     {
+      "race": 6,
+      "unitClass": 5,
+      "unit": "Dark Elven Hero",
+      "name": "Veroria",
+      "xp": 70,
+      "level": 8
+     }
+    ],
+    "confidence": "confirmed"
+   },
+   {
+    "file": "Assets/Warlords/Level 10/Darragon.war",
+    "name": "Darragon",
+    "capital": "Dragdor",
+    "portrait": 20,
+    "class": 32,
+    "className": "Cabalist",
+    "favoredRace": 8,
+    "level": 10,
+    "xp": 90,
+    "skills": {
+     "Anti-Magic": 1,
+     "Engineer": 3,
+     "Rune Magic": 3,
+     "Necromancy": 3
+    },
+    "buildings": [
+     "NECROMANCY0",
+     "NECROMANCY4",
+     "NECROMANCY10",
+     "NECROMANCY13",
+     "NECROMANCY14"
+    ],
+    "picksUsed": 15,
+    "retinue": [
+     {
+      "race": 9,
+      "unitClass": 4,
+      "unit": "Treant",
+      "name": "Theoryk",
+      "xp": 30,
+      "level": 4
+     },
+     {
+      "race": 8,
+      "unitClass": 2,
+      "unit": "Storm Dragon",
+      "name": "Prizfill",
+      "xp": 50,
+      "level": 6
+     },
+     {
+      "race": 9,
+      "unitClass": 5,
+      "unit": "Elven Hero",
+      "name": "Tredrosia",
+      "xp": 70,
+      "level": 8
+     }
+    ],
+    "confidence": "confirmed"
+   },
+   {
+    "file": "Assets/Warlords/Level 10/Dhruus.war",
+    "name": "Dhruus",
+    "capital": "Kaz Kal",
+    "portrait": 1,
+    "class": 15,
+    "className": "Runesmith",
+    "favoredRace": 2,
+    "level": 10,
+    "xp": 90,
+    "skills": {
+     "Merchant": 1,
+     "Archmage": 1,
+     "Rune Magic": 4,
+     "Nature Magic": 3
+    },
+    "buildings": [
+     "RUNE0",
+     "RUNE4",
+     "RUNE10",
+     "RUNE12",
+     "RUNE13",
+     "RUNE18"
+    ],
+    "picksUsed": 15,
+    "retinue": [
+     {
+      "race": 3,
+      "unitClass": 3,
+      "unit": "Rock Giant",
+      "name": "Dercar",
+      "xp": 30,
+      "level": 4
+     },
+     {
+      "race": 1,
+      "unitClass": 4,
+      "unit": "Pegasus",
+      "name": "Whapel",
+      "xp": 50,
+      "level": 6
+     },
+     {
+      "race": 2,
+      "unitClass": 5,
+      "unit": "Dwarven Hero",
+      "name": "Karlakhor",
+      "xp": 70,
+      "level": 8
+     }
+    ],
+    "confidence": "confirmed"
+   },
+   {
+    "file": "Assets/Warlords/Level 10/Emyla.war",
+    "name": "Emyla",
+    "capital": "Krandel",
+    "portrait": 12,
+    "class": 19,
+    "className": "Heirophant",
+    "favoredRace": 9,
+    "level": 10,
+    "xp": 90,
+    "skills": {
+     "Glory": 2,
+     "Defender": 1,
+     "Divine Magic": 3,
+     "Nature Magic": 4
+    },
+    "buildings": [
+     "NATURE0",
+     "NATURE4",
+     "NATURE9",
+     "NATURE11",
+     "NATURE13"
+    ],
+    "picksUsed": 15,
+    "retinue": [
+     {
+      "race": 0,
+      "unitClass": 3,
+      "unit": "Trebuchet",
+      "name": "Jexric",
+      "xp": 30,
+      "level": 4
+     },
+     {
+      "race": 8,
+      "unitClass": 4,
+      "unit": "Fire Dragon",
+      "name": "Enwall",
+      "xp": 50,
+      "level": 6
+     },
+     {
+      "race": 8,
+      "unitClass": 5,
+      "unit": "Dragonlord Hero",
+      "name": "Lord Vannar",
+      "xp": 70,
+      "level": 8
+     }
+    ],
+    "confidence": "confirmed"
+   },
+   {
+    "file": "Assets/Warlords/Level 10/Galad.war",
+    "name": "Galad",
+    "capital": "Galdria",
+    "portrait": 22,
+    "class": 8,
+    "className": "Cleric",
+    "favoredRace": 1,
+    "level": 10,
+    "xp": 90,
+    "skills": {
+     "Crusader": 2,
+     "Engineer": 2,
+     "Divine Magic": 3,
+     "Rune Magic": 2
+    },
+    "buildings": [
+     "DIVINE0",
+     "DIVINE4",
+     "DIVINE8",
+     "DIVINE10",
+     "DIVINE12",
+     "DIVINE13"
+    ],
+    "picksUsed": 15,
+    "retinue": [
+     {
+      "race": 2,
+      "unitClass": 4,
+      "unit": "Elemental",
+      "name": "Rannon",
+      "xp": 30,
+      "level": 4
+     },
+     {
+      "race": 0,
+      "unitClass": 4,
+      "unit": "Archon",
+      "name": "Faybar",
+      "xp": 50,
+      "level": 6
+     },
+     {
+      "race": 0,
+      "unitClass": 5,
+      "unit": "Knight Hero",
+      "name": "Duke Narton IV",
+      "xp": 70,
+      "level": 8
+     }
+    ],
+    "confidence": "confirmed"
+   },
+   {
+    "file": "Assets/Warlords/Level 10/Lash.war",
+    "name": "Lash",
+    "capital": "Harlotia",
+    "portrait": 31,
+    "class": 34,
+    "className": "Ghoul",
+    "favoredRace": 5,
+    "level": 10,
+    "xp": 90,
+    "skills": {
+     "Anti-Magic": 1,
+     "Archmage": 1,
+     "Summoning": 3,
+     "Necromancy": 3
+    },
+    "buildings": [
+     "NECROMANCY0",
+     "NECROMANCY4",
+     "NECROMANCY8",
+     "NECROMANCY10",
+     "NECROMANCY11",
+     "NECROMANCY13",
+     "NECROMANCY17"
+    ],
+    "picksUsed": 15,
+    "retinue": [
+     {
+      "race": 4,
+      "unitClass": 3,
+      "unit": "Goblin Thrower",
+      "name": "Rhufill",
+      "xp": 30,
+      "level": 4
+     },
+     {
+      "race": 6,
+      "unitClass": 2,
+      "unit": "Shadowrider",
+      "name": "Westes",
+      "xp": 50,
+      "level": 6
+     },
+     {
+      "race": 5,
+      "unitClass": 5,
+      "unit": "Undead Hero",
+      "name": "Count Akhthos",
+      "xp": 70,
+      "level": 8
+     }
+    ],
+    "confidence": "confirmed"
+   },
+   {
+    "file": "Assets/Warlords/Level 10/Mankor.war",
+    "name": "Mankor",
+    "capital": "Koran",
+    "portrait": 17,
+    "class": 16,
+    "className": "Seer",
+    "favoredRace": 5,
+    "level": 10,
+    "xp": 90,
+    "skills": {
+     "Merchant": 1,
+     "Archmage": 1,
+     "Rune Magic": 3,
+     "Summoning": 3
+    },
+    "buildings": [
+     "RUNE0",
+     "RUNE4",
+     "RUNE5",
+     "RUNE6",
+     "RUNE9",
+     "RUNE10",
+     "RUNE12",
+     "RUNE13",
+     "RUNE18"
+    ],
+    "picksUsed": 17,
+    "retinue": [
+     {
+      "race": 5,
+      "unitClass": 4,
+      "unit": "Dragonliche",
+      "name": "Efrall",
+      "xp": 30,
+      "level": 4
+     },
+     {
+      "race": 6,
+      "unitClass": 4,
+      "unit": "Harpy",
+      "name": "Mhinsso",
+      "xp": 50,
+      "level": 6
+     },
+     {
+      "race": 4,
+      "unitClass": 5,
+      "unit": "Orkish Hero",
+      "name": "Heart-seeker",
+      "xp": 70,
+      "level": 8
+     }
+    ],
+    "confidence": "confirmed"
+   },
+   {
+    "file": "Assets/Warlords/Level 10/Narax.war",
+    "name": "Narax",
+    "capital": "Naraxia",
+    "portrait": 17,
+    "class": 4,
+    "className": "Flameknight",
+    "favoredRace": 0,
+    "level": 10,
+    "xp": 90,
+    "skills": {
+     "Weaponmaster": 1,
+     "Morale": 4,
+     "Archmage": 1,
+     "Summoning": 3
+    },
+    "buildings": [
+     "COMBAT0",
+     "COMBAT4",
+     "COMBAT10",
+     "COMBAT11",
+     "COMBAT13",
+     "COMBAT17"
+    ],
+    "picksUsed": 15,
+    "retinue": [
+     {
+      "race": 1,
+      "unitClass": 4,
+      "unit": "Pegasus",
+      "name": "Nylhoul",
+      "xp": 30,
+      "level": 4
+     },
+     {
+      "race": 1,
+      "unitClass": 2,
+      "unit": "Cavalry",
+      "name": "Adrak",
+      "xp": 50,
+      "level": 6
+     },
+     {
+      "race": 9,
+      "unitClass": 5,
+      "unit": "Elven Hero",
+      "name": "Lynrynia",
+      "xp": 70,
+      "level": 8
+     }
+    ],
+    "confidence": "confirmed"
+   },
+   {
+    "file": "Assets/Warlords/Level 10/Talon.war",
+    "name": "Talon",
+    "capital": "Taldia",
+    "portrait": 1,
+    "class": 10,
+    "className": "Heretic",
+    "favoredRace": 7,
+    "level": 10,
+    "xp": 90,
+    "skills": {
+     "Crusader": 1,
+     "Archmage": 1,
+     "Divine Magic": 3,
+     "Summoning": 3
+    },
+    "buildings": [
+     "DIVINE0",
+     "DIVINE4",
+     "DIVINE8",
+     "DIVINE9",
+     "DIVINE10",
+     "DIVINE12",
+     "DIVINE17"
+    ],
+    "picksUsed": 15,
+    "retinue": [
+     {
+      "race": 6,
+      "unitClass": 4,
+      "unit": "Harpy",
+      "name": "Krinfur",
+      "xp": 30,
+      "level": 4
+     },
+     {
+      "race": 7,
+      "unitClass": 4,
+      "unit": "Hydra",
+      "name": "Darek",
+      "xp": 50,
+      "level": 6
+     },
+     {
+      "race": 8,
+      "unitClass": 5,
+      "unit": "Dragonlord Hero",
+      "name": "Hannar",
+      "xp": 70,
+      "level": 8
+     }
+    ],
+    "confidence": "confirmed"
+   },
+   {
+    "file": "Assets/Warlords/Level 10/Tarn.war",
+    "name": "Tarn",
+    "capital": "Zeldor",
+    "portrait": 0,
+    "class": 26,
+    "className": "Conjuror",
+    "favoredRace": 5,
+    "level": 10,
+    "xp": 90,
+    "skills": {
+     "Gate": 1,
+     "Engineer": 2,
+     "Rune Magic": 3,
+     "Summoning": 3
+    },
+    "buildings": [
+     "SUMMONING0",
+     "SUMMONING4",
+     "SUMMONING9",
+     "SUMMONING13",
+     "SUMMONING14",
+     "SUMMONING19"
+    ],
+    "picksUsed": 15,
+    "retinue": [
+     {
+      "race": 4,
+      "unitClass": 4,
+      "unit": "Wyvern",
+      "name": "Alpyn",
+      "xp": 30,
+      "level": 4
+     },
+     {
+      "race": 5,
+      "unitClass": 2,
+      "unit": "Skeleton Rider",
+      "name": "Salon",
+      "xp": 50,
+      "level": 6
+     },
+     {
+      "race": 4,
+      "unitClass": 5,
+      "unit": "Orkish Hero",
+      "name": "Head-biter",
+      "xp": 70,
+      "level": 8
+     }
+    ],
+    "confidence": "confirmed"
+   },
+   {
+    "file": "Assets/Warlords/Level 10/Vilgar.war",
+    "name": "Vilgar",
+    "capital": "Vilgaria",
+    "portrait": 3,
+    "class": 18,
+    "className": "Beastmaster",
+    "favoredRace": 3,
+    "level": 10,
+    "xp": 90,
+    "skills": {
+     "Fame": 1,
+     "Defender": 2,
+     "Chaos": 3,
+     "Nature Magic": 3
+    },
+    "buildings": [
+     "NATURE0",
+     "NATURE4",
+     "NATURE8",
+     "NATURE9",
+     "NATURE11",
+     "NATURE13"
+    ],
+    "picksUsed": 15,
+    "retinue": [
+     {
+      "race": 3,
+      "unitClass": 4,
+      "unit": "Ogre",
+      "name": "Charlac",
+      "xp": 30,
+      "level": 4
+     },
+     {
+      "race": 3,
+      "unitClass": 4,
+      "unit": "Ogre",
+      "name": "Zulghun",
+      "xp": 50,
+      "level": 6
+     },
+     {
+      "race": 2,
+      "unitClass": 5,
+      "unit": "Dwarven Hero",
+      "name": "Ralikh",
+      "xp": 70,
+      "level": 8
+     }
+    ],
+    "confidence": "confirmed"
+   },
+   {
+    "file": "Assets/Warlords/Level 15/Aurum_Kiril.war",
+    "name": "Aurum Kiril",
+    "capital": "Kirilfur",
+    "portrait": 22,
+    "class": 27,
+    "className": "Elementalist",
+    "favoredRace": 0,
+    "level": 15,
+    "xp": 140,
+    "skills": {
+     "Gate": 1,
+     "Archmage": 1,
+     "Nature Magic": 5,
+     "Summoning": 5
+    },
+    "buildings": [
+     "SUMMONING0",
+     "SUMMONING4",
+     "SUMMONING8",
+     "SUMMONING9",
+     "SUMMONING13",
+     "SUMMONING14",
+     "SUMMONING17",
+     "SUMMONING21"
+    ],
+    "picksUsed": 20,
+    "retinue": [
+     {
+      "race": 9,
+      "unitClass": 4,
+      "unit": "Treant",
+      "name": "Sirian",
+      "xp": 70,
+      "level": 8
+     },
+     {
+      "race": 1,
+      "unitClass": 4,
+      "unit": "Pegasus",
+      "name": "Mhinhak",
+      "xp": 90,
+      "level": 10
+     },
+     {
+      "race": 1,
+      "unitClass": 5,
+      "unit": "Empire Hero",
+      "name": "Tralrelle",
+      "xp": 110,
+      "level": 12
+     }
+    ],
+    "confidence": "confirmed"
+   },
+   {
+    "file": "Assets/Warlords/Level 15/Brionne_Elcora.war",
+    "name": "Brionne Elcora",
+    "capital": "Elcin",
+    "portrait": 4,
+    "class": 21,
+    "className": "Druid",
+    "favoredRace": 9,
+    "level": 15,
+    "xp": 140,
+    "skills": {
+     "Defender": 1,
+     "Archmage": 1,
+     "Nature Magic": 15
+    },
+    "buildings": [
+     "NATURE0",
+     "NATURE4",
+     "NATURE8",
+     "NATURE9",
+     "NATURE11",
+     "NATURE13"
+    ],
+    "picksUsed": 23,
+    "retinue": [
+     {
+      "race": 0,
+      "unitClass": 3,
+      "unit": "Trebuchet",
+      "name": "Chudar",
+      "xp": 70,
+      "level": 8
+     },
+     {
+      "race": 8,
+      "unitClass": 4,
+      "unit": "Fire Dragon",
+      "name": "Zulric",
+      "xp": 90,
+      "level": 10
+     },
+     {
+      "race": 9,
+      "unitClass": 5,
+      "unit": "Elven Hero",
+      "name": "Melthola",
+      "xp": 110,
+      "level": 12
+     }
+    ],
+    "confidence": "confirmed"
+   },
+   {
+    "file": "Assets/Warlords/Level 15/Bromgrax_Raj.war",
+    "name": "Bromgrax Raj",
+    "capital": "Rajia",
+    "portrait": 9,
+    "class": 17,
+    "className": "Gorgon",
+    "favoredRace": 4,
+    "level": 15,
+    "xp": 140,
+    "skills": {
+     "Merchant": 2,
+     "Archmage": 1,
+     "Rune Magic": 5,
+     "Necromancy": 3
+    },
+    "buildings": [
+     "RUNE0",
+     "RUNE4",
+     "RUNE10",
+     "RUNE11",
+     "RUNE12",
+     "RUNE13",
+     "RUNE14",
+     "RUNE18",
+     "RUNE22"
+    ],
+    "picksUsed": 20,
+    "retinue": [
+     {
+      "race": 5,
+      "unitClass": 4,
+      "unit": "Dragonliche",
+      "name": "Vrofur",
+      "xp": 70,
+      "level": 8
+     },
+     {
+      "race": 3,
+      "unitClass": 3,
+      "unit": "Rock Giant",
+      "name": "Mhinve",
+      "xp": 90,
+      "level": 10
+     },
+     {
+      "race": 4,
+      "unitClass": 5,
+      "unit": "Orkish Hero",
+      "name": "Dread-breaker",
+      "xp": 110,
+      "level": 12
+     }
+    ],
+    "confidence": "confirmed"
+   },
+   {
+    "file": "Assets/Warlords/Level 15/Engor_Scararan.war",
+    "name": "Engor Scararan",
+    "capital": "Scar",
+    "portrait": 2,
+    "class": 20,
+    "className": "Alchemist",
+    "favoredRace": 6,
+    "level": 15,
+    "xp": 140,
+    "skills": {
+     "Defender": 3,
+     "Engineer": 2,
+     "Rune Magic": 4,
+     "Nature Magic": 3
+    },
+    "buildings": [
+     "NATURE0",
+     "NATURE4",
+     "NATURE9",
+     "NATURE10",
+     "NATURE11",
+     "NATURE13",
+     "NATURE19",
+     "NATURE22"
+    ],
+    "picksUsed": 20,
+    "retinue": [
+     {
+      "race": 6,
+      "unitClass": 4,
+      "unit": "Harpy",
+      "name": "Drodar",
+      "xp": 70,
+      "level": 8
+     },
+     {
+      "race": 5,
+      "unitClass": 4,
+      "unit": "Dragonliche",
+      "name": "Chove",
+      "xp": 90,
+      "level": 10
+     },
+     {
+      "race": 7,
+      "unitClass": 5,
+      "unit": "Daemon Hero",
+      "name": "Overhilion",
+      "xp": 110,
+      "level": 12
+     }
+    ],
+    "confidence": "confirmed"
+   },
+   {
+    "file": "Assets/Warlords/Level 15/Filia_Casix.war",
+    "name": "Filia Casix",
+    "capital": "Castra",
+    "portrait": 6,
+    "class": 29,
+    "className": "Sorceror",
+    "favoredRace": 6,
+    "level": 15,
+    "xp": 140,
+    "skills": {
+     "Gate": 1,
+     "Archmage": 1,
+     "Summoning": 5,
+     "Necromancy": 5
+    },
+    "buildings": [
+     "SUMMONING0",
+     "SUMMONING4",
+     "SUMMONING8",
+     "SUMMONING9",
+     "SUMMONING13",
+     "SUMMONING14",
+     "SUMMONING17",
+     "SUMMONING19"
+    ],
+    "picksUsed": 20,
+    "retinue": [
+     {
+      "race": 7,
+      "unitClass": 4,
+      "unit": "Hydra",
+      "name": "Zullac",
+      "xp": 70,
+      "level": 8
+     },
+     {
+      "race": 6,
+      "unitClass": 4,
+      "unit": "Harpy",
+      "name": "Shetuhn",
+      "xp": 90,
+      "level": 10
+     },
+     {
+      "race": 6,
+      "unitClass": 5,
+      "unit": "Dark Elven Hero",
+      "name": "Lady Teraga",
+      "xp": 110,
+      "level": 12
+     }
+    ],
+    "confidence": "confirmed"
+   },
+   {
+    "file": "Assets/Warlords/Level 15/Fortel_Keldor.war",
+    "name": "Fortel Keldor",
+    "capital": "Keldor",
+    "portrait": 19,
+    "class": 3,
+    "className": "Ranger",
+    "favoredRace": 9,
+    "level": 15,
+    "xp": 140,
+    "skills": {
+     "Weaponmaster": 3,
+     "Morale": 6,
+     "Archmage": 1,
+     "Nature Magic": 4
+    },
+    "buildings": [
+     "COMBAT0",
+     "COMBAT4",
+     "COMBAT8",
+     "COMBAT9",
+     "COMBAT11",
+     "COMBAT13"
+    ],
+    "picksUsed": 20,
+    "retinue": [
+     {
+      "race": 0,
+      "unitClass": 4,
+      "unit": "Archon",
+      "name": "Thador",
+      "xp": 70,
+      "level": 8
+     },
+     {
+      "race": 0,
+      "unitClass": 2,
+      "unit": "Knight",
+      "name": "Zulwall",
+      "xp": 90,
+      "level": 10
+     },
+     {
+      "race": 0,
+      "unitClass": 5,
+      "unit": "Knight Hero",
+      "name": "Prince Melodros",
+      "xp": 110,
+      "level": 12
+     }
+    ],
+    "confidence": "confirmed"
+   },
+   {
+    "file": "Assets/Warlords/Level 15/Ganthos_Tarn.war",
+    "name": "Ganthos Tarn",
+    "capital": "Gant",
+    "portrait": 9,
+    "class": 2,
+    "className": "Barbarian",
+    "favoredRace": 4,
+    "level": 15,
+    "xp": 140,
+    "skills": {
+     "Weaponmaster": 4,
+     "Morale": 5,
+     "Engineer": 2,
+     "Rune Magic": 3
+    },
+    "buildings": [
+     "COMBAT0",
+     "COMBAT4",
+     "COMBAT8",
+     "COMBAT9",
+     "COMBAT11",
+     "COMBAT13"
+    ],
+    "picksUsed": 20,
+    "retinue": [
+     {
+      "race": 5,
+      "unitClass": 4,
+      "unit": "Dragonliche",
+      "name": "Tharic",
+      "xp": 70,
+      "level": 8
+     },
+     {
+      "race": 4,
+      "unitClass": 4,
+      "unit": "Wyvern",
+      "name": "Ghusso",
+      "xp": 90,
+      "level": 10
+     },
+     {
+      "race": 3,
+      "unitClass": 5,
+      "unit": "Ogre Hero",
+      "name": "Fholagon",
+      "xp": 110,
+      "level": 12
+     }
+    ],
+    "confidence": "confirmed"
+   },
+   {
+    "file": "Assets/Warlords/Level 15/Grak'dor_Kazdor.war",
+    "name": "Grak'dor Kazdor",
+    "capital": "Xaxak",
+    "portrait": 1,
+    "class": 13,
+    "className": "Runepriest",
+    "favoredRace": 2,
+    "level": 15,
+    "xp": 140,
+    "skills": {
+     "Glory": 3,
+     "Merchant": 3,
+     "Divine Magic": 3,
+     "Rune Magic": 3
+    },
+    "buildings": [
+     "RUNE0",
+     "RUNE4",
+     "RUNE10",
+     "RUNE12",
+     "RUNE13",
+     "RUNE14",
+     "RUNE16",
+     "RUNE18"
+    ],
+    "picksUsed": 20,
+    "retinue": [
+     {
+      "race": 1,
+      "unitClass": 4,
+      "unit": "Pegasus",
+      "name": "Chotan",
+      "xp": 70,
+      "level": 8
+     },
+     {
+      "race": 3,
+      "unitClass": 4,
+      "unit": "Ogre",
+      "name": "Choric",
+      "xp": 90,
+      "level": 10
+     },
+     {
+      "race": 3,
+      "unitClass": 5,
+      "unit": "Ogre Hero",
+      "name": "Black Tulagon",
+      "xp": 110,
+      "level": 12
+     }
+    ],
+    "confidence": "confirmed"
+   },
+   {
+    "file": "Assets/Warlords/Level 15/Metella_Verix.war",
+    "name": "Metella Verix",
+    "capital": "Verixia",
+    "portrait": 21,
+    "class": 9,
+    "className": "Monk",
+    "favoredRace": 0,
+    "level": 15,
+    "xp": 140,
+    "skills": {
+     "Crusader": 3,
+     "Archmage": 1,
+     "Divine Magic": 3,
+     "Nature Magic": 3
+    },
+    "buildings": [
+     "DIVINE0",
+     "DIVINE4",
+     "DIVINE8",
+     "DIVINE9",
+     "DIVINE10",
+     "DIVINE11",
+     "DIVINE12",
+     "DIVINE13",
+     "DIVINE14",
+     "DIVINE22"
+    ],
+    "picksUsed": 20,
+    "retinue": [
+     {
+      "race": 1,
+      "unitClass": 2,
+      "unit": "Cavalry",
+      "name": "Yintan",
+      "xp": 70,
+      "level": 8
+     },
+     {
+      "race": 1,
+      "unitClass": 4,
+      "unit": "Pegasus",
+      "name": "Neystar",
+      "xp": 90,
+      "level": 10
+     },
+     {
+      "race": 9,
+      "unitClass": 5,
+      "unit": "Elven Hero",
+      "name": "Tirana",
+      "xp": 110,
+      "level": 12
+     }
+    ],
+    "confidence": "confirmed"
+   },
+   {
+    "file": "Assets/Warlords/Level 15/Morik_Dunax.war",
+    "name": "Morik Dunax",
+    "capital": "Dunethor",
+    "portrait": 31,
+    "class": 31,
+    "className": "Plague Priest",
+    "favoredRace": 3,
+    "level": 15,
+    "xp": 140,
+    "skills": {
+     "Glory": 3,
+     "Anti-Magic": 1,
+     "Divine Magic": 3,
+     "Necromancy": 5
+    },
+    "buildings": [
+     "NECROMANCY0",
+     "NECROMANCY4",
+     "NECROMANCY8",
+     "NECROMANCY9",
+     "NECROMANCY10",
+     "NECROMANCY11",
+     "NECROMANCY13",
+     "NECROMANCY14"
+    ],
+    "picksUsed": 20,
+    "retinue": [
+     {
+      "race": 3,
+      "unitClass": 3,
+      "unit": "Rock Giant",
+      "name": "Wharic",
+      "xp": 70,
+      "level": 8
+     },
+     {
+      "race": 3,
+      "unitClass": 2,
+      "unit": "Minotaur",
+      "name": "Thanon",
+      "xp": 90,
+      "level": 10
+     },
+     {
+      "race": 2,
+      "unitClass": 5,
+      "unit": "Dwarven Hero",
+      "name": "Runelord Dhruphuln",
+      "xp": 110,
+      "level": 12
+     }
+    ],
+    "confidence": "confirmed"
+   },
+   {
+    "file": "Assets/Warlords/Level 15/Sable_Narthos.war",
+    "name": "Sable Narthos",
+    "capital": "Narthos",
+    "portrait": 0,
+    "class": 33,
+    "className": "Warlock",
+    "favoredRace": 7,
+    "level": 15,
+    "xp": 140,
+    "skills": {
+     "Anti-Magic": 1,
+     "Archmage": 1,
+     "Nature Magic": 3,
+     "Necromancy": 5
+    },
+    "buildings": [
+     "NECROMANCY0",
+     "NECROMANCY4",
+     "NECROMANCY8",
+     "NECROMANCY9",
+     "NECROMANCY10",
+     "NECROMANCY11",
+     "NECROMANCY12",
+     "NECROMANCY13",
+     "NECROMANCY14",
+     "NECROMANCY20"
+    ],
+    "picksUsed": 20,
+    "retinue": [
+     {
+      "race": 8,
+      "unitClass": 3,
+      "unit": "Flame Cannon",
+      "name": "Eriflac",
+      "xp": 70,
+      "level": 8
+     },
+     {
+      "race": 7,
+      "unitClass": 4,
+      "unit": "Hydra",
+      "name": "Lucon",
+      "xp": 90,
+      "level": 10
+     },
+     {
+      "race": 7,
+      "unitClass": 5,
+      "unit": "Daemon Hero",
+      "name": "Ungoryx",
+      "xp": 110,
+      "level": 12
+     }
+    ],
+    "confidence": "confirmed"
+   },
+   {
+    "file": "Assets/Warlords/Level 15/Zedrax_Gor.war",
+    "name": "Zedrax Gor",
+    "capital": "Gortel",
+    "portrait": 30,
+    "class": 11,
+    "className": "Deathpriest",
+    "favoredRace": 8,
+    "level": 15,
+    "xp": 140,
+    "skills": {
+     "Crusader": 4,
+     "Archmage": 1,
+     "Divine Magic": 3,
+     "Necromancy": 3
+    },
+    "buildings": [
+     "DIVINE0",
+     "DIVINE4",
+     "DIVINE8",
+     "DIVINE9",
+     "DIVINE10",
+     "DIVINE11",
+     "DIVINE12",
+     "DIVINE13",
+     "DIVINE17"
+    ],
+    "picksUsed": 20,
+    "retinue": [
+     {
+      "race": 7,
+      "unitClass": 4,
+      "unit": "Hydra",
+      "name": "Zhabron",
+      "xp": 70,
+      "level": 8
+     },
+     {
+      "race": 9,
+      "unitClass": 2,
+      "unit": "Elven Knight",
+      "name": "Sandilar",
+      "xp": 90,
+      "level": 10
+     },
+     {
+      "race": 7,
+      "unitClass": 5,
+      "unit": "Daemon Hero",
+      "name": "Goraxkriliak",
+      "xp": 110,
+      "level": 12
+     }
+    ],
+    "confidence": "confirmed"
+   },
+   {
+    "file": "Assets/Warlords/Level 20/Andor_Denthor_IV.war",
+    "name": "Andor Denthor IV",
+    "capital": "Denthor",
+    "portrait": 32,
+    "class": 0,
+    "className": "Warrior",
+    "favoredRace": 0,
+    "level": 20,
+    "xp": 190,
+    "skills": {
+     "Fame": 3,
+     "Chaos": 1,
+     "Weaponmaster": 7,
+     "Morale": 7
+    },
+    "buildings": [
+     "COMBAT0",
+     "COMBAT4",
+     "COMBAT8",
+     "COMBAT9",
+     "COMBAT10",
+     "COMBAT11",
+     "COMBAT22"
+    ],
+    "picksUsed": 25,
+    "retinue": [
+     {
+      "race": 9,
+      "unitClass": 3,
+      "unit": "Unicorn",
+      "name": "Prizcar",
+      "xp": 110,
+      "level": 12
+     },
+     {
+      "race": 1,
+      "unitClass": 4,
+      "unit": "Pegasus",
+      "name": "Efsso",
+      "xp": 130,
+      "level": 14
+     },
+     {
+      "race": 1,
+      "unitClass": 5,
+      "unit": "Empire Hero",
+      "name": "Ganbara",
+      "xp": 150,
+      "level": 16
+     }
+    ],
+    "confidence": "confirmed"
+   },
+   {
+    "file": "Assets/Warlords/Level 20/Anselm_Angord_III.war",
+    "name": "Anselm Angord III",
+    "capital": "Angord",
+    "portrait": 7,
+    "class": 24,
+    "className": "Battlemage",
+    "favoredRace": 8,
+    "level": 20,
+    "xp": 190,
+    "skills": {
+     "Fame": 3,
+     "Gate": 5,
+     "Chaos": 3,
+     "Summoning": 6
+    },
+    "buildings": [
+     "SUMMONING0",
+     "SUMMONING4",
+     "SUMMONING9",
+     "SUMMONING13",
+     "SUMMONING14",
+     "SUMMONING17",
+     "SUMMONING19",
+     "SUMMONING21"
+    ],
+    "picksUsed": 25,
+    "retinue": [
+     {
+      "race": 8,
+      "unitClass": 4,
+      "unit": "Fire Dragon",
+      "name": "Mhinpyn",
+      "xp": 110,
+      "level": 12
+     },
+     {
+      "race": 7,
+      "unitClass": 4,
+      "unit": "Hydra",
+      "name": "Drove",
+      "xp": 130,
+      "level": 14
+     },
+     {
+      "race": 7,
+      "unitClass": 5,
+      "unit": "Daemon Hero",
+      "name": "Wrestux",
+      "xp": 150,
+      "level": 16
+     }
+    ],
+    "confidence": "confirmed"
+   },
+   {
+    "file": "Assets/Warlords/Level 20/Anton_Enrik_V.war",
+    "name": "Anton Enrik V",
+    "capital": "Enrik",
+    "portrait": 26,
+    "class": 7,
+    "className": "Priest",
+    "favoredRace": 0,
+    "level": 20,
+    "xp": 190,
+    "skills": {
+     "Glory": 4,
+     "Crusader": 6,
+     "Divine Magic": 10
+    },
+    "buildings": [
+     "DIVINE0",
+     "DIVINE4",
+     "DIVINE8",
+     "DIVINE9",
+     "DIVINE10",
+     "DIVINE12",
+     "DIVINE13",
+     "DIVINE14"
+    ],
+    "picksUsed": 28,
+    "retinue": [
+     {
+      "race": 0,
+      "unitClass": 2,
+      "unit": "Knight",
+      "name": "Mhinbron",
+      "xp": 110,
+      "level": 12
+     },
+     {
+      "race": 0,
+      "unitClass": 4,
+      "unit": "Archon",
+      "name": "Shewic",
+      "xp": 130,
+      "level": 14
+     },
+     {
+      "race": 1,
+      "unitClass": 5,
+      "unit": "Empire Hero",
+      "name": "Sylcona",
+      "xp": 150,
+      "level": 16
+     }
+    ],
+    "confidence": "confirmed"
+   },
+   {
+    "file": "Assets/Warlords/Level 20/Christof_Delnar_III.war",
+    "name": "Christof Delnar III",
+    "capital": "Delnar",
+    "portrait": 14,
+    "class": 6,
+    "className": "Paladin",
+    "favoredRace": 1,
+    "level": 20,
+    "xp": 190,
+    "skills": {
+     "Fame": 3,
+     "Chaos": 3,
+     "Crusader": 6,
+     "Divine Magic": 5
+    },
+    "buildings": [
+     "DIVINE0",
+     "DIVINE4",
+     "DIVINE8",
+     "DIVINE9",
+     "DIVINE10",
+     "DIVINE12",
+     "DIVINE13",
+     "DIVINE14"
+    ],
+    "picksUsed": 25,
+    "retinue": [
+     {
+      "race": 2,
+      "unitClass": 2,
+      "unit": "Golem",
+      "name": "Yinvin",
+      "xp": 110,
+      "level": 12
+     },
+     {
+      "race": 2,
+      "unitClass": 4,
+      "unit": "Elemental",
+      "name": "Dasaran",
+      "xp": 130,
+      "level": 14
+     },
+     {
+      "race": 2,
+      "unitClass": 5,
+      "unit": "Dwarven Hero",
+      "name": "Lachar",
+      "xp": 150,
+      "level": 16
+     }
+    ],
+    "confidence": "confirmed"
+   },
+   {
+    "file": "Assets/Warlords/Level 20/Denrak_Santhas_II.war",
+    "name": "Denrak Santhas II",
+    "capital": "Santhras",
+    "portrait": 7,
+    "class": 5,
+    "className": "Blackguard",
+    "favoredRace": 6,
+    "level": 20,
+    "xp": 190,
+    "skills": {
+     "Weaponmaster": 3,
+     "Morale": 4,
+     "Archmage": 5,
+     "Necromancy": 6
+    },
+    "buildings": [
+     "COMBAT0",
+     "COMBAT4",
+     "COMBAT8",
+     "COMBAT9",
+     "COMBAT10",
+     "COMBAT13",
+     "COMBAT21"
+    ],
+    "picksUsed": 25,
+    "retinue": [
+     {
+      "race": 7,
+      "unitClass": 4,
+      "unit": "Hydra",
+      "name": "Perlac",
+      "xp": 110,
+      "level": 12
+     },
+     {
+      "race": 7,
+      "unitClass": 4,
+      "unit": "Hydra",
+      "name": "Mhintrik",
+      "xp": 130,
+      "level": 14
+     },
+     {
+      "race": 6,
+      "unitClass": 5,
+      "unit": "Dark Elven Hero",
+      "name": "Galia",
+      "xp": 150,
+      "level": 16
+     }
+    ],
+    "confidence": "confirmed"
+   },
+   {
+    "file": "Assets/Warlords/Level 20/Frasrik_Bordo_IV.war",
+    "name": "Frasrik Bordo IV",
+    "capital": "Bordo",
+    "portrait": 10,
+    "class": 28,
+    "className": "Summoner",
+    "favoredRace": 1,
+    "level": 20,
+    "xp": 190,
+    "skills": {
+     "Gate": 6,
+     "Archmage": 1,
+     "Summoning": 15
+    },
+    "buildings": [
+     "SUMMONING0",
+     "SUMMONING4",
+     "SUMMONING9",
+     "SUMMONING13",
+     "SUMMONING14",
+     "SUMMONING19"
+    ],
+    "picksUsed": 28,
+    "retinue": [
+     {
+      "race": 1,
+      "unitClass": 3,
+      "unit": "Twin Catapult",
+      "name": "Belwyn",
+      "xp": 110,
+      "level": 12
+     },
+     {
+      "race": 2,
+      "unitClass": 4,
+      "unit": "Elemental",
+      "name": "Rhupyn",
+      "xp": 130,
+      "level": 14
+     },
+     {
+      "race": 0,
+      "unitClass": 5,
+      "unit": "Knight Hero",
+      "name": "Prince Osochar",
+      "xp": 150,
+      "level": 16
+     }
+    ],
+    "confidence": "confirmed"
+   },
+   {
+    "file": "Assets/Warlords/Level 20/Khaz_Draktor_III.war",
+    "name": "Khaz Draktor III",
+    "capital": "Draktor",
+    "portrait": 16,
+    "class": 14,
+    "className": "Runemaster",
+    "favoredRace": 2,
+    "level": 20,
+    "xp": 190,
+    "skills": {
+     "Merchant": 3,
+     "Engineer": 6,
+     "Rune Magic": 10
+    },
+    "buildings": [
+     "RUNE0",
+     "RUNE4",
+     "RUNE9",
+     "RUNE10",
+     "RUNE11",
+     "RUNE12",
+     "RUNE13",
+     "RUNE14",
+     "RUNE15"
+    ],
+    "picksUsed": 28,
+    "retinue": [
+     {
+      "race": 3,
+      "unitClass": 4,
+      "unit": "Ogre",
+      "name": "Nyllon",
+      "xp": 110,
+      "level": 12
+     },
+     {
+      "race": 3,
+      "unitClass": 4,
+      "unit": "Ogre",
+      "name": "Nylvin",
+      "xp": 130,
+      "level": 14
+     },
+     {
+      "race": 2,
+      "unitClass": 5,
+      "unit": "Dwarven Hero",
+      "name": "Ghothon",
+      "xp": 150,
+      "level": 16
+     }
+    ],
+    "confidence": "confirmed"
+   },
+   {
+    "file": "Assets/Warlords/Level 20/Kriztor_K'Tell_II.war",
+    "name": "Kriztor K'Tell II",
+    "capital": "K'Tell",
+    "portrait": 16,
+    "class": 12,
+    "className": "Runelord",
+    "favoredRace": 2,
+    "level": 20,
+    "xp": 190,
+    "skills": {
+     "Fame": 3,
+     "Merchant": 4,
+     "Chaos": 3,
+     "Rune Magic": 6
+    },
+    "buildings": [
+     "RUNE0",
+     "RUNE4",
+     "RUNE8",
+     "RUNE10",
+     "RUNE11",
+     "RUNE12",
+     "RUNE13",
+     "RUNE14",
+     "RUNE15"
+    ],
+    "picksUsed": 25,
+    "retinue": [
+     {
+      "race": 1,
+      "unitClass": 2,
+      "unit": "Cavalry",
+      "name": "Chogon",
+      "xp": 110,
+      "level": 12
+     },
+     {
+      "race": 1,
+      "unitClass": 4,
+      "unit": "Pegasus",
+      "name": "Jexkin",
+      "xp": 130,
+      "level": 14
+     },
+     {
+      "race": 3,
+      "unitClass": 5,
+      "unit": "Ogre Hero",
+      "name": "Khudkan",
+      "xp": 150,
+      "level": 16
+     }
+    ],
+    "confidence": "confirmed"
+   },
+   {
+    "file": "Assets/Warlords/Level 20/Soctora_Solin_III.war",
+    "name": "Soctora Solin III",
+    "capital": "Solin",
+    "portrait": 5,
+    "class": 35,
+    "className": "Necromancer",
+    "favoredRace": 7,
+    "level": 20,
+    "xp": 190,
+    "skills": {
+     "Anti-Magic": 1,
+     "Archmage": 5,
+     "Necromancy": 15
+    },
+    "buildings": [
+     "NECROMANCY0",
+     "NECROMANCY4",
+     "NECROMANCY10",
+     "NECROMANCY11",
+     "NECROMANCY13",
+     "NECROMANCY14",
+     "NECROMANCY20"
+    ],
+    "picksUsed": 28,
+    "retinue": [
+     {
+      "race": 7,
+      "unitClass": 4,
+      "unit": "Hydra",
+      "name": "Endor",
+      "xp": 110,
+      "level": 12
+     },
+     {
+      "race": 7,
+      "unitClass": 4,
+      "unit": "Hydra",
+      "name": "Kroman",
+      "xp": 130,
+      "level": 14
+     },
+     {
+      "race": 8,
+      "unitClass": 5,
+      "unit": "Dragonlord Hero",
+      "name": "Lord Darragon",
+      "xp": 150,
+      "level": 16
+     }
+    ],
+    "confidence": "confirmed"
+   },
+   {
+    "file": "Assets/Warlords/Level 20/Tiberia_Noraga_II.war",
+    "name": "Tiberia Noraga II",
+    "capital": "Noraga",
+    "portrait": 6,
+    "class": 23,
+    "className": "Black Druid",
+    "favoredRace": 7,
+    "level": 20,
+    "xp": 190,
+    "skills": {
+     "Defender": 4,
+     "Archmage": 1,
+     "Nature Magic": 5,
+     "Necromancy": 6
+    },
+    "buildings": [
+     "NATURE0",
+     "NATURE4",
+     "NATURE9",
+     "NATURE10",
+     "NATURE11",
+     "NATURE12",
+     "NATURE13",
+     "NATURE16",
+     "NATURE22"
+    ],
+    "picksUsed": 25,
+    "retinue": [
+     {
+      "race": 8,
+      "unitClass": 4,
+      "unit": "Fire Dragon",
+      "name": "Quastuhn",
+      "xp": 110,
+      "level": 12
+     },
+     {
+      "race": 7,
+      "unitClass": 3,
+      "unit": "Hellbore",
+      "name": "Artes",
+      "xp": 130,
+      "level": 14
+     },
+     {
+      "race": 8,
+      "unitClass": 5,
+      "unit": "Dragonlord Hero",
+      "name": "General Hanmin",
+      "xp": 150,
+      "level": 16
+     }
+    ],
+    "confidence": "confirmed"
+   },
+   {
+    "file": "Assets/Warlords/Level 20/Vildor_Drak_V.war",
+    "name": "Vildor Drak V",
+    "capital": "Drak",
+    "portrait": 17,
+    "class": 22,
+    "className": "Shaman",
+    "favoredRace": 6,
+    "level": 20,
+    "xp": 190,
+    "skills": {
+     "Defender": 1,
+     "Archmage": 5,
+     "Nature Magic": 4,
+     "Summoning": 6
+    },
+    "buildings": [
+     "NATURE0",
+     "NATURE4",
+     "NATURE8",
+     "NATURE9",
+     "NATURE11",
+     "NATURE12",
+     "NATURE13",
+     "NATURE19",
+     "NATURE22"
+    ],
+    "picksUsed": 25,
+    "retinue": [
+     {
+      "race": 7,
+      "unitClass": 2,
+      "unit": "Daemon Minion",
+      "name": "Arwic",
+      "xp": 110,
+      "level": 12
+     },
+     {
+      "race": 7,
+      "unitClass": 4,
+      "unit": "Hydra",
+      "name": "Rhopyn",
+      "xp": 130,
+      "level": 14
+     },
+     {
+      "race": 5,
+      "unitClass": 5,
+      "unit": "Undead Hero",
+      "name": "Kalin",
+      "xp": 150,
+      "level": 16
+     }
+    ],
+    "confidence": "confirmed"
+   },
+   {
+    "file": "Assets/Warlords/Level 20/Zeldok_Krand_II.war",
+    "name": "Zeldok Krand II",
+    "capital": "Krand",
+    "portrait": 20,
+    "class": 30,
+    "className": "Death Knight",
+    "favoredRace": 5,
+    "level": 20,
+    "xp": 190,
+    "skills": {
+     "Fame": 3,
+     "Anti-Magic": 1,
+     "Chaos": 5,
+     "Necromancy": 6
+    },
+    "buildings": [
+     "NECROMANCY0",
+     "NECROMANCY4",
+     "NECROMANCY8",
+     "NECROMANCY9",
+     "NECROMANCY10",
+     "NECROMANCY11",
+     "NECROMANCY13",
+     "NECROMANCY14",
+     "NECROMANCY19",
+     "NECROMANCY20"
+    ],
+    "picksUsed": 25,
+    "retinue": [
+     {
+      "race": 6,
+      "unitClass": 4,
+      "unit": "Harpy",
+      "name": "Nyltuhn",
+      "xp": 110,
+      "level": 12
+     },
+     {
+      "race": 5,
+      "unitClass": 3,
+      "unit": "Skull Thrower",
+      "name": "Tralnarin",
+      "xp": 130,
+      "level": 14
+     },
+     {
+      "race": 4,
+      "unitClass": 5,
+      "unit": "Orkish Hero",
+      "name": "Dread-stealer",
+      "xp": 150,
+      "level": 16
+     }
+    ],
+    "confidence": "confirmed"
+   }
+  ],
+  "confidenceKey": {
+   "confirmed": "read from exe code/data or .war files",
+   "text": "from game text, help or manual",
+   "likely": "inferred"
+  }
+ }
+}

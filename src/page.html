@@ -1,0 +1,194 @@
+<title>Etheria Warlord Planner</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+/*CSS*/
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div>
+      <p class="eyebrow">Warlords IV: Heroes of Etheria &middot; version 1.06 &middot; draft</p>
+      <h1>Warlord Planner</h1>
+    </div>
+    <p class="lede">Your Warlord gains one pick at every level: one more point in a class skill, or one
+      building for your capital. Plan the order here and see what the Warlord has at each level.</p>
+  </header>
+
+  <section class="panel" aria-labelledby="h-id">
+    <h2 id="h-id">Who is this Warlord?</h2>
+    <div class="idrow">
+      <label class="field" for="wl-name">Name
+        <input id="wl-name" type="text" maxlength="31" autocomplete="off" placeholder="Warlord name">
+      </label>
+      <label class="field" for="wl-race">Favoured race
+        <select id="wl-race"></select>
+      </label>
+      <div class="raceinfo" id="raceinfo"></div>
+    </div>
+    <h3>Class</h3>
+    <p class="hint">A class is a major and a minor. The major gives two skills and decides which capital
+      buildings you can build. The minor gives two more skills.</p>
+    <div class="scroll"><table class="matrix" id="matrix"></table></div>
+    <p class="classline" id="classline"></p>
+    <div class="btnrow">
+      <label class="field side" for="style">Play style
+        <select id="style">
+          <option value="balanced">Balanced</option>
+          <option value="caster">Spellcaster</option>
+          <option value="war">Army</option>
+          <option value="economy">Economy</option>
+        </select>
+      </label>
+      <button type="button" data-act="rec" data-n="19">Open the recommended build to level 20</button>
+      <button type="button" class="ghost" data-act="rec" data-n="39">To level 40</button>
+      <button type="button" class="ghost" data-act="rec" data-n="99">Every pick</button>
+    </div>
+    <p class="hint">The recommended build takes the pick worth most at each level. Picks marked Strong pay off for
+      every stack you own. Picks marked Weak do little or nothing and are best left for last. The play style
+      shifts the order: Spellcaster favours mana, magic skills and Gate. Army favours Morale, movement and the
+      capital's unit bonuses. Economy favours income, Merchant and cheaper heroes and allies.</p>
+  </section>
+
+  <div class="cols">
+    <div class="col">
+      <section class="panel" aria-labelledby="h-next">
+        <h2 id="h-next">Next pick</h2>
+        <div id="next"></div>
+      </section>
+      <section class="panel" aria-labelledby="h-order">
+        <div class="headrow">
+          <h2 id="h-order">Build order</h2>
+          <button type="button" class="ghost" data-act="clear">Clear all picks</button>
+        </div>
+        <div id="notice" class="notice" hidden></div>
+        <ol class="order" id="order"></ol>
+      </section>
+    </div>
+
+    <div class="col">
+      <section class="panel" aria-labelledby="h-sum">
+        <h2 id="h-sum">The Warlord at level <span id="viewlvl"></span></h2>
+        <label class="scrub" for="view">Step back through the levels
+          <input id="view" type="range" min="1" max="1" value="1">
+        </label>
+        <div class="keys" id="keys"></div>
+        <h3>Skills</h3>
+        <div id="skills"></div>
+        <h3>Capital buildings</h3>
+        <div id="capital"></div>
+        <h3>Spells</h3>
+        <p class="hint">Spells are listed best first. The rating is out of 100: what one cast is worth for its mana.
+          Every spell is cast on the map, never during a battle.</p>
+        <div id="magic"></div>
+        <h3>Retinue</h3>
+        <p class="hint">Three units travel with the Warlord between games. At the end of a game you may put any
+          surviving unit into a slot, heroes included, with its level, abilities and items. A higher level unit
+          joins you later. Open your Warlord file below to see each unit's real Combat, Life, abilities and items.</p>
+        <p class="hint">Every 10 XP is a level. At each level-up you choose one: +1 Combat, +2 Life, or +1 to one of
+          the unit's abilities, up to 5. A unit above level 5 earns a smaller share of each battle's XP. Items only
+          work on heroes, and an item cannot lift an ability past 5.</p>
+        <div id="retinue"></div>
+        <details class="abil"><summary>What unit abilities do in a battle</summary>
+          <ul class="plain">
+            <li><b>Curse:</b> each time an enemy steps up to fight, every one of your Curse units rolls to curse it:
+              9, 19, 29, 39 or 49% for Curse 1 to 5. A cursed unit has -3 Combat and its own abilities halved for
+              the rest of the battle. The level only changes the chance. Evil units cannot be cursed.</li>
+            <li><b>Terror:</b> every round, 5% a level (25% at Terror 5) to terrify the enemy fighter, unless it has
+              Terror too. Its Combat and Life drop to 1, so the next hit kills it.</li>
+            <li><b>Regeneration:</b> after every round the fighter heals its level + 2 (3 to 7 Life). Units waiting
+              behind heal 0, 0, 2, 4, 6 at levels 1 to 5.</li>
+            <li><b>Bless:</b> +3 Combat, and halves Terror used against the unit. It does not remove a Curse.</li>
+            <li><b>Disease:</b> a hit infects at 15% a level + 5. For 3 rounds the victim deals half damage and
+              cannot be healed.</li>
+            <li><b>Poison:</b> the same chance. For 3 rounds the victim fights at two thirds Combat and cannot be healed.</li>
+            <li><b>Vampirism:</b> each point of damage dealt has 10% a level to heal 1 Life.</li>
+            <li><b>Negate:</b> lowers the enemy fighter's Terror and Regeneration, but not Curse.</li>
+          </ul>
+        </details>
+        <h3>What you will face</h3>
+        <div id="faced"></div>
+        <h3>Levelling forecast</h3>
+        <div class="fc" id="fc">
+          <label class="field" for="fc-d">Difficulty
+            <select id="fc-d"><option value="0">Knight</option><option value="1">Prince</option>
+              <option value="2" selected>King</option><option value="3">Emperor</option></select></label>
+          <label class="field" for="fc-e">Computer enemies<select id="fc-e"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></label>
+          <label class="field" for="fc-a">Computer allies<select id="fc-a"><option selected>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+          <label class="field" for="fc-t">Turns a game lasts<input id="fc-t" type="number" min="1" max="999" value="45"></label>
+          <label class="field" for="fc-l">Level you want<input id="fc-l" type="number" min="2" max="99" value="30"></label>
+        </div>
+        <div id="forecast"></div>
+        <h3>Offers each turn</h3>
+        <div id="offers"></div>
+      </section>
+    </div>
+  </div>
+
+  <section class="panel" aria-labelledby="h-share">
+    <h2 id="h-share">Save, share and examples</h2>
+    <div class="sharegrid">
+      <div>
+        <label class="field" for="code">Build code
+          <textarea id="code" rows="2" spellcheck="false"></textarea>
+        </label>
+        <div class="btnrow">
+          <button type="button" data-act="copy">Copy code</button>
+          <button type="button" class="ghost" data-act="load">Load the code in the box</button>
+          <span id="codemsg" class="hint" role="status"></span>
+        </div>
+        <p class="hint">The code holds the whole build. Paste one into the box and load it to open someone
+          else's Warlord. Your current build is also remembered in this browser.</p>
+      </div>
+      <div>
+        <label class="field" for="premade">The game's ready-made Warlords
+          <select id="premade"></select>
+        </label>
+        <div class="btnrow"><button type="button" class="ghost" data-act="premade">Open it</button></div>
+        <p class="hint">The game stores what a ready-made Warlord has, not the order it was picked in, so
+          the order shown is buildings first, then skills.</p>
+        <label class="field" for="warfile">Open one of your own Warlord files
+          <input id="warfile" type="file" accept=".war">
+        </label>
+        <p class="hint">Your Warlords are the .war files in the Warlords folder inside the game folder. The file
+          is read in this browser and is not sent anywhere. <span id="warmsg" role="status"></span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="h-cmp">
+    <h2 id="h-cmp">Compare with another build</h2>
+    <label class="field" for="other">The other build's code
+      <textarea id="other" rows="2" spellcheck="false" placeholder="Paste a build code here"></textarea>
+    </label>
+    <div id="compare"></div>
+  </section>
+
+  <section class="panel quiet" aria-labelledby="h-gaps">
+    <h2 id="h-gaps">What this draft is unsure of</h2>
+    <ul class="gaps">
+      <li>The Strong and Weak ratings are a judgement laid over effects read from the game's code. The spell
+        ratings are a judgement too, for one cast in a normal game. A summon's rating is set for Gate +6 and scaled to your Gate by the Combat and Life that arrive.</li>
+      <li>Resurrection is known from its text only. Whether a Curse carries over to the next battle was not found.</li>
+      <li>The game has no descriptions for capital buildings, so their wording is ours. Where each effect
+        applies was read from the game's code.</li>
+      <li>A Warrior can research the five Heroes spells. Whether casting them has a further check was not traced.</li>
+      <li>Whether a pick can be saved for a later level is unknown. The planner assumes one pick per level.</li>
+      <li>The computer Warlord numbers, the levelling forecast and the offer chances were read from the game's code
+        and have not been checked in play. The class rank and spell score do not change with your Gate.</li>
+      <li>Whether a retinue unit that dies is lost for good, and whether it keeps the XP it earns, is not settled.</li>
+      <li>The joining turn is proven for heroes. For other units the turns added by unit type are likely, not proven.</li>
+      <li>Retinue abilities and items show only when you open a Warlord file. The items and their amounts are read
+        from the game, but none of the files checked held an item, so that part is unproven in practice. Some effect
+        names (Income, Scavenging, Speed and a few others) come from a fan editor's list.</li>
+      <li>Unit movement, gold cost and build time are not in the unit table and were not found.</li>
+    </ul>
+  </section>
+  <p class="hint foot">A fan-made tool for Warlords IV: Heroes of Etheria, version 1.06. It is not made or endorsed by
+    the game's developers or publishers. Numbers were worked out by reading the game's program, and the game was not
+    changed. Your build stays in your browser.</p>
+</div>
+
+<script>
+/*JS*/
+</script>

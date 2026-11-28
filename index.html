@@ -1,0 +1,911 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Etheria Warlord Planner</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+/* Layout: a war-table. Identity across the top, then two columns: what you pick (left), what you have (right). */
+:root {
+  --bg: #eef1f0; --panel: #fbfcfb; --ink: #1b2624; --muted: #5a6966; --line: #cfd8d5;
+  --accent: #1f5f6b; --accent-ink: #ffffff; --soft: #e2eae8; --bad: #a3271c; --badbg: #fbe9e6;
+  --s0: #a8392c; --s1: #96720d; --s2: #2c5fa3; --s3: #2f7a43; --s4: #7a3f9c; --s5: #4d5a78;
+  --display: "Marcellus", Georgia, serif;
+  --body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121a19; --panel: #1a2523; --ink: #e6eeec; --muted: #9db0ac; --line: #32423f;
+    --accent: #6fc3d1; --accent-ink: #0d1716; --soft: #233331; --bad: #ff9a8c; --badbg: #3a1d19;
+    --s0: #f08a7c; --s1: #e2bd55; --s2: #86b4f0; --s3: #7fcf94; --s4: #c99be6; --s5: #a7b3d1;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #121a19; --panel: #1a2523; --ink: #e6eeec; --muted: #9db0ac; --line: #32423f;
+  --accent: #6fc3d1; --accent-ink: #0d1716; --soft: #233331; --bad: #ff9a8c; --badbg: #3a1d19;
+  --s0: #f08a7c; --s1: #e2bd55; --s2: #86b4f0; --s3: #7fcf94; --s4: #c99be6; --s5: #a7b3d1;
+  color-scheme: dark;
+}
+body { background: var(--bg); color: var(--ink); font: 16px/1.45 var(--body); }
+.wrap {
+  max-width: 1180px; margin: 0 auto; padding-block: 24px 48px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-direction: column; gap: 20px;
+}
+h1, h2, h3 { font-family: var(--display); font-weight: 400; margin: 0; text-wrap: balance; }
+h1 { font-size: 2.2rem; line-height: 1.1; }
+h2 { font-size: 1.35rem; }
+h3 { font-size: 1.05rem; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); }
+p { margin: 0; }
+.top { display: flex; flex-wrap: wrap; gap: 12px 40px; align-items: end; }
+.eyebrow { font-size: .78rem; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); }
+.lede { max-width: 58ch; color: var(--muted); flex: 1 1 320px; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 18px;
+  display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.panel.quiet { background: transparent; }
+.hint { color: var(--muted); font-size: .9rem; max-width: 70ch; }
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+.col { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+@media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); } }
+
+.field { display: flex; flex-direction: column; gap: 4px; font-size: .85rem; color: var(--muted); }
+input[type=text], input[type=number], input[type=file], select, textarea {
+  font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line);
+  border-radius: 4px; padding: 7px 9px; min-width: 0; width: 100%; box-sizing: border-box;
+}
+textarea { font-family: ui-monospace, Consolas, monospace; font-size: .85rem; resize: vertical; }
+button { font: inherit; cursor: pointer; border-radius: 4px; border: 1px solid var(--accent);
+  background: var(--accent); color: var(--accent-ink); padding: 6px 12px; }
+button.ghost { background: transparent; color: var(--accent); }
+button:disabled { opacity: .45; cursor: not-allowed; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.btnrow, .headrow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.headrow { justify-content: space-between; }
+
+.idrow { display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 200px) minmax(0, 1fr); gap: 14px; align-items: end; }
+@media (max-width: 760px) { .idrow { grid-template-columns: minmax(0, 1fr); } }
+.raceinfo { font-size: .9rem; color: var(--muted); }
+.scroll { overflow-x: auto; }
+.matrix { border-collapse: separate; border-spacing: 4px; font-size: .9rem; }
+.matrix th { font-weight: 600; text-align: left; padding: 2px 6px; white-space: nowrap; }
+.matrix thead th { font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; }
+.matrix td button { width: 100%; white-space: nowrap; background: var(--bg); color: var(--ink);
+  border: 1px solid var(--line); padding: 5px 9px; }
+.matrix td button[aria-pressed=true] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
+.sph { display: inline-block; width: .7em; height: .7em; border-radius: 50%; margin-right: 6px; vertical-align: baseline; }
+.classline { font-size: .95rem; }
+
+.picks { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 8px; }
+.pick { text-align: left; background: var(--bg); color: var(--ink); border: 1px solid var(--line);
+  padding: 8px 10px; display: flex; flex-direction: column; gap: 2px; }
+.pick:not(:disabled):hover { border-color: var(--accent); }
+.pick b { font-weight: 600; }
+.pick small { color: var(--muted); font-size: .82rem; line-height: 1.3; }
+.bgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; }
+.bld { text-align: left; background: var(--bg); color: var(--ink); border: 1px solid var(--line);
+  padding: 6px 8px; font-size: .88rem; display: flex; flex-direction: column; gap: 1px; }
+.bld small { color: var(--muted); font-size: .78rem; }
+.bld.built { background: var(--soft); border-style: dashed; opacity: 1; cursor: default; }
+.bld.locked { opacity: .55; }
+.rate { font-style: normal; font-weight: 600; font-size: .72rem; letter-spacing: .04em; text-transform: uppercase; }
+.rate.good { color: var(--s3); }
+.rate.weak { color: var(--bad); }
+.tag { font-size: .72rem; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+
+.order { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.order li { display: grid; grid-template-columns: 3.6em minmax(0, 1fr) auto; gap: 8px; align-items: center;
+  padding: 5px 0; border-top: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+.order li:first-child { border-top: 0; }
+.order li.off { opacity: .45; }
+.order li.err { background: var(--badbg); color: var(--bad); padding-inline: 6px; border-radius: 4px; }
+.order .lv { color: var(--muted); font-size: .85rem; }
+.order small { display: block; color: var(--muted); font-size: .82rem; }
+.order li.err small { color: var(--bad); }
+.order .mini { display: flex; gap: 4px; }
+.mini button { padding: 2px 8px; background: transparent; color: var(--accent); border-color: var(--line); }
+.notice { background: var(--soft); border-radius: 4px; padding: 8px 10px; font-size: .9rem; }
+
+.field.side { flex-direction: row; align-items: center; gap: 8px; white-space: nowrap; }
+.field.side select { width: auto; }
+.ret { display: grid; grid-template-columns: 3.4em minmax(0, 1fr) minmax(0, 1.3fr) 4.6em; gap: 6px; align-items: center;
+  padding: 6px 0; border-top: 1px solid var(--line); }
+.ret:first-child { border-top: 0; }
+.ret .when { grid-column: 2 / -1; font-size: .88rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.ret .when:empty { display: none; }
+.spells tr.sumrow > td { border-top: 0; padding: 0 0 8px 12px; }
+.summon { font-size: .84rem; }
+.gates { border-collapse: collapse; margin-top: 4px; }
+.gates td, .gates th { padding: 2px 8px 2px 0; border-top: 1px solid var(--line); text-align: left; vertical-align: top; }
+.gates tr.now td { background: var(--soft); font-weight: 600; }
+.cmp td:first-child { color: var(--muted); }
+.cmp b { color: var(--s3); }
+.scrub { display: flex; flex-direction: column; gap: 4px; font-size: .85rem; color: var(--muted); }
+.scrub input { width: 100%; accent-color: var(--accent); }
+.keys { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; }
+.key { background: var(--soft); border-radius: 4px; padding: 8px 10px; }
+.key b { display: block; font-family: var(--display); font-size: 1.5rem; font-weight: 400; font-variant-numeric: tabular-nums; }
+.key span { font-size: .8rem; color: var(--muted); }
+.key small { display: block; font-size: .76rem; color: var(--muted); }
+.skill { padding: 8px 0; border-top: 1px solid var(--line); }
+.skill:first-child { border-top: 0; }
+.skill .hd { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+.bar { height: 6px; background: var(--soft); border-radius: 3px; overflow: hidden; margin: 4px 0; }
+.bar i { display: block; height: 100%; background: var(--accent); }
+.skill ul, .gaps, .plain { margin: 0; padding-left: 1.1em; font-size: .9rem; }
+details { font-size: .88rem; }
+details summary { cursor: pointer; color: var(--accent); }
+details p { color: var(--muted); margin-top: 4px; }
+.fx { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 4px 14px;
+  font-size: .92rem; font-variant-numeric: tabular-nums; list-style: none; margin: 0; padding: 0; }
+.fx b { font-weight: 600; }
+.sphere { border-top: 1px solid var(--line); padding: 8px 0; }
+.sphere:first-child { border-top: 0; }
+.spells { width: 100%; border-collapse: collapse; font-size: .86rem; margin-top: 6px; }
+.spells td, .spells th { text-align: left; padding: 3px 8px 3px 0; vertical-align: top; border-top: 1px solid var(--line); }
+.spells th { font-weight: 600; color: var(--muted); font-size: .76rem; text-transform: uppercase; letter-spacing: .05em; }
+.spells td.n { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sharegrid { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 20px; }
+.sharegrid > div { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+@media (max-width: 760px) { .sharegrid { grid-template-columns: minmax(0, 1fr); } }
+
+.abil { margin-top: 10px; font-size: .9rem; }
+.abil summary { cursor: pointer; color: var(--muted); }
+
+.fc { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; margin-bottom: 8px; }
+.foot { text-align: center; margin: 18px 0 8px; }
+
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div>
+      <p class="eyebrow">Warlords IV: Heroes of Etheria &middot; version 1.06 &middot; draft</p>
+      <h1>Warlord Planner</h1>
+    </div>
+    <p class="lede">Your Warlord gains one pick at every level: one more point in a class skill, or one
+      building for your capital. Plan the order here and see what the Warlord has at each level.</p>
+  </header>
+
+  <section class="panel" aria-labelledby="h-id">
+    <h2 id="h-id">Who is this Warlord?</h2>
+    <div class="idrow">
+      <label class="field" for="wl-name">Name
+        <input id="wl-name" type="text" maxlength="31" autocomplete="off" placeholder="Warlord name">
+      </label>
+      <label class="field" for="wl-race">Favoured race
+        <select id="wl-race"></select>
+      </label>
+      <div class="raceinfo" id="raceinfo"></div>
+    </div>
+    <h3>Class</h3>
+    <p class="hint">A class is a major and a minor. The major gives two skills and decides which capital
+      buildings you can build. The minor gives two more skills.</p>
+    <div class="scroll"><table class="matrix" id="matrix"></table></div>
+    <p class="classline" id="classline"></p>
+    <div class="btnrow">
+      <label class="field side" for="style">Play style
+        <select id="style">
+          <option value="balanced">Balanced</option>
+          <option value="caster">Spellcaster</option>
+          <option value="war">Army</option>
+          <option value="economy">Economy</option>
+        </select>
+      </label>
+      <button type="button" data-act="rec" data-n="19">Open the recommended build to level 20</button>
+      <button type="button" class="ghost" data-act="rec" data-n="39">To level 40</button>
+      <button type="button" class="ghost" data-act="rec" data-n="99">Every pick</button>
+    </div>
+    <p class="hint">The recommended build takes the pick worth most at each level. Picks marked Strong pay off for
+      every stack you own. Picks marked Weak do little or nothing and are best left for last. The play style
+      shifts the order: Spellcaster favours mana, magic skills and Gate. Army favours Morale, movement and the
+      capital's unit bonuses. Economy favours income, Merchant and cheaper heroes and allies.</p>
+  </section>
+
+  <div class="cols">
+    <div class="col">
+      <section class="panel" aria-labelledby="h-next">
+        <h2 id="h-next">Next pick</h2>
+        <div id="next"></div>
+      </section>
+      <section class="panel" aria-labelledby="h-order">
+        <div class="headrow">
+          <h2 id="h-order">Build order</h2>
+          <button type="button" class="ghost" data-act="clear">Clear all picks</button>
+        </div>
+        <div id="notice" class="notice" hidden></div>
+        <ol class="order" id="order"></ol>
+      </section>
+    </div>
+
+    <div class="col">
+      <section class="panel" aria-labelledby="h-sum">
+        <h2 id="h-sum">The Warlord at level <span id="viewlvl"></span></h2>
+        <label class="scrub" for="view">Step back through the levels
+          <input id="view" type="range" min="1" max="1" value="1">
+        </label>
+        <div class="keys" id="keys"></div>
+        <h3>Skills</h3>
+        <div id="skills"></div>
+        <h3>Capital buildings</h3>
+        <div id="capital"></div>
+        <h3>Spells</h3>
+        <p class="hint">Spells are listed best first. The rating is out of 100: what one cast is worth for its mana.
+          Every spell is cast on the map, never during a battle.</p>
+        <div id="magic"></div>
+        <h3>Retinue</h3>
+        <p class="hint">Three units travel with the Warlord between games. At the end of a game you may put any
+          surviving unit into a slot, heroes included, with its level, abilities and items. A higher level unit
+          joins you later. Open your Warlord file below to see each unit's real Combat, Life, abilities and items.</p>
+        <p class="hint">Every 10 XP is a level. At each level-up you choose one: +1 Combat, +2 Life, or +1 to one of
+          the unit's abilities, up to 5. A unit above level 5 earns a smaller share of each battle's XP. Items only
+          work on heroes, and an item cannot lift an ability past 5.</p>
+        <div id="retinue"></div>
+        <details class="abil"><summary>What unit abilities do in a battle</summary>
+          <ul class="plain">
+            <li><b>Curse:</b> each time an enemy steps up to fight, every one of your Curse units rolls to curse it:
+              9, 19, 29, 39 or 49% for Curse 1 to 5. A cursed unit has -3 Combat and its own abilities halved for
+              the rest of the battle. The level only changes the chance. Evil units cannot be cursed.</li>
+            <li><b>Terror:</b> every round, 5% a level (25% at Terror 5) to terrify the enemy fighter, unless it has
+              Terror too. Its Combat and Life drop to 1, so the next hit kills it.</li>
+            <li><b>Regeneration:</b> after every round the fighter heals its level + 2 (3 to 7 Life). Units waiting
+              behind heal 0, 0, 2, 4, 6 at levels 1 to 5.</li>
+            <li><b>Bless:</b> +3 Combat, and halves Terror used against the unit. It does not remove a Curse.</li>
+            <li><b>Disease:</b> a hit infects at 15% a level + 5. For 3 rounds the victim deals half damage and
+              cannot be healed.</li>
+            <li><b>Poison:</b> the same chance. For 3 rounds the victim fights at two thirds Combat and cannot be healed.</li>
+            <li><b>Vampirism:</b> each point of damage dealt has 10% a level to heal 1 Life.</li>
+            <li><b>Negate:</b> lowers the enemy fighter's Terror and Regeneration, but not Curse.</li>
+          </ul>
+        </details>
+        <h3>What you will face</h3>
+        <div id="faced"></div>
+        <h3>Levelling forecast</h3>
+        <div class="fc" id="fc">
+          <label class="field" for="fc-d">Difficulty
+            <select id="fc-d"><option value="0">Knight</option><option value="1">Prince</option>
+              <option value="2" selected>King</option><option value="3">Emperor</option></select></label>
+          <label class="field" for="fc-e">Computer enemies<select id="fc-e"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></label>
+          <label class="field" for="fc-a">Computer allies<select id="fc-a"><option selected>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+          <label class="field" for="fc-t">Turns a game lasts<input id="fc-t" type="number" min="1" max="999" value="45"></label>
+          <label class="field" for="fc-l">Level you want<input id="fc-l" type="number" min="2" max="99" value="30"></label>
+        </div>
+        <div id="forecast"></div>
+        <h3>Offers each turn</h3>
+        <div id="offers"></div>
+      </section>
+    </div>
+  </div>
+
+  <section class="panel" aria-labelledby="h-share">
+    <h2 id="h-share">Save, share and examples</h2>
+    <div class="sharegrid">
+      <div>
+        <label class="field" for="code">Build code
+          <textarea id="code" rows="2" spellcheck="false"></textarea>
+        </label>
+        <div class="btnrow">
+          <button type="button" data-act="copy">Copy code</button>
+          <button type="button" class="ghost" data-act="load">Load the code in the box</button>
+          <span id="codemsg" class="hint" role="status"></span>
+        </div>
+        <p class="hint">The code holds the whole build. Paste one into the box and load it to open someone
+          else's Warlord. Your current build is also remembered in this browser.</p>
+      </div>
+      <div>
+        <label class="field" for="premade">The game's ready-made Warlords
+          <select id="premade"></select>
+        </label>
+        <div class="btnrow"><button type="button" class="ghost" data-act="premade">Open it</button></div>
+        <p class="hint">The game stores what a ready-made Warlord has, not the order it was picked in, so
+          the order shown is buildings first, then skills.</p>
+        <label class="field" for="warfile">Open one of your own Warlord files
+          <input id="warfile" type="file" accept=".war">
+        </label>
+        <p class="hint">Your Warlords are the .war files in the Warlords folder inside the game folder. The file
+          is read in this browser and is not sent anywhere. <span id="warmsg" role="status"></span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="h-cmp">
+    <h2 id="h-cmp">Compare with another build</h2>
+    <label class="field" for="other">The other build's code
+      <textarea id="other" rows="2" spellcheck="false" placeholder="Paste a build code here"></textarea>
+    </label>
+    <div id="compare"></div>
+  </section>
+
+  <section class="panel quiet" aria-labelledby="h-gaps">
+    <h2 id="h-gaps">What this draft is unsure of</h2>
+    <ul class="gaps">
+      <li>The Strong and Weak ratings are a judgement laid over effects read from the game's code. The spell
+        ratings are a judgement too, for one cast in a normal game. A summon's rating is set for Gate +6 and scaled to your Gate by the Combat and Life that arrive.</li>
+      <li>Resurrection is known from its text only. Whether a Curse carries over to the next battle was not found.</li>
+      <li>The game has no descriptions for capital buildings, so their wording is ours. Where each effect
+        applies was read from the game's code.</li>
+      <li>A Warrior can research the five Heroes spells. Whether casting them has a further check was not traced.</li>
+      <li>Whether a pick can be saved for a later level is unknown. The planner assumes one pick per level.</li>
+      <li>The computer Warlord numbers, the levelling forecast and the offer chances were read from the game's code
+        and have not been checked in play. The class rank and spell score do not change with your Gate.</li>
+      <li>Whether a retinue unit that dies is lost for good, and whether it keeps the XP it earns, is not settled.</li>
+      <li>The joining turn is proven for heroes. For other units the turns added by unit type are likely, not proven.</li>
+      <li>Retinue abilities and items show only when you open a Warlord file. The items and their amounts are read
+        from the game, but none of the files checked held an item, so that part is unproven in practice. Some effect
+        names (Income, Scavenging, Speed and a few others) come from a fan editor's list.</li>
+      <li>Unit movement, gold cost and build time are not in the unit table and were not found.</li>
+    </ul>
+  </section>
+  <p class="hint foot">A fan-made tool for Warlords IV: Heroes of Etheria, version 1.06. It is not made or endorsed by
+    the game's developers or publishers. Numbers were worked out by reading the game's program, and the game was not
+    changed. Your build stays in your browser.</p>
+</div>
+
+<script>
+const D = {"trees":["Combat","Divine Magic","Rune Magic","Nature Magic","Summoning","Necromancy"],"classes":[{"id":0,"name":"Warrior","major":0,"minor":0,"skills":[9,8,6,0],"start":{"9":1,"8":1,"6":1,"0":1},"max":{"9":10,"8":10,"6":10,"0":10}},{"id":1,"name":"Templar","major":0,"minor":1,"skills":[9,8,2,12],"start":{"9":1,"8":1,"2":1,"12":1},"max":{"9":10,"8":10,"2":10,"12":10}},{"id":2,"name":"Barbarian","major":0,"minor":2,"skills":[9,8,10,13],"start":{"9":1,"8":1,"10":1,"13":1},"max":{"9":10,"8":10,"10":10,"13":10}},{"id":3,"name":"Ranger","major":0,"minor":3,"skills":[9,8,11,14],"start":{"9":1,"8":1,"11":1,"14":1},"max":{"9":10,"8":10,"11":10,"14":10}},{"id":4,"name":"Flameknight","major":0,"minor":4,"skills":[9,8,11,15],"start":{"9":1,"8":1,"11":1,"15":1},"max":{"9":10,"8":10,"11":10,"15":10}},{"id":5,"name":"Blackguard","major":0,"minor":5,"skills":[9,8,11,16],"start":{"9":1,"8":1,"11":1,"16":1},"max":{"9":10,"8":10,"11":10,"16":10}},{"id":6,"name":"Paladin","major":1,"minor":0,"skills":[12,7,6,0],"start":{"12":1,"7":1,"6":1,"0":1},"max":{"12":10,"7":10,"6":10,"0":10}},{"id":7,"name":"Priest","major":1,"minor":1,"skills":[12,7,2],"start":{"12":5,"7":1,"2":1},"max":{"12":15,"7":10,"2":10}},{"id":8,"name":"Cleric","major":1,"minor":2,"skills":[12,7,10,13],"start":{"12":1,"7":1,"10":1,"13":1},"max":{"12":10,"7":10,"10":10,"13":10}},{"id":9,"name":"Monk","major":1,"minor":3,"skills":[12,7,11,14],"start":{"12":1,"7":1,"11":1,"14":1},"max":{"12":10,"7":10,"11":10,"14":10}},{"id":10,"name":"Heretic","major":1,"minor":4,"skills":[12,7,11,15],"start":{"12":1,"7":1,"11":1,"15":1},"max":{"12":10,"7":10,"11":10,"15":10}},{"id":11,"name":"Deathpriest","major":1,"minor":5,"skills":[12,7,11,16],"start":{"12":1,"7":1,"11":1,"16":1},"max":{"12":10,"7":10,"11":10,"16":10}},{"id":12,"name":"Runelord","major":2,"minor":0,"skills":[13,3,6,0],"start":{"13":1,"3":1,"6":1,"0":1},"max":{"13":10,"3":10,"6":10,"0":10}},{"id":13,"name":"Runepriest","major":2,"minor":1,"skills":[13,3,2,12],"start":{"13":1,"3":1,"2":1,"12":1},"max":{"13":10,"3":10,"2":10,"12":10}},{"id":14,"name":"Runemaster","major":2,"minor":2,"skills":[13,3,10],"start":{"13":5,"3":1,"10":1},"max":{"13":15,"3":10,"10":10}},{"id":15,"name":"Runesmith","major":2,"minor":3,"skills":[13,3,11,14],"start":{"13":1,"3":1,"11":1,"14":1},"max":{"13":10,"3":10,"11":10,"14":10}},{"id":16,"name":"Seer","major":2,"minor":4,"skills":[13,3,11,15],"start":{"13":1,"3":1,"11":1,"15":1},"max":{"13":10,"3":10,"11":10,"15":10}},{"id":17,"name":"Gorgon","major":2,"minor":5,"skills":[13,3,11,16],"start":{"13":1,"3":1,"11":1,"16":1},"max":{"13":10,"3":10,"11":10,"16":10}},{"id":18,"name":"Beastmaster","major":3,"minor":0,"skills":[14,4,6,0],"start":{"14":1,"4":1,"6":1,"0":1},"max":{"14":10,"4":10,"6":10,"0":10}},{"id":19,"name":"Heirophant","major":3,"minor":1,"skills":[14,4,2,12],"start":{"14":1,"4":1,"2":1,"12":1},"max":{"14":10,"4":10,"2":10,"12":10}},{"id":20,"name":"Alchemist","major":3,"minor":2,"skills":[14,4,10,13],"start":{"14":1,"4":1,"10":1,"13":1},"max":{"14":10,"4":10,"10":10,"13":10}},{"id":21,"name":"Druid","major":3,"minor":3,"skills":[14,4,11],"start":{"14":5,"4":1,"11":1},"max":{"14":15,"4":10,"11":10}},{"id":22,"name":"Shaman","major":3,"minor":4,"skills":[14,4,11,15],"start":{"14":1,"4":1,"11":1,"15":1},"max":{"14":10,"4":10,"11":10,"15":10}},{"id":23,"name":"Black Druid","major":3,"minor":5,"skills":[14,4,11,16],"start":{"14":1,"4":1,"11":1,"16":1},"max":{"14":10,"4":10,"11":10,"16":10}},{"id":24,"name":"Battlemage","major":4,"minor":0,"skills":[15,1,6,0],"start":{"15":1,"1":1,"6":1,"0":1},"max":{"15":10,"1":10,"6":10,"0":10}},{"id":25,"name":"Mystic","major":4,"minor":1,"skills":[15,1,2,12],"start":{"15":1,"1":1,"2":1,"12":1},"max":{"15":10,"1":10,"2":10,"12":10}},{"id":26,"name":"Conjuror","major":4,"minor":2,"skills":[15,1,10,13],"start":{"15":1,"1":1,"10":1,"13":1},"max":{"15":10,"1":10,"10":10,"13":10}},{"id":27,"name":"Elementalist","major":4,"minor":3,"skills":[15,1,11,14],"start":{"15":1,"1":1,"11":1,"14":1},"max":{"15":10,"1":10,"11":10,"14":10}},{"id":28,"name":"Summoner","major":4,"minor":4,"skills":[15,1,11],"start":{"15":5,"1":1,"11":1},"max":{"15":15,"1":10,"11":10}},{"id":29,"name":"Sorceror","major":4,"minor":5,"skills":[15,1,11,16],"start":{"15":1,"1":1,"11":1,"16":1},"max":{"15":10,"1":10,"11":10,"16":10}},{"id":30,"name":"Death Knight","major":5,"minor":0,"skills":[16,5,6,0],"start":{"16":1,"5":1,"6":1,"0":1},"max":{"16":10,"5":10,"6":10,"0":10}},{"id":31,"name":"Plague Priest","major":5,"minor":1,"skills":[16,5,2,12],"start":{"16":1,"5":1,"2":1,"12":1},"max":{"16":10,"5":10,"2":10,"12":10}},{"id":32,"name":"Cabalist","major":5,"minor":2,"skills":[16,5,10,13],"start":{"16":1,"5":1,"10":1,"13":1},"max":{"16":10,"5":10,"10":10,"13":10}},{"id":33,"name":"Warlock","major":5,"minor":3,"skills":[16,5,11,14],"start":{"16":1,"5":1,"11":1,"14":1},"max":{"16":10,"5":10,"11":10,"14":10}},{"id":34,"name":"Ghoul","major":5,"minor":4,"skills":[16,5,11,15],"start":{"16":1,"5":1,"11":1,"15":1},"max":{"16":10,"5":10,"11":10,"15":10}},{"id":35,"name":"Necromancer","major":5,"minor":5,"skills":[16,5,11],"start":{"16":5,"5":1,"11":1},"max":{"16":15,"5":10,"11":10}}],"skills":[{"id":0,"name":"Fame","desc":"","per":{"allyChancePct":[4,8,12,16,20,24,28,32,36,40],"allyDiscountPct":[5,10,15,20,25,30,35,40,45,50]},"sphere":null},{"id":1,"name":"Gate","desc":"","per":{"summonCombat":[1,1,1,1,1,2,2,2,2,2],"summonLife":[0,1,2,3,3,3,4,5,6,6],"summonExtraLevels":[0,0,0,0,1,1,1,1,1,2],"note":"code table (magic.md); Help text differs"},"sphere":null},{"id":2,"name":"Glory","desc":"","per":{"heroChancePct":[4,8,12,16,20,24,28,32,36,40],"heroDiscountPct":[5,10,15,20,25,30,35,40,45,50],"note":"Help shows 26% at level 9 (typo for 36%)"},"sphere":null},{"id":3,"name":"Merchant","desc":"","per":{"incomePct":[10,20,30,40,50,60,70,80,90,100],"itemOfferPct":[3,6,9,12,15,18,21,24,27,30],"itemPriceCutPct":[2,4,6,8,10,12,14,16,18,20]},"sphere":null},{"id":4,"name":"Defender","desc":"","per":{"unitLifeInCity":[2,2,3,3,4,4,5,5,6,7],"towerDamage":[1,2,2,3,3,4,4,5,5,6]},"sphere":null},{"id":5,"name":"Anti-Magic","desc":"","per":{"magicResistPct":[5,10,15,20,25,30,35,40,45,50],"suppressEnemySpellPctPerUnit":[5,10,15,20,25,30,35,40,45,50]},"sphere":null},{"id":6,"name":"Chaos","desc":"","per":{"enemyMorale":[-1,-1,-2,-2,-3,-3,-4,-4,-5,-5],"enemyMoraleFloor":[0,-1,-1,-2,-2,-3,-3,-4,-4,-5]},"sphere":null},{"id":7,"name":"Crusader","desc":"","per":{"moveBonus":[1,1,1,1,1,2,2,2,2,3],"unitLifeWhenAttacking":[1,1,1,2,2,2,3,3,4,4],"siegePct":[10,20,30,30,40,40,40,50,50,60]},"sphere":null},{"id":8,"name":"Weaponmaster","desc":"Only units built in your cities start with the XP. Summons, heroes, bought units and the retinue do not. A level needs 10 XP.","per":{"stackXpPct":[10,20,30,40,50,60,70,80,90,100],"newUnitStartXp":[0,1,2,3,4,5,6,7,8,9]},"sphere":null},{"id":9,"name":"Morale","desc":"","per":{"morale":[1,2,3,4,5,6,7,8,9,10]},"sphere":null},{"id":10,"name":"Engineer","desc":"","per":{"fortifyDiscountPct":[10,20,25,30,35,40,45,50,55,60],"towerLife":[3,4,5,6,7,8,9,10,11,12],"freeCityLevel2From":6,"freeCityLevel3From":10,"siteUpgrades":{"1":"Well -> Aqueduct (1000)","4":"Forge -> Foundry (1000)","7":"Farm -> Inn (1000)","10":"Timbermill -> Windmill (2000)"},"note":"site upgrade levels from Readme_105; Help lists another order"},"sphere":null},{"id":11,"name":"Archmage","desc":"","per":{"startManaBonus":[1,2,3,4,5,6,7,8,9,10],"maxManaBonus":[1,2,3,4,5,6,7,8,9,10],"manaRegenBonus":[1,1,1,1,2,2,2,2,3,3]},"sphere":null},{"id":12,"name":"Divine Magic","desc":"","per":{"researchTurnsOffCommon":"1 per 3 points","researchTurnsOffRare":"1 per 2 points","researchTurnsOffArcane":"1 per point to 10, then at 13 and 15","distanceSurchargeOffPerPoint":1},"sphere":1},{"id":13,"name":"Rune Magic","desc":"","per":{"researchTurnsOffCommon":"1 per 3 points","researchTurnsOffRare":"1 per 2 points","researchTurnsOffArcane":"1 per point to 10, then at 13 and 15","distanceSurchargeOffPerPoint":1},"sphere":2},{"id":14,"name":"Nature Magic","desc":"","per":{"researchTurnsOffCommon":"1 per 3 points","researchTurnsOffRare":"1 per 2 points","researchTurnsOffArcane":"1 per point to 10, then at 13 and 15","distanceSurchargeOffPerPoint":1},"sphere":3},{"id":15,"name":"Summoning","desc":"","per":{"researchTurnsOffCommon":"1 per 3 points","researchTurnsOffRare":"1 per 2 points","researchTurnsOffArcane":"1 per point to 10, then at 13 and 15","distanceSurchargeOffPerPoint":1},"sphere":4},{"id":16,"name":"Necromancy","desc":"","per":{"researchTurnsOffCommon":"1 per 3 points","researchTurnsOffRare":"1 per 2 points","researchTurnsOffArcane":"1 per point to 10, then at 13 and 15","distanceSurchargeOffPerPoint":1},"sphere":5}],"buildings":[[{"slot":0,"name":"Level 1 Walls","effect":"Tower Damage +1","req":null,"start":true},{"slot":1,"name":"Level 2 Walls","effect":"Tower Damage +1","req":0,"start":false},{"slot":2,"name":"Level 3 Walls","effect":"Tower Damage +1","req":1,"start":false},{"slot":3,"name":"Level 4 Walls","effect":"Tower Damage +1","req":2,"start":false},{"slot":4,"name":"Village Hall","effect":"Tower Life +4","req":null,"start":true},{"slot":5,"name":"Town Hall","effect":"Tower Life +4","req":4,"start":false},{"slot":6,"name":"City Hall","effect":"Tower Life +4","req":5,"start":false},{"slot":7,"name":"Capital","effect":"Tower Life +4","req":6,"start":false},{"slot":8,"name":"Sty","effect":"Unit Combat +2","req":null,"start":false},{"slot":9,"name":"Pit","effect":"Unit Combat +2","req":null,"start":false},{"slot":10,"name":"Sink Hole","effect":"Unit Combat +2","req":null,"start":false},{"slot":11,"name":"Vat","effect":"Unit Life +3","req":null,"start":false},{"slot":12,"name":"Rock Quarry","effect":"Income +30","req":null,"start":false},{"slot":13,"name":"Shaman Spire","effect":"Mana Regeneration +1","req":null,"start":false},{"slot":14,"name":"Shaman Turret","effect":"Maximum Mana +2","req":13,"start":false},{"slot":15,"name":"Shaman Tower","effect":"Maximum Mana +2","req":14,"start":false},{"slot":16,"name":"Pen","effect":"Income +30","req":null,"start":false},{"slot":17,"name":"Hovel","effect":"Morale +1","req":null,"start":false},{"slot":18,"name":"Overseer","effect":"Morale +1","req":6,"start":false},{"slot":19,"name":"Gateway of Thorns","effect":"Unit Movement +1","req":null,"start":false},{"slot":20,"name":"Prison Cages","effect":"Gold per defending unit +20","req":null,"start":false},{"slot":21,"name":"Temple of War","effect":"Quests","req":null,"start":false},{"slot":22,"name":"Grinder","effect":"Unit Life +3","req":11,"start":false}],[{"slot":0,"name":"Level 1 Walls","effect":"Tower Damage +1","req":null,"start":true},{"slot":1,"name":"Level 2 Walls","effect":"Tower Damage +1","req":0,"start":false},{"slot":2,"name":"Level 3 Walls","effect":"Tower Damage +1","req":1,"start":false},{"slot":3,"name":"Level 4 Walls","effect":"Tower Damage +1","req":2,"start":false},{"slot":4,"name":"Village Hall","effect":"Tower Life +4","req":null,"start":true},{"slot":5,"name":"Town Hall","effect":"Tower Life +4","req":4,"start":false},{"slot":6,"name":"City Hall","effect":"Tower Life +4","req":5,"start":false},{"slot":7,"name":"Capital","effect":"Tower Life +4","req":6,"start":false},{"slot":8,"name":"Barracks","effect":"Production Time -1","req":null,"start":false},{"slot":9,"name":"Armory","effect":"Unit Life +3","req":null,"start":false},{"slot":10,"name":"Archery Range","effect":"Unit Combat +2","req":null,"start":false},{"slot":11,"name":"Stables","effect":"Unit Movement +1","req":null,"start":false},{"slot":12,"name":"Mage Spire","effect":"Mana Regeneration +1","req":null,"start":false},{"slot":13,"name":"Mage Turret","effect":"Mana Regeneration +1","req":12,"start":false},{"slot":14,"name":"Mage Tower","effect":"Mana Regeneration +1","req":13,"start":false},{"slot":15,"name":"Inn","effect":"Hero Cost -20%","req":null,"start":false},{"slot":16,"name":"Bureau","effect":"Unit Movement +1","req":null,"start":false},{"slot":17,"name":"Temple","effect":"Quests","req":null,"start":false},{"slot":18,"name":"Prison","effect":"Gold per defending unit +20","req":null,"start":false},{"slot":19,"name":"Marketplace","effect":"Income +30","req":null,"start":false},{"slot":20,"name":"Banking Center","effect":"Income +30","req":19,"start":false},{"slot":21,"name":"Mint","effect":"Income +30","req":19,"start":false},{"slot":22,"name":"Recruiting Office","effect":"Hero Cost -20%","req":null,"start":false}],[{"slot":0,"name":"Level 1 Walls","effect":"Tower Damage +1","req":null,"start":true},{"slot":1,"name":"Level 2 Walls","effect":"Tower Damage +1","req":0,"start":false},{"slot":2,"name":"Level 3 Walls","effect":"Tower Damage +1","req":1,"start":false},{"slot":3,"name":"Level 4 Walls","effect":"Tower Damage +1","req":2,"start":false},{"slot":4,"name":"Camp","effect":"Tower Life +5","req":null,"start":true},{"slot":5,"name":"Fort","effect":"Tower Life +5","req":4,"start":false},{"slot":6,"name":"Bailey","effect":"Tower Life +5","req":5,"start":false},{"slot":7,"name":"Keep","effect":"Tower Life +5","req":6,"start":false},{"slot":8,"name":"Lodge","effect":"Hero Cost -15%","req":null,"start":false},{"slot":9,"name":"Eyrie","effect":"Unit Movement +1","req":null,"start":false},{"slot":10,"name":"Foundry","effect":"Production Time -1","req":null,"start":false},{"slot":11,"name":"Armory","effect":"Unit Life +3","req":null,"start":false},{"slot":12,"name":"Iron Works","effect":"Unit Combat +2","req":null,"start":false},{"slot":13,"name":"Rune Spire","effect":"Mana Regeneration +1","req":null,"start":false},{"slot":14,"name":"Rune Turret","effect":"Mana Regeneration +1","req":13,"start":false},{"slot":15,"name":"Rune Tower","effect":"Mana Regeneration +1","req":14,"start":false},{"slot":16,"name":"Refectory","effect":"Hero Cost -20%","req":null,"start":false},{"slot":17,"name":"Quarry","effect":"Income +50","req":null,"start":false},{"slot":18,"name":"Obelisk","effect":"Morale +1","req":null,"start":false},{"slot":19,"name":"Gaol","effect":"Gold per defending unit +20","req":null,"start":false},{"slot":20,"name":"Trading Post","effect":"Income +40","req":null,"start":false},{"slot":21,"name":"Gold Mine","effect":"Income +40","req":null,"start":false},{"slot":22,"name":"Blast Furnace","effect":"Unit Combat +2","req":12,"start":false}],[{"slot":0,"name":"Level 1 Walls","effect":"Tower Damage +1","req":null,"start":true},{"slot":1,"name":"Level 2 Walls","effect":"Tower Damage +1","req":0,"start":false},{"slot":2,"name":"Level 3 Walls","effect":"Tower Damage +1","req":1,"start":false},{"slot":3,"name":"Level 4 Walls","effect":"Tower Damage +1","req":2,"start":false},{"slot":4,"name":"Green Palace","effect":"Tower Life +3","req":null,"start":true},{"slot":5,"name":"Emerald Palace","effect":"Tower Life +3","req":4,"start":false},{"slot":6,"name":"Jade Palace","effect":"Tower Life +3","req":5,"start":false},{"slot":7,"name":"Sage Palace","effect":"Tower Life +3","req":6,"start":false},{"slot":8,"name":"Tree of Life","effect":"Unit Life +3","req":null,"start":false},{"slot":9,"name":"Circle of Power","effect":"Mana Regeneration +1","req":null,"start":false},{"slot":10,"name":"Workshop","effect":"Unit Combat +2","req":null,"start":false},{"slot":11,"name":"Forest Forge","effect":"Production Time -1","req":null,"start":false},{"slot":12,"name":"Sylvan Fletcher","effect":"Unit Combat +2","req":null,"start":false},{"slot":13,"name":"Adept Spire","effect":"Mana Regeneration +1","req":null,"start":false},{"slot":14,"name":"Adept Turret","effect":"Maximum Mana +2","req":13,"start":false},{"slot":15,"name":"Adept Tower","effect":"Maximum Mana +2","req":14,"start":false},{"slot":16,"name":"Sweetwater Well","effect":"Unit Life +3","req":null,"start":false},{"slot":17,"name":"Hostel","effect":"Hero Cost -20%","req":null,"start":false},{"slot":18,"name":"Rangers' Hall","effect":"Unit Movement +1","req":6,"start":false},{"slot":19,"name":"Magic Pool","effect":"Unit Movement +1","req":null,"start":false},{"slot":20,"name":"Reformatory","effect":"Gold per defending unit +20","req":null,"start":false},{"slot":21,"name":"Trade Center","effect":"Income +30","req":null,"start":false},{"slot":22,"name":"Evergreen Shrine","effect":"Quests","req":null,"start":false}],[{"slot":0,"name":"Level 1 Walls","effect":"Tower Damage +1","req":null,"start":true},{"slot":1,"name":"Level 2 Walls","effect":"Tower Damage +1","req":0,"start":false},{"slot":2,"name":"Level 3 Walls","effect":"Tower Damage +1","req":1,"start":false},{"slot":3,"name":"Level 4 Walls","effect":"Tower Damage +1","req":2,"start":false},{"slot":4,"name":"Citadel of Fear","effect":"Tower Life +4","req":null,"start":true},{"slot":5,"name":"Citadel of Dread","effect":"Tower Life +4","req":4,"start":false},{"slot":6,"name":"Citadel of Despair","effect":"Tower Life +4","req":5,"start":false},{"slot":7,"name":"Citadel of Horror","effect":"Tower Life +4","req":6,"start":false},{"slot":8,"name":"Cadaver Hall","effect":"Unit Combat +2","req":null,"start":false},{"slot":9,"name":"Portal of Hades","effect":"Production Time -1","req":null,"start":false},{"slot":10,"name":"Gate of Ctharos","effect":"Unit Movement +1","req":9,"start":false},{"slot":11,"name":"Fumerole","effect":"Unit Movement +1","req":null,"start":false},{"slot":12,"name":"Vulcanic Mills","effect":"Income +30","req":null,"start":false},{"slot":13,"name":"Occult Spire","effect":"Mana Regeneration +1","req":null,"start":false},{"slot":14,"name":"Occult Turret","effect":"Mana Regeneration +1","req":13,"start":false},{"slot":15,"name":"Occult Tower","effect":"Maximum Mana +3","req":14,"start":false},{"slot":16,"name":"Stygian Shrine","effect":"Morale +1","req":null,"start":false},{"slot":17,"name":"Infernal Cloister","effect":"Unit Combat +2","req":null,"start":false},{"slot":18,"name":"Thralls' Quarters","effect":"Income +30","req":null,"start":false},{"slot":19,"name":"Blood Altar","effect":"Enemy Morale -1","req":null,"start":false},{"slot":20,"name":"House of Penitence","effect":"Gold per defending unit +20","req":null,"start":false},{"slot":21,"name":"Pool of Lethe","effect":"Unit Life +2","req":null,"start":false},{"slot":22,"name":"Sacrificial Shrine","effect":"Quests","req":null,"start":false}],[{"slot":0,"name":"Level 1 Walls","effect":"Tower Damage +1","req":null,"start":true},{"slot":1,"name":"Level 2 Walls","effect":"Tower Damage +1","req":0,"start":false},{"slot":2,"name":"Level 3 Walls","effect":"Tower Damage +1","req":1,"start":false},{"slot":3,"name":"Level 4 Walls","effect":"Tower Damage +1","req":2,"start":false},{"slot":4,"name":"Cell of the Undead","effect":"Tower Life +4","req":null,"start":true},{"slot":5,"name":"Chamber of the Undead","effect":"Tower Life +4","req":4,"start":false},{"slot":6,"name":"Hall of the Undead","effect":"Tower Life +4","req":5,"start":false},{"slot":7,"name":"Great Hall of the Undead","effect":"Tower Life +4","req":6,"start":false},{"slot":8,"name":"Graveyard","effect":"Unit Combat +2","req":null,"start":false},{"slot":9,"name":"Mausoleum","effect":"Unit Combat +2","req":null,"start":false},{"slot":10,"name":"Dark Mills","effect":"Production Time -1","req":null,"start":false},{"slot":11,"name":"Necromantic Chamber","effect":"Enemy Morale -1","req":null,"start":false},{"slot":12,"name":"Barrow","effect":"Unit Combat +2","req":null,"start":false},{"slot":13,"name":"Dead Spire","effect":"Mana Regeneration +1","req":null,"start":false},{"slot":14,"name":"Dead Turret","effect":"Mana Regeneration +1","req":13,"start":false},{"slot":15,"name":"Dead Tower","effect":"Maximum Mana +4","req":14,"start":false},{"slot":16,"name":"Royal Tomb","effect":"Income +30","req":null,"start":false},{"slot":17,"name":"Chateau","effect":"Hero Cost -20%","req":null,"start":false},{"slot":18,"name":"Hard Labor Camp","effect":"Gold per defending unit +20","req":null,"start":false},{"slot":19,"name":"Lightning Spire","effect":"Unit Movement +1","req":null,"start":false},{"slot":20,"name":"Cage","effect":"Enemy Morale -1","req":null,"start":false},{"slot":21,"name":"Office of Blight","effect":"Income +30","req":null,"start":false},{"slot":22,"name":"Death Shrine","effect":"Quests","req":null,"start":false}]],"races":[{"name":"Knights","units":["Swordsman","Bowman","Knight","Trebuchet","Archon","Knight Hero"],"nb":[2,9],"opp":5,"abil":["Monsterslayer","Bless","Armor","Heal","Smite Evil"]},{"name":"Empire","units":["Spearman","Ballista","Cavalry","Twin Catapult","Pegasus","Empire Hero"],"nb":[9,3],"opp":7,"abil":["Monsterslayer","Assassin","Armor","Scouting","Archery"]},{"name":"Dwarves","units":["Axeman","Crossbow","Golem","Bolt Thrower","Elemental","Dwarven Hero"],"nb":[8,0],"opp":4,"abil":["Build","Monsterslayer","Armor","Warding","Siege"]},{"name":"Ogres","units":["Giant Bat","Troll","Minotaur","Rock Giant","Ogre","Ogre Hero"],"nb":[1,4],"opp":8,"abil":["Monsterslayer","Poison","Terror","Bloodlust","Crushing Blow"]},{"name":"Orcs","units":["Goblin","Orc","Wolfrider","Goblin Thrower","Wyvern","Orkish Hero"],"nb":[3,5],"opp":2,"abil":["Monsterslayer","Disease","Curse","Bloodlust","Warding"]},{"name":"Undead","units":["Skeleton","Liche","Skeleton Rider","Skull Thrower","Dragonliche","Undead Hero"],"nb":[4,6],"opp":0,"abil":["Monsterslayer","Assassin","Curse","Terror","Vampirism"]},{"name":"Dark Elves","units":["Spider","Assassin","Shadowrider","Manticore","Harpy","Dark Elven Hero"],"nb":[5,7],"opp":9,"abil":["Taunt","Assassin","Curse","Terror","Negate"]},{"name":"Daemons","units":["Imp","Soul Gatherer","Daemon Minion","Hellbore","Hydra","Daemon Hero"],"nb":[6,8],"opp":1,"abil":["Terror","Death Gaze","Warding","Regeneration","Fire"]},{"name":"Dragons","units":["Dragonknight","Swamp Dragon","Storm Dragon","Flame Cannon","Fire Dragon","Dragonlord Hero"],"nb":[7,2],"opp":3,"abil":["Monsterslayer","Fire","Warding","First Strike","Heal"]},{"name":"Elves","units":["Elven Archer","Elfguard","Elven Knight","Unicorn","Treant","Elven Hero"],"nb":[0,1],"opp":6,"abil":["Scouting","Heal","Archery","Magic Immunity","Monsterslayer"]}],"wheel":[0,9,1,3,4,5,6,7,8,2],"spheres":[{"id":0,"name":"Divine","magicSkillId":12,"classSphere":1},{"id":1,"name":"Rune","magicSkillId":13,"classSphere":2},{"id":2,"name":"Necromancy","magicSkillId":16,"classSphere":5},{"id":3,"name":"Summoning","magicSkillId":15,"classSphere":4},{"id":4,"name":"Nature","magicSkillId":14,"classSphere":3},{"id":5,"name":"Heroes","magicSkillId":null,"classSphere":null}],"spells":[{"n":"Heal","s":0,"l":0,"c":6,"u":0,"x":0,"d":"All your units in field stacks and city garrisons are set to full Life.","r":75,"t":0},{"n":"Paladin","s":0,"l":0,"c":10,"u":0,"x":1,"d":"Summons 1 Knight L3 with Heal +1 (G6: C11 HP21).","r":62,"t":0,"g":["1 Knight, level 3: Combat 9, Life 18, Smite Evil 1, Heal 1","1 Knight, level 3: Combat 10, Life 18, Smite Evil 1, Heal 1","1 Knight, level 3: Combat 10, Life 19, Smite Evil 1, Heal 1","1 Knight, level 3: Combat 10, Life 20, Smite Evil 1, Heal 1","1 Knight, level 3: Combat 10, Life 21, Smite Evil 1, Heal 1","1 Knight, level 4: Combat 10, Life 21, Smite Evil 2, Heal 1","1 Knight, level 4: Combat 11, Life 21, Smite Evil 2, Heal 1","1 Knight, level 4: Combat 11, Life 22, Smite Evil 2, Heal 1","1 Knight, level 4: Combat 11, Life 23, Smite Evil 2, Heal 1","1 Knight, level 4: Combat 11, Life 24, Smite Evil 2, Heal 1","1 Knight, level 5: Combat 11, Life 24, Smite Evil 3, Heal 1"]},{"n":"Inspiration","s":0,"l":0,"c":10,"u":1,"x":0,"d":"Your morale +3 (extra-strike chance +9 points vs an equal enemy).","r":70,"t":0},{"n":"Holy Weapon","s":0,"l":0,"c":9,"u":0,"x":0,"d":"Heroes get Smite Evil +4 (+5 damage per strike vs Evil units).","r":40,"t":0},{"n":"Prosperity","s":0,"l":0,"c":10,"u":1,"x":0,"d":"+10 gold per owned city per turn, before the Merchant %.","r":60,"t":0},{"n":"Holy Armor","s":0,"l":0,"c":12,"u":0,"x":0,"d":"Good units get Armor +2 (each hit on them -1d2, min 1).","r":48,"t":0},{"n":"Disrupt Undead","s":0,"l":1,"c":18,"u":0,"x":1,"d":"Kills every Undead unit of level 2 or lower in enemy stacks within 8 tiles (no roll).","r":45,"t":0},{"n":"Summon Unicorn","s":0,"l":1,"c":15,"u":0,"x":1,"d":"Summons 1 Unicorn L5 (G6: C11 HP20 Heal2).","r":50,"t":0,"g":["1 Unicorn, level 5: Combat 8, Life 19, Heal 2","1 Unicorn, level 5: Combat 9, Life 19, Heal 2","1 Unicorn, level 5: Combat 9, Life 20, Heal 2","1 Unicorn, level 5: Combat 9, Life 21, Heal 2","1 Unicorn, level 5: Combat 9, Life 22, Heal 2","1 Unicorn, level 6: Combat 10, Life 20, Heal 2, Smite Evil 1","1 Unicorn, level 6: Combat 11, Life 20, Heal 2, Smite Evil 1","1 Unicorn, level 6: Combat 11, Life 21, Heal 2, Smite Evil 1","1 Unicorn, level 6: Combat 11, Life 22, Heal 2, Smite Evil 1","1 Unicorn, level 6: Combat 11, Life 23, Heal 2, Smite Evil 1","1 Unicorn, level 7: Combat 10, Life 25, Heal 3, Smite Evil 1"]},{"n":"Endurance","s":0,"l":1,"c":14,"u":1,"x":0,"d":"Every stack you own +4 movement each turn.","r":60,"t":0},{"n":"Justice","s":0,"l":1,"c":14,"u":0,"x":0,"d":"Battle XP pool x2 (100% -> 200%, Weaponmaster % added on top).","r":35,"t":0},{"n":"Tranquility","s":0,"l":1,"c":14,"u":0,"x":0,"d":"Removes every Necromancy, Summoning and Hero-sphere enchantment and battle spell of every other player.","r":30,"t":0},{"n":"Archangel","s":0,"l":2,"c":20,"u":0,"x":1,"d":"Summons 1 Archon L10 (G6: C15 HP29 Bless4 Heal2).","r":85,"t":0,"g":["1 Archon, level 10: Combat 14, Life 24, Bless 3, Heal 2","1 Archon, level 10: Combat 15, Life 24, Bless 3, Heal 2","1 Archon, level 10: Combat 15, Life 25, Bless 3, Heal 2","1 Archon, level 10: Combat 15, Life 26, Bless 3, Heal 2","1 Archon, level 10: Combat 15, Life 27, Bless 3, Heal 2","1 Archon, level 11: Combat 14, Life 29, Bless 4, Heal 2","1 Archon, level 11: Combat 15, Life 29, Bless 4, Heal 2","1 Archon, level 11: Combat 15, Life 30, Bless 4, Heal 2","1 Archon, level 11: Combat 15, Life 31, Bless 4, Heal 2","1 Archon, level 11: Combat 15, Life 32, Bless 4, Heal 2","1 Archon, level 12: Combat 16, Life 32, Bless 4, Heal 2"]},{"n":"Resurrection","s":0,"l":2,"c":20,"u":0,"x":1,"d":"Brings back the last slain hero into your group (details not traced).","r":40,"t":1},{"n":"Holy Word","s":0,"l":2,"c":20,"u":0,"x":1,"d":"Each Undead or Daemon unit in enemy stacks within 8 tiles dies on d100 <= 75, any level.","r":60,"t":0},{"n":"Divine Grace","s":0,"l":2,"c":20,"u":3,"x":0,"d":"Units you produce get +25% (likely of their Life) when made.","r":50,"t":0},{"n":"Shield","s":1,"l":0,"c":10,"u":0,"x":0,"d":"Infantry get Armor +2 (each hit on them -1d2, min 1).","r":45,"t":0},{"n":"Dispel","s":1,"l":0,"c":12,"u":0,"x":0,"d":"Removes every Summoning, Nature and Hero-sphere enchantment and battle spell of every other player.","r":30,"t":0},{"n":"Create Golem","s":1,"l":0,"c":10,"u":0,"x":1,"d":"Summons 1 Golem L3 (G6: C9 HP27 CB2).","r":55,"t":0,"g":["1 Golem, level 3: Combat 7, Life 22, Crushing Blow 2","1 Golem, level 3: Combat 8, Life 22, Crushing Blow 2","1 Golem, level 3: Combat 8, Life 23, Crushing Blow 2","1 Golem, level 3: Combat 8, Life 24, Crushing Blow 2","1 Golem, level 3: Combat 8, Life 25, Crushing Blow 2","1 Golem, level 4: Combat 8, Life 27, Crushing Blow 2","1 Golem, level 4: Combat 9, Life 27, Crushing Blow 2","1 Golem, level 4: Combat 9, Life 28, Crushing Blow 2","1 Golem, level 4: Combat 9, Life 29, Crushing Blow 2","1 Golem, level 4: Combat 9, Life 30, Crushing Blow 2","1 Golem, level 5: Combat 9, Life 32, Crushing Blow 2"]},{"n":"Strength","s":1,"l":0,"c":10,"u":0,"x":0,"d":"Monster units get Combat +5 (about +15-20 points of hit chance).","r":85,"t":0},{"n":"Pathfinding","s":1,"l":0,"c":14,"u":1,"x":0,"d":"All your stacks pay plains cost on every terrain.","r":55,"t":0},{"n":"Storm","s":1,"l":0,"c":10,"u":0,"x":0,"d":"Enemy flier units get Combat -5 in battles against you.","r":35,"t":0},{"n":"Summon Giant","s":1,"l":1,"c":16,"u":0,"x":1,"d":"Summons 1 Rock Giant L5 (G6: C11 HP27 Siege3).","r":40,"t":0,"g":["1 Rock Giant, level 5: Combat 10, Life 22, Siege 2","1 Rock Giant, level 5: Combat 11, Life 22, Siege 2","1 Rock Giant, level 5: Combat 11, Life 23, Siege 2","1 Rock Giant, level 5: Combat 11, Life 24, Siege 2","1 Rock Giant, level 5: Combat 11, Life 25, Siege 2","1 Rock Giant, level 6: Combat 10, Life 27, Siege 3","1 Rock Giant, level 6: Combat 11, Life 27, Siege 3","1 Rock Giant, level 6: Combat 11, Life 28, Siege 3","1 Rock Giant, level 6: Combat 11, Life 29, Siege 3","1 Rock Giant, level 6: Combat 11, Life 30, Siege 3","1 Rock Giant, level 7: Combat 12, Life 30, Siege 3"]},{"n":"Flame Blade","s":1,"l":1,"c":13,"u":0,"x":0,"d":"Infantry get Fire +2 (+1d2 damage per strike, ignores the target's Armor).","r":48,"t":0},{"n":"Earthpower","s":1,"l":1,"c":15,"u":2,"x":0,"d":"All your cities: towers +12 Life and +trunc((X+12)/6) damage (normally +2).","r":40,"t":0},{"n":"Doomstones","s":1,"l":1,"c":14,"u":0,"x":0,"d":"Monster units get Crushing Blow +3.","r":70,"t":0},{"n":"Slow","s":1,"l":1,"c":18,"u":2,"x":0,"d":"Each enemy stack -3 movement (largest Slow among your enemies applies, min 1).","r":40,"t":0},{"n":"Colossus","s":1,"l":2,"c":20,"u":0,"x":1,"d":"Summons 1 Elemental L10 (G6: C12 HP39 Warding3 CB2).","r":62,"t":0,"g":["1 Elemental, level 10: Combat 9, Life 36, Warding 4, Crushing Blow 1","1 Elemental, level 10: Combat 10, Life 36, Warding 4, Crushing Blow 1","1 Elemental, level 10: Combat 10, Life 37, Warding 4, Crushing Blow 1","1 Elemental, level 10: Combat 10, Life 38, Warding 4, Crushing Blow 1","1 Elemental, level 10: Combat 10, Life 39, Warding 4, Crushing Blow 1","1 Elemental, level 11: Combat 11, Life 39, Warding 3, Crushing Blow 2","1 Elemental, level 11: Combat 12, Life 39, Warding 3, Crushing Blow 2","1 Elemental, level 11: Combat 12, Life 40, Warding 3, Crushing Blow 2","1 Elemental, level 11: Combat 12, Life 41, Warding 3, Crushing Blow 2","1 Elemental, level 11: Combat 12, Life 42, Warding 3, Crushing Blow 2","1 Elemental, level 12: Combat 12, Life 42, Warding 4, Crushing Blow 2"]},{"n":"Shatter","s":1,"l":2,"c":20,"u":0,"x":1,"d":"Destroys every non-artifact item (item class <= 1) carried by units in enemy stacks within 8 tiles.","r":35,"t":0},{"n":"Meteor Storm","s":1,"l":2,"c":20,"u":0,"x":1,"d":"Every unit in enemy stacks outside cities within 8 tiles takes 10-18 damage.","r":65,"t":0},{"n":"Earthquake","s":1,"l":2,"c":20,"u":0,"x":1,"d":"Every level 2-3 city within 8 tiles drops to level 1, including your own and allies'.","r":30,"t":0},{"n":"Unholy Blade","s":2,"l":0,"c":8,"u":0,"x":0,"d":"Heroes get Smite Good +4 (+5 damage per strike vs Good units).","r":40,"t":0},{"n":"Summon Liche","s":2,"l":0,"c":12,"u":0,"x":1,"d":"Summons 1 Liche L3 (G6: C8 HP18 Death Gaze 2).","r":15,"t":0,"g":["1 Liche, level 3: Combat 5, Life 15, Death Gaze 2","1 Liche, level 3: Combat 6, Life 15, Death Gaze 2","1 Liche, level 3: Combat 6, Life 16, Death Gaze 2","1 Liche, level 3: Combat 6, Life 17, Death Gaze 2","1 Liche, level 3: Combat 6, Life 18, Death Gaze 2","1 Liche, level 4: Combat 7, Life 18, Death Gaze 2","1 Liche, level 4: Combat 8, Life 18, Death Gaze 2","1 Liche, level 4: Combat 8, Life 19, Death Gaze 2","1 Liche, level 4: Combat 8, Life 20, Death Gaze 2","1 Liche, level 4: Combat 8, Life 21, Death Gaze 2","1 Liche, level 5: Combat 8, Life 21, Death Gaze 2, Magic Immunity 1"]},{"n":"Unholy Armor","s":2,"l":0,"c":12,"u":0,"x":0,"d":"Evil units get Armor +2.","r":50,"t":0},{"n":"Stolen Memories","s":2,"l":0,"c":12,"u":1,"x":0,"d":"Evil units you produce start with +8 XP (on top of Weaponmaster - 1).","r":40,"t":0},{"n":"Bonedance","s":2,"l":0,"c":12,"u":0,"x":0,"d":"Every stack you own made only of Undead gets +14 movement now.","r":30,"t":0},{"n":"Phantom Steed","s":2,"l":0,"c":10,"u":1,"x":0,"d":"Cavalry get Speed +2 (Speed adds to the stack's movement).","r":35,"t":0},{"n":"Skeleton Horde","s":2,"l":1,"c":14,"u":0,"x":1,"d":"Summons 1 Skeleton L3 + 7 Skeletons L1.","r":85,"t":0,"g":["1 Skeleton, level 3: Combat 6, Life 9, Kinslayer 1, Warding 1; 7 Skeletons, level 1: Combat 5, Life 9, Kinslayer 1","1 Skeleton, level 3: Combat 7, Life 9, Kinslayer 1, Warding 1; 7 Skeletons, level 1: Combat 6, Life 9, Kinslayer 1","1 Skeleton, level 3: Combat 7, Life 10, Kinslayer 1, Warding 1; 7 Skeletons, level 1: Combat 6, Life 10, Kinslayer 1","1 Skeleton, level 3: Combat 7, Life 11, Kinslayer 1, Warding 1; 7 Skeletons, level 1: Combat 6, Life 11, Kinslayer 1","1 Skeleton, level 3: Combat 7, Life 12, Kinslayer 1, Warding 1; 7 Skeletons, level 1: Combat 6, Life 12, Kinslayer 1","1 Skeleton, level 4: Combat 6, Life 14, Kinslayer 2, Warding 1; 7 Skeletons, level 2: Combat 6, Life 14, Kinslayer 1","1 Skeleton, level 4: Combat 7, Life 14, Kinslayer 2, Warding 1; 7 Skeletons, level 2: Combat 7, Life 14, Kinslayer 1","1 Skeleton, level 4: Combat 7, Life 15, Kinslayer 2, Warding 1; 7 Skeletons, level 2: Combat 7, Life 15, Kinslayer 1","1 Skeleton, level 4: Combat 7, Life 16, Kinslayer 2, Warding 1; 7 Skeletons, level 2: Combat 7, Life 16, Kinslayer 1","1 Skeleton, level 4: Combat 7, Life 17, Kinslayer 2, Warding 1; 7 Skeletons, level 2: Combat 7, Life 17, Kinslayer 1","1 Skeleton, level 5: Combat 8, Life 17, Kinslayer 2, Warding 1; 7 Skeletons, level 3: Combat 8, Life 15, Kinslayer 1, Warding 1"]},{"n":"Void","s":2,"l":1,"c":12,"u":0,"x":0,"d":"Removes every Divine, Nature and Hero-sphere enchantment and battle spell of every other player.","r":30,"t":0},{"n":"Veil of Force","s":2,"l":1,"c":15,"u":0,"x":0,"d":"Evil units get Negate +2 (enemy abilities -2 against them).","r":45,"t":0},{"n":"Deathplague","s":2,"l":1,"c":14,"u":1,"x":0,"d":"Undead units get Disease +3 (an infected enemy strikes for half damage).","r":65,"t":0},{"n":"Mana Drain","s":2,"l":1,"c":15,"u":0,"x":0,"d":"Every other player loses 15 mana (floor 0); you lose nothing.","r":35,"t":0},{"n":"Legion of Doom","s":2,"l":2,"c":20,"u":0,"x":1,"d":"Summons 1 Skeleton Rider L12 + 7 Skeleton Riders L2.","r":95,"t":0,"g":["1 Skeleton Rider, level 12: Combat 12, Life 20, Smite Good 4, Assassin 2; 7 Skeleton Riders, level 2: Combat 9, Life 16, Smite Good 1","1 Skeleton Rider, level 12: Combat 13, Life 20, Smite Good 4, Assassin 2; 7 Skeleton Riders, level 2: Combat 10, Life 16, Smite Good 1","1 Skeleton Rider, level 12: Combat 13, Life 21, Smite Good 4, Assassin 2; 7 Skeleton Riders, level 2: Combat 10, Life 17, Smite Good 1","1 Skeleton Rider, level 12: Combat 13, Life 22, Smite Good 4, Assassin 2; 7 Skeleton Riders, level 2: Combat 10, Life 18, Smite Good 1","1 Skeleton Rider, level 12: Combat 13, Life 23, Smite Good 4, Assassin 2; 7 Skeleton Riders, level 2: Combat 10, Life 19, Smite Good 1","1 Skeleton Rider, level 13: Combat 14, Life 23, Smite Good 4, Assassin 2; 7 Skeleton Riders, level 3: Combat 11, Life 17, Smite Good 2","1 Skeleton Rider, level 13: Combat 15, Life 23, Smite Good 4, Assassin 2; 7 Skeleton Riders, level 3: Combat 12, Life 17, Smite Good 2","1 Skeleton Rider, level 13: Combat 15, Life 24, Smite Good 4, Assassin 2; 7 Skeleton Riders, level 3: Combat 12, Life 18, Smite Good 2","1 Skeleton Rider, level 13: Combat 15, Life 25, Smite Good 4, Assassin 2; 7 Skeleton Riders, level 3: Combat 12, Life 19, Smite Good 2","1 Skeleton Rider, level 13: Combat 15, Life 26, Smite Good 4, Assassin 2; 7 Skeleton Riders, level 3: Combat 12, Life 20, Smite Good 2","1 Skeleton Rider, level 14: Combat 14, Life 28, Smite Good 5, Assassin 2; 7 Skeleton Riders, level 4: Combat 12, Life 22, Smite Good 2"]},{"n":"Raise Dragon","s":2,"l":2,"c":20,"u":0,"x":1,"d":"Summons 1 Dragonliche L9 with Vampirism +1 (G6: C17 HP32 Curse5).","r":60,"t":0,"g":["1 Dragonliche, level 9: Combat 15, Life 27, Curse 5, Vampirism 1","1 Dragonliche, level 9: Combat 16, Life 27, Curse 5, Vampirism 1","1 Dragonliche, level 9: Combat 16, Life 28, Curse 5, Vampirism 1","1 Dragonliche, level 9: Combat 16, Life 29, Curse 5, Vampirism 1","1 Dragonliche, level 9: Combat 16, Life 30, Curse 5, Vampirism 1","1 Dragonliche, level 10: Combat 16, Life 32, Curse 5, Vampirism 1","1 Dragonliche, level 10: Combat 17, Life 32, Curse 5, Vampirism 1","1 Dragonliche, level 10: Combat 17, Life 33, Curse 5, Vampirism 1","1 Dragonliche, level 10: Combat 17, Life 34, Curse 5, Vampirism 1","1 Dragonliche, level 10: Combat 17, Life 35, Curse 5, Vampirism 1","1 Dragonliche, level 11: Combat 18, Life 35, Curse 5, Vampirism 1"]},{"n":"Blood Ritual","s":2,"l":2,"c":20,"u":4,"x":0,"d":"Heroes get Vampirism +5.","r":35,"t":0},{"n":"Bane","s":2,"l":2,"c":20,"u":0,"x":1,"d":"Each Good unit in enemy stacks within 8 tiles dies on d100 <= 75, any level.","r":60,"t":0},{"n":"Banish","s":3,"l":0,"c":10,"u":0,"x":1,"d":"Each level-1 Daemon in enemy stacks within 8 tiles dies on d100 <= 50.","r":20,"t":0},{"n":"Summon Imps","s":3,"l":0,"c":12,"u":0,"x":1,"d":"Summons 3 Imps L1.","r":25,"t":0,"g":["3 Imps, level 1: Combat 4, Life 8, Taunt 1","3 Imps, level 1: Combat 5, Life 8, Taunt 1","3 Imps, level 1: Combat 5, Life 9, Taunt 1","3 Imps, level 1: Combat 5, Life 10, Taunt 1","3 Imps, level 1: Combat 5, Life 11, Taunt 1","3 Imps, level 2: Combat 5, Life 13, Taunt 1","3 Imps, level 2: Combat 6, Life 13, Taunt 1","3 Imps, level 2: Combat 6, Life 14, Taunt 1","3 Imps, level 2: Combat 6, Life 15, Taunt 1","3 Imps, level 2: Combat 6, Life 16, Taunt 1","3 Imps, level 3: Combat 6, Life 14, Taunt 3"]},{"n":"Souleater","s":3,"l":0,"c":15,"u":0,"x":1,"d":"Summons 1 Soul Gatherer L4.","r":12,"t":0,"g":["1 Soul Gatherer, level 4: Combat 5, Life 13, Vampirism 2","1 Soul Gatherer, level 4: Combat 6, Life 13, Vampirism 2","1 Soul Gatherer, level 4: Combat 6, Life 14, Vampirism 2","1 Soul Gatherer, level 4: Combat 6, Life 15, Vampirism 2","1 Soul Gatherer, level 4: Combat 6, Life 16, Vampirism 2","1 Soul Gatherer, level 5: Combat 7, Life 14, Vampirism 2, Kinslayer 1","1 Soul Gatherer, level 5: Combat 8, Life 14, Vampirism 2, Kinslayer 1","1 Soul Gatherer, level 5: Combat 8, Life 15, Vampirism 2, Kinslayer 1","1 Soul Gatherer, level 5: Combat 8, Life 16, Vampirism 2, Kinslayer 1","1 Soul Gatherer, level 5: Combat 8, Life 17, Vampirism 2, Kinslayer 1","1 Soul Gatherer, level 6: Combat 9, Life 17, Vampirism 2, Kinslayer 1"]},{"n":"Hellfire","s":3,"l":0,"c":12,"u":0,"x":0,"d":"Evil units get Fire +2 (+1d2 damage, ignores Armor).","r":55,"t":0},{"n":"Fireward","s":3,"l":0,"c":12,"u":0,"x":0,"d":"Daemon units get Warding +4 (immune to tower and archery shots, 80% vs Death Gaze/Assassin).","r":45,"t":0},{"n":"Ring of Fire","s":3,"l":0,"c":12,"u":0,"x":1,"d":"Every unit in enemy stacks within 8 tiles takes 4-8 damage, cities included.","r":50,"t":0},{"n":"Soulharvest","s":3,"l":1,"c":16,"u":0,"x":1,"d":"Summons 4 Soul Gatherers L2.","r":62,"t":0,"g":["4 Soul Gatherers, level 2: Combat 5, Life 9, Vampirism 2","4 Soul Gatherers, level 2: Combat 6, Life 9, Vampirism 2","4 Soul Gatherers, level 2: Combat 6, Life 10, Vampirism 2","4 Soul Gatherers, level 2: Combat 6, Life 11, Vampirism 2","4 Soul Gatherers, level 2: Combat 6, Life 12, Vampirism 2","4 Soul Gatherers, level 3: Combat 7, Life 12, Vampirism 1, Kinslayer 1","4 Soul Gatherers, level 3: Combat 8, Life 12, Vampirism 1, Kinslayer 1","4 Soul Gatherers, level 3: Combat 8, Life 13, Vampirism 1, Kinslayer 1","4 Soul Gatherers, level 3: Combat 8, Life 14, Vampirism 1, Kinslayer 1","4 Soul Gatherers, level 3: Combat 8, Life 15, Vampirism 1, Kinslayer 1","4 Soul Gatherers, level 4: Combat 7, Life 19, Vampirism 2"]},{"n":"Planar Rift","s":3,"l":1,"c":14,"u":0,"x":0,"d":"Removes every Rune, Divine and Hero-sphere enchantment and battle spell of every other player.","r":30,"t":0},{"n":"Recall","s":3,"l":1,"c":16,"u":0,"x":0,"d":"Moves your best hero and his stack to your capital (or next to it if over 8 units).","r":45,"t":0},{"n":"Visage","s":3,"l":1,"c":15,"u":0,"x":0,"d":"Heroes get Terror +5 (the fighter terrifies a new enemy on d100 <= 25 for 9 rounds).","r":20,"t":0},{"n":"Pyrohydra","s":3,"l":1,"c":17,"u":0,"x":1,"d":"Summons 1 Hydra L5 with Fire +1 (G6: C13 HP30 Multi-attack 2).","r":82,"t":0,"g":["1 Hydra, level 5: Combat 10, Life 25, Multi-attack 3, Fire 1","1 Hydra, level 5: Combat 11, Life 25, Multi-attack 3, Fire 1","1 Hydra, level 5: Combat 11, Life 26, Multi-attack 3, Fire 1","1 Hydra, level 5: Combat 11, Life 27, Multi-attack 3, Fire 1","1 Hydra, level 5: Combat 11, Life 28, Multi-attack 3, Fire 1","1 Hydra, level 6: Combat 12, Life 30, Multi-attack 2, Fire 1","1 Hydra, level 6: Combat 13, Life 30, Multi-attack 2, Fire 1","1 Hydra, level 6: Combat 13, Life 31, Multi-attack 2, Fire 1","1 Hydra, level 6: Combat 13, Life 32, Multi-attack 2, Fire 1","1 Hydra, level 6: Combat 13, Life 33, Multi-attack 2, Fire 1","1 Hydra, level 7: Combat 13, Life 33, Multi-attack 3, Fire 1"]},{"n":"Doombat","s":3,"l":2,"c":20,"u":0,"x":1,"d":"Summons 8 Giant Bats L8.","r":82,"t":0,"g":["8 Giant Bats, level 8: Combat 7, Life 12, Scouting 2, Vampirism 1","8 Giant Bats, level 8: Combat 8, Life 12, Scouting 2, Vampirism 1","8 Giant Bats, level 8: Combat 8, Life 13, Scouting 2, Vampirism 1","8 Giant Bats, level 8: Combat 8, Life 14, Scouting 2, Vampirism 1","8 Giant Bats, level 8: Combat 8, Life 15, Scouting 2, Vampirism 1","8 Giant Bats, level 9: Combat 7, Life 15, Scouting 3, Vampirism 2","8 Giant Bats, level 9: Combat 8, Life 15, Scouting 3, Vampirism 2","8 Giant Bats, level 9: Combat 8, Life 16, Scouting 3, Vampirism 2","8 Giant Bats, level 9: Combat 8, Life 17, Scouting 3, Vampirism 2","8 Giant Bats, level 9: Combat 8, Life 18, Scouting 3, Vampirism 2","8 Giant Bats, level 10: Combat 8, Life 18, Scouting 4, Vampirism 2"]},{"n":"Daemon Prince","s":3,"l":2,"c":20,"u":0,"x":1,"d":"Summons 1 Daemon Hero L8 (G6: C14 HP31 Fear4).","r":48,"t":0,"g":["1 Daemon Hero, level 8: Combat 13, Life 26, Fear 3","1 Daemon Hero, level 8: Combat 14, Life 26, Fear 3","1 Daemon Hero, level 8: Combat 14, Life 27, Fear 3","1 Daemon Hero, level 8: Combat 14, Life 28, Fear 3","1 Daemon Hero, level 8: Combat 14, Life 29, Fear 3","1 Daemon Hero, level 9: Combat 13, Life 31, Fear 4","1 Daemon Hero, level 9: Combat 14, Life 31, Fear 4","1 Daemon Hero, level 9: Combat 14, Life 32, Fear 4","1 Daemon Hero, level 9: Combat 14, Life 33, Fear 4","1 Daemon Hero, level 9: Combat 14, Life 34, Fear 4","1 Daemon Hero, level 10: Combat 15, Life 34, Fear 4"]},{"n":"Gate","s":3,"l":2,"c":20,"u":0,"x":1,"d":"Summons 1 Daemon Minion L10 + 7 Daemon Minions L1.","r":88,"t":0,"g":["1 Daemon Minion, level 10: Combat 9, Life 25, Fire 3, Taunt 1; 7 Daemon Minions, level 1: Combat 6, Life 19, Fire 1","1 Daemon Minion, level 10: Combat 10, Life 25, Fire 3, Taunt 1; 7 Daemon Minions, level 1: Combat 7, Life 19, Fire 1","1 Daemon Minion, level 10: Combat 10, Life 26, Fire 3, Taunt 1; 7 Daemon Minions, level 1: Combat 7, Life 20, Fire 1","1 Daemon Minion, level 10: Combat 10, Life 27, Fire 3, Taunt 1; 7 Daemon Minions, level 1: Combat 7, Life 21, Fire 1","1 Daemon Minion, level 10: Combat 10, Life 28, Fire 3, Taunt 1; 7 Daemon Minions, level 1: Combat 7, Life 22, Fire 1","1 Daemon Minion, level 11: Combat 10, Life 26, Fire 4, Taunt 2; 7 Daemon Minions, level 2: Combat 8, Life 22, Fire 1","1 Daemon Minion, level 11: Combat 11, Life 26, Fire 4, Taunt 2; 7 Daemon Minions, level 2: Combat 9, Life 22, Fire 1","1 Daemon Minion, level 11: Combat 11, Life 27, Fire 4, Taunt 2; 7 Daemon Minions, level 2: Combat 9, Life 23, Fire 1","1 Daemon Minion, level 11: Combat 11, Life 28, Fire 4, Taunt 2; 7 Daemon Minions, level 2: Combat 9, Life 24, Fire 1","1 Daemon Minion, level 11: Combat 11, Life 29, Fire 4, Taunt 2; 7 Daemon Minions, level 2: Combat 9, Life 25, Fire 1","1 Daemon Minion, level 12: Combat 11, Life 31, Fire 4, Taunt 2; 7 Daemon Minions, level 3: Combat 8, Life 27, Fire 2"]},{"n":"Flame of Khazdhul","s":3,"l":2,"c":20,"u":2,"x":0,"d":"Heroes get Curse +5 (each hero curses an entering enemy on d100 < 50).","r":35,"t":0},{"n":"Growth","s":4,"l":0,"c":14,"u":0,"x":0,"d":"All your cities get one extra production step now.","r":55,"t":0},{"n":"Bounty","s":4,"l":0,"c":12,"u":1,"x":0,"d":"+100 gold per turn, before the Merchant %.","r":70,"t":0},{"n":"Herbalism","s":4,"l":0,"c":10,"u":0,"x":0,"d":"Heroes get Heal +5 (the side's best healer heals the current fighter 1d5 after each duel).","r":40,"t":0},{"n":"Blessing of Iris","s":4,"l":0,"c":12,"u":1,"x":0,"d":"Heroes get Bless +2 (20% per entering fighter to be Blessed).","r":20,"t":0},{"n":"Venom","s":4,"l":0,"c":10,"u":0,"x":0,"d":"Monster units get Poison +5 (80% per strike to poison: victim Combat x2/3 for 3 rounds).","r":65,"t":0},{"n":"Wind","s":4,"l":0,"c":12,"u":1,"x":0,"d":"Flying stacks +14 movement each turn.","r":45,"t":0},{"n":"Pegasus","s":4,"l":1,"c":14,"u":0,"x":1,"d":"Summons 1 Pegasus L5 (G6: C14 HP26 Negate2).","r":63,"t":0,"g":["1 Pegasus, level 5: Combat 11, Life 21, Negate 3","1 Pegasus, level 5: Combat 12, Life 21, Negate 3","1 Pegasus, level 5: Combat 12, Life 22, Negate 3","1 Pegasus, level 5: Combat 12, Life 23, Negate 3","1 Pegasus, level 5: Combat 12, Life 24, Negate 3","1 Pegasus, level 6: Combat 13, Life 26, Negate 2","1 Pegasus, level 6: Combat 14, Life 26, Negate 2","1 Pegasus, level 6: Combat 14, Life 27, Negate 2","1 Pegasus, level 6: Combat 14, Life 28, Negate 2","1 Pegasus, level 6: Combat 14, Life 29, Negate 2","1 Pegasus, level 7: Combat 14, Life 27, Negate 3, Scouting 1"]},{"n":"Regeneration","s":4,"l":1,"c":16,"u":0,"x":0,"d":"All units get Regeneration +2.","r":40,"t":0},{"n":"Eagle Eye","s":4,"l":1,"c":14,"u":2,"x":0,"d":"+1 view radius (and, per text, see into enemy cities and ruins).","r":25,"t":0},{"n":"Gladeward","s":4,"l":1,"c":14,"u":0,"x":0,"d":"Removes every Rune, Necromancy and Hero-sphere enchantment and battle spell of every other player.","r":30,"t":0},{"n":"Thorns","s":4,"l":1,"c":14,"u":0,"x":0,"d":"Infantry, Cavalry and Monster units get Combat +3 (about +10-12 points of hit chance).","r":80,"t":0},{"n":"Call of Kargoth","s":4,"l":2,"c":20,"u":0,"x":1,"d":"Summons 16 Spiders L3 (two groups of 8).","r":85,"t":0,"g":["16 Spiders, level 3: Combat 6, Life 11, Poison 1","16 Spiders, level 3: Combat 7, Life 11, Poison 1","16 Spiders, level 3: Combat 7, Life 12, Poison 1","16 Spiders, level 3: Combat 7, Life 13, Poison 1","16 Spiders, level 3: Combat 7, Life 14, Poison 1","16 Spiders, level 4: Combat 7, Life 12, Poison 2, Elfslayer 1","16 Spiders, level 4: Combat 8, Life 12, Poison 2, Elfslayer 1","16 Spiders, level 4: Combat 8, Life 13, Poison 2, Elfslayer 1","16 Spiders, level 4: Combat 8, Life 14, Poison 2, Elfslayer 1","16 Spiders, level 4: Combat 8, Life 15, Poison 2, Elfslayer 1","16 Spiders, level 5: Combat 8, Life 17, Poison 2, Elfslayer 1"]},{"n":"Ancient Treant","s":4,"l":2,"c":20,"u":0,"x":1,"d":"Summons 1 Treant L10 with Crushing Blow +3 (G6: C13 HP38 Warding4).","r":70,"t":0,"g":["1 Treant, level 10: Combat 11, Life 33, Warding 4, Crushing Blow 3","1 Treant, level 10: Combat 12, Life 33, Warding 4, Crushing Blow 3","1 Treant, level 10: Combat 12, Life 34, Warding 4, Crushing Blow 3","1 Treant, level 10: Combat 12, Life 35, Warding 4, Crushing Blow 3","1 Treant, level 10: Combat 12, Life 36, Warding 4, Crushing Blow 3","1 Treant, level 11: Combat 12, Life 38, Warding 4, Crushing Blow 3","1 Treant, level 11: Combat 13, Life 38, Warding 4, Crushing Blow 3","1 Treant, level 11: Combat 13, Life 39, Warding 4, Crushing Blow 3","1 Treant, level 11: Combat 13, Life 40, Warding 4, Crushing Blow 3","1 Treant, level 11: Combat 13, Life 41, Warding 4, Crushing Blow 3","1 Treant, level 12: Combat 13, Life 41, Warding 5, Crushing Blow 3"]},{"n":"Tentacles","s":4,"l":2,"c":20,"u":0,"x":0,"d":"Monster units get Multi-attack +5 (every strike also hits every other enemy unit).","r":82,"t":0},{"n":"Nature's Feast","s":4,"l":2,"c":20,"u":3,"x":0,"d":"Gold upkeep of all your units becomes 0.","r":75,"t":0},{"n":"White Ward","s":0,"l":0,"c":12,"u":1,"x":0,"d":"Good units get Warding +1 (60% of tower and archery shots blocked).","r":40,"t":0},{"n":"Guardian","s":0,"l":0,"c":10,"u":0,"x":1,"d":"Summons 1 Knight L3 with Warding +1 (G6: C11 HP21).","r":50,"t":0,"g":["1 Knight, level 3: Combat 9, Life 18, Smite Evil 1, Warding 1","1 Knight, level 3: Combat 10, Life 18, Smite Evil 1, Warding 1","1 Knight, level 3: Combat 10, Life 19, Smite Evil 1, Warding 1","1 Knight, level 3: Combat 10, Life 20, Smite Evil 1, Warding 1","1 Knight, level 3: Combat 10, Life 21, Smite Evil 1, Warding 1","1 Knight, level 4: Combat 10, Life 21, Smite Evil 2, Warding 1","1 Knight, level 4: Combat 11, Life 21, Smite Evil 2, Warding 1","1 Knight, level 4: Combat 11, Life 22, Smite Evil 2, Warding 1","1 Knight, level 4: Combat 11, Life 23, Smite Evil 2, Warding 1","1 Knight, level 4: Combat 11, Life 24, Smite Evil 2, Warding 1","1 Knight, level 5: Combat 11, Life 24, Smite Evil 3, Warding 1"]},{"n":"Circle of Protection","s":0,"l":1,"c":15,"u":2,"x":0,"d":"Good units get Negate +1.","r":35,"t":0},{"n":"Templar","s":0,"l":1,"c":15,"u":0,"x":1,"d":"Summons 1 Knight L5 with Armor +2 (G6: C12 HP23).","r":52,"t":0,"g":["1 Knight, level 5: Combat 9, Life 18, Smite Evil 3, Armor 2","1 Knight, level 5: Combat 10, Life 18, Smite Evil 3, Armor 2","1 Knight, level 5: Combat 10, Life 19, Smite Evil 3, Armor 2","1 Knight, level 5: Combat 10, Life 20, Smite Evil 3, Armor 2","1 Knight, level 5: Combat 10, Life 21, Smite Evil 3, Armor 2","1 Knight, level 6: Combat 11, Life 23, Smite Evil 2, Armor 2","1 Knight, level 6: Combat 12, Life 23, Smite Evil 2, Armor 2","1 Knight, level 6: Combat 12, Life 24, Smite Evil 2, Armor 2","1 Knight, level 6: Combat 12, Life 25, Smite Evil 2, Armor 2","1 Knight, level 6: Combat 12, Life 26, Smite Evil 2, Armor 2","1 Knight, level 7: Combat 12, Life 26, Smite Evil 3, Armor 2"]},{"n":"Altar of Battle","s":0,"l":2,"c":20,"u":4,"x":0,"d":"All units get Combat +2 (Warlord level < 15), +3 (15-29), +4 (30+).","r":85,"t":0},{"n":"Hail","s":1,"l":0,"c":10,"u":0,"x":1,"d":"Every unit in enemy stacks outside cities within 8 tiles takes 5-8 damage.","r":45,"t":0},{"n":"Earth Spirit","s":1,"l":0,"c":9,"u":0,"x":1,"d":"Summons 1 Elemental L1 (G6: C10 HP33 Warding1).","r":70,"t":0,"g":["1 Elemental, level 1: Combat 7, Life 30, Warding 1","1 Elemental, level 1: Combat 8, Life 30, Warding 1","1 Elemental, level 1: Combat 8, Life 31, Warding 1","1 Elemental, level 1: Combat 8, Life 32, Warding 1","1 Elemental, level 1: Combat 8, Life 33, Warding 1","1 Elemental, level 2: Combat 9, Life 33, Warding 1","1 Elemental, level 2: Combat 10, Life 33, Warding 1","1 Elemental, level 2: Combat 10, Life 34, Warding 1","1 Elemental, level 2: Combat 10, Life 35, Warding 1","1 Elemental, level 2: Combat 10, Life 36, Warding 1","1 Elemental, level 3: Combat 9, Life 38, Warding 2"]},{"n":"Fire Golem","s":1,"l":1,"c":15,"u":0,"x":1,"d":"Summons 1 Golem L5 with Fire +1 (G6: C10 HP27 CB3).","r":55,"t":0,"g":["1 Golem, level 5: Combat 7, Life 26, Crushing Blow 2, Fire 1","1 Golem, level 5: Combat 8, Life 26, Crushing Blow 2, Fire 1","1 Golem, level 5: Combat 8, Life 27, Crushing Blow 2, Fire 1","1 Golem, level 5: Combat 8, Life 28, Crushing Blow 2, Fire 1","1 Golem, level 5: Combat 8, Life 29, Crushing Blow 2, Fire 1","1 Golem, level 6: Combat 9, Life 27, Crushing Blow 3, Fire 1","1 Golem, level 6: Combat 10, Life 27, Crushing Blow 3, Fire 1","1 Golem, level 6: Combat 10, Life 28, Crushing Blow 3, Fire 1","1 Golem, level 6: Combat 10, Life 29, Crushing Blow 3, Fire 1","1 Golem, level 6: Combat 10, Life 30, Crushing Blow 3, Fire 1","1 Golem, level 7: Combat 10, Life 32, Crushing Blow 3, Fire 1"]},{"n":"Iron Golem","s":1,"l":1,"c":14,"u":0,"x":1,"d":"Summons 1 Golem L5 with skill 6 'Build' +3 (G6: C10 HP27 CB3).","r":48,"t":0,"g":["1 Golem, level 5: Combat 7, Life 26, Crushing Blow 2, Build 3","1 Golem, level 5: Combat 8, Life 26, Crushing Blow 2, Build 3","1 Golem, level 5: Combat 8, Life 27, Crushing Blow 2, Build 3","1 Golem, level 5: Combat 8, Life 28, Crushing Blow 2, Build 3","1 Golem, level 5: Combat 8, Life 29, Crushing Blow 2, Build 3","1 Golem, level 6: Combat 9, Life 27, Crushing Blow 3, Build 3","1 Golem, level 6: Combat 10, Life 27, Crushing Blow 3, Build 3","1 Golem, level 6: Combat 10, Life 28, Crushing Blow 3, Build 3","1 Golem, level 6: Combat 10, Life 29, Crushing Blow 3, Build 3","1 Golem, level 6: Combat 10, Life 30, Crushing Blow 3, Build 3","1 Golem, level 7: Combat 10, Life 32, Crushing Blow 3, Build 3"]},{"n":"Altar of Stone","s":1,"l":2,"c":20,"u":3,"x":0,"d":"All units get Warding +2 (Warlord level < 15), +3 (15-29), +4 (30+).","r":55,"t":0},{"n":"Raise Dead","s":2,"l":0,"c":6,"u":0,"x":1,"d":"Summons 3 Skeletons L1.","r":75,"t":0,"g":["3 Skeletons, level 1: Combat 5, Life 9, Kinslayer 1","3 Skeletons, level 1: Combat 6, Life 9, Kinslayer 1","3 Skeletons, level 1: Combat 6, Life 10, Kinslayer 1","3 Skeletons, level 1: Combat 6, Life 11, Kinslayer 1","3 Skeletons, level 1: Combat 6, Life 12, Kinslayer 1","3 Skeletons, level 2: Combat 6, Life 14, Kinslayer 1","3 Skeletons, level 2: Combat 7, Life 14, Kinslayer 1","3 Skeletons, level 2: Combat 7, Life 15, Kinslayer 1","3 Skeletons, level 2: Combat 7, Life 16, Kinslayer 1","3 Skeletons, level 2: Combat 7, Life 17, Kinslayer 1","3 Skeletons, level 3: Combat 8, Life 15, Kinslayer 1, Warding 1"]},{"n":"Flaming Skulls","s":2,"l":0,"c":7,"u":0,"x":1,"d":"Summons 1 Skull Thrower L1 with Fire +1.","r":10,"t":0,"g":["1 Skull Thrower, level 1: Combat 3, Life 10, Siege 1, Fire 1","1 Skull Thrower, level 1: Combat 4, Life 10, Siege 1, Fire 1","1 Skull Thrower, level 1: Combat 4, Life 11, Siege 1, Fire 1","1 Skull Thrower, level 1: Combat 4, Life 12, Siege 1, Fire 1","1 Skull Thrower, level 1: Combat 4, Life 13, Siege 1, Fire 1","1 Skull Thrower, level 2: Combat 4, Life 13, Siege 2, Fire 1","1 Skull Thrower, level 2: Combat 5, Life 13, Siege 2, Fire 1","1 Skull Thrower, level 2: Combat 5, Life 14, Siege 2, Fire 1","1 Skull Thrower, level 2: Combat 5, Life 15, Siege 2, Fire 1","1 Skull Thrower, level 2: Combat 5, Life 16, Siege 2, Fire 1","1 Skull Thrower, level 3: Combat 6, Life 18, Siege 1, Fire 1"]},{"n":"Raise Champion","s":2,"l":1,"c":14,"u":0,"x":1,"d":"Summons 1 Undead Hero L3 (G6: C11 HP28 Fear2).","r":42,"t":0,"g":["1 Undead Hero, level 3: Combat 9, Life 23, Fear 2","1 Undead Hero, level 3: Combat 10, Life 23, Fear 2","1 Undead Hero, level 3: Combat 10, Life 24, Fear 2","1 Undead Hero, level 3: Combat 10, Life 25, Fear 2","1 Undead Hero, level 3: Combat 10, Life 26, Fear 2","1 Undead Hero, level 4: Combat 10, Life 28, Fear 2","1 Undead Hero, level 4: Combat 11, Life 28, Fear 2","1 Undead Hero, level 4: Combat 11, Life 29, Fear 2","1 Undead Hero, level 4: Combat 11, Life 30, Fear 2","1 Undead Hero, level 4: Combat 11, Life 31, Fear 2","1 Undead Hero, level 5: Combat 11, Life 33, Fear 2"]},{"n":"Death Knight","s":2,"l":1,"c":15,"u":0,"x":1,"d":"Summons 1 Skeleton Rider L5 with Negate +1 (G6: C13 HP19).","r":50,"t":0,"g":["1 Skeleton Rider, level 5: Combat 10, Life 18, Smite Good 2, Negate 1","1 Skeleton Rider, level 5: Combat 11, Life 18, Smite Good 2, Negate 1","1 Skeleton Rider, level 5: Combat 11, Life 19, Smite Good 2, Negate 1","1 Skeleton Rider, level 5: Combat 11, Life 20, Smite Good 2, Negate 1","1 Skeleton Rider, level 5: Combat 11, Life 21, Smite Good 2, Negate 1","1 Skeleton Rider, level 6: Combat 12, Life 19, Smite Good 3, Negate 1","1 Skeleton Rider, level 6: Combat 13, Life 19, Smite Good 3, Negate 1","1 Skeleton Rider, level 6: Combat 13, Life 20, Smite Good 3, Negate 1","1 Skeleton Rider, level 6: Combat 13, Life 21, Smite Good 3, Negate 1","1 Skeleton Rider, level 6: Combat 13, Life 22, Smite Good 3, Negate 1","1 Skeleton Rider, level 7: Combat 13, Life 24, Smite Good 3, Negate 1"]},{"n":"Altar of Night","s":2,"l":2,"c":20,"u":3,"x":0,"d":"All units get Terror +2 (Warlord level < 15), +3 (15-29), +4 (30+).","r":35,"t":0},{"n":"Summon Minion","s":3,"l":0,"c":6,"u":0,"x":1,"d":"Summons 1 Daemon Minion L1 (G6: C9 HP22 Fire1).","r":50,"t":0,"g":["1 Daemon Minion, level 1: Combat 6, Life 19, Fire 1","1 Daemon Minion, level 1: Combat 7, Life 19, Fire 1","1 Daemon Minion, level 1: Combat 7, Life 20, Fire 1","1 Daemon Minion, level 1: Combat 7, Life 21, Fire 1","1 Daemon Minion, level 1: Combat 7, Life 22, Fire 1","1 Daemon Minion, level 2: Combat 8, Life 22, Fire 1","1 Daemon Minion, level 2: Combat 9, Life 22, Fire 1","1 Daemon Minion, level 2: Combat 9, Life 23, Fire 1","1 Daemon Minion, level 2: Combat 9, Life 24, Fire 1","1 Daemon Minion, level 2: Combat 9, Life 25, Fire 1","1 Daemon Minion, level 3: Combat 8, Life 27, Fire 2"]},{"n":"Enrage","s":3,"l":0,"c":12,"u":0,"x":0,"d":"All units get Taunt +3 (50% to choose the enemy's next fighter: its lowest-Combat unit).","r":45,"t":0},{"n":"Slayer Daemon","s":3,"l":1,"c":15,"u":0,"x":1,"d":"Summons 1 Daemon Minion L5 with Assassin +2.","r":30,"t":0,"g":["1 Daemon Minion, level 5: Combat 8, Life 21, Fire 2, Assassin 2","1 Daemon Minion, level 5: Combat 9, Life 21, Fire 2, Assassin 2","1 Daemon Minion, level 5: Combat 9, Life 22, Fire 2, Assassin 2","1 Daemon Minion, level 5: Combat 9, Life 23, Fire 2, Assassin 2","1 Daemon Minion, level 5: Combat 9, Life 24, Fire 2, Assassin 2","1 Daemon Minion, level 6: Combat 8, Life 26, Fire 3, Assassin 2","1 Daemon Minion, level 6: Combat 9, Life 26, Fire 3, Assassin 2","1 Daemon Minion, level 6: Combat 9, Life 27, Fire 3, Assassin 2","1 Daemon Minion, level 6: Combat 9, Life 28, Fire 3, Assassin 2","1 Daemon Minion, level 6: Combat 9, Life 29, Fire 3, Assassin 2","1 Daemon Minion, level 7: Combat 10, Life 29, Fire 3, Assassin 2"]},{"n":"Bone Daemon","s":3,"l":1,"c":15,"u":0,"x":1,"d":"Summons 1 Daemon Minion L5 with Death Gaze +1.","r":38,"t":0,"g":["1 Daemon Minion, level 5: Combat 8, Life 21, Fire 2, Death Gaze 1","1 Daemon Minion, level 5: Combat 9, Life 21, Fire 2, Death Gaze 1","1 Daemon Minion, level 5: Combat 9, Life 22, Fire 2, Death Gaze 1","1 Daemon Minion, level 5: Combat 9, Life 23, Fire 2, Death Gaze 1","1 Daemon Minion, level 5: Combat 9, Life 24, Fire 2, Death Gaze 1","1 Daemon Minion, level 6: Combat 8, Life 26, Fire 3, Death Gaze 1","1 Daemon Minion, level 6: Combat 9, Life 26, Fire 3, Death Gaze 1","1 Daemon Minion, level 6: Combat 9, Life 27, Fire 3, Death Gaze 1","1 Daemon Minion, level 6: Combat 9, Life 28, Fire 3, Death Gaze 1","1 Daemon Minion, level 6: Combat 9, Life 29, Fire 3, Death Gaze 1","1 Daemon Minion, level 7: Combat 10, Life 29, Fire 3, Death Gaze 1"]},{"n":"Altar of Fire","s":3,"l":2,"c":20,"u":4,"x":0,"d":"All units get Fire +2 (Warlord level < 15), +3 (15-29), +4 (30+).","r":75,"t":0},{"n":"Accuracy","s":4,"l":0,"c":13,"u":0,"x":0,"d":"Archers get Archery +2 (bench archers hit 30 points more often).","r":50,"t":0},{"n":"Forestguard","s":4,"l":0,"c":6,"u":0,"x":1,"d":"Summons 1 Elfguard L3.","r":25,"t":0,"g":["1 Elfguard, level 3: Combat 5, Life 11, Elfslayer 2","1 Elfguard, level 3: Combat 6, Life 11, Elfslayer 2","1 Elfguard, level 3: Combat 6, Life 12, Elfslayer 2","1 Elfguard, level 3: Combat 6, Life 13, Elfslayer 2","1 Elfguard, level 3: Combat 6, Life 14, Elfslayer 2","1 Elfguard, level 4: Combat 8, Life 12, Elfslayer 1, Magic Immunity 1","1 Elfguard, level 4: Combat 9, Life 12, Elfslayer 1, Magic Immunity 1","1 Elfguard, level 4: Combat 9, Life 13, Elfslayer 1, Magic Immunity 1","1 Elfguard, level 4: Combat 9, Life 14, Elfslayer 1, Magic Immunity 1","1 Elfguard, level 4: Combat 9, Life 15, Elfslayer 1, Magic Immunity 1","1 Elfguard, level 5: Combat 7, Life 19, Elfslayer 2, Magic Immunity 1"]},{"n":"Ironbark","s":4,"l":1,"c":16,"u":0,"x":1,"d":"Summons 1 Treant L5 with Armor +1 (G6: C12 HP32 Warding3).","r":60,"t":0,"g":["1 Treant, level 5: Combat 9, Life 31, Warding 2, Armor 1","1 Treant, level 5: Combat 10, Life 31, Warding 2, Armor 1","1 Treant, level 5: Combat 10, Life 32, Warding 2, Armor 1","1 Treant, level 5: Combat 10, Life 33, Warding 2, Armor 1","1 Treant, level 5: Combat 10, Life 34, Warding 2, Armor 1","1 Treant, level 6: Combat 11, Life 32, Warding 3, Armor 1","1 Treant, level 6: Combat 12, Life 32, Warding 3, Armor 1","1 Treant, level 6: Combat 12, Life 33, Warding 3, Armor 1","1 Treant, level 6: Combat 12, Life 34, Warding 3, Armor 1","1 Treant, level 6: Combat 12, Life 35, Warding 3, Armor 1","1 Treant, level 7: Combat 12, Life 37, Warding 3, Armor 1"]},{"n":"Mandrake","s":4,"l":1,"c":15,"u":0,"x":1,"d":"Summons 1 Treant L5 with Death Gaze +1 (G6: C12 HP32 Warding3).","r":63,"t":0,"g":["1 Treant, level 5: Combat 9, Life 31, Warding 2, Death Gaze 1","1 Treant, level 5: Combat 10, Life 31, Warding 2, Death Gaze 1","1 Treant, level 5: Combat 10, Life 32, Warding 2, Death Gaze 1","1 Treant, level 5: Combat 10, Life 33, Warding 2, Death Gaze 1","1 Treant, level 5: Combat 10, Life 34, Warding 2, Death Gaze 1","1 Treant, level 6: Combat 11, Life 32, Warding 3, Death Gaze 1","1 Treant, level 6: Combat 12, Life 32, Warding 3, Death Gaze 1","1 Treant, level 6: Combat 12, Life 33, Warding 3, Death Gaze 1","1 Treant, level 6: Combat 12, Life 34, Warding 3, Death Gaze 1","1 Treant, level 6: Combat 12, Life 35, Warding 3, Death Gaze 1","1 Treant, level 7: Combat 12, Life 37, Warding 3, Death Gaze 1"]},{"n":"Altar of Wind","s":4,"l":2,"c":20,"u":3,"x":0,"d":"All units get Speed +1 (Warlord level < 15) or +2 (15+).","r":55,"t":0},{"n":"Heroes Mount","s":5,"l":1,"c":18,"u":0,"x":0,"d":"Summons a flying mount for the first hero of the stack: Pegasus (Good hero), Wyvern (Evil) or Storm Dragon (other), level 1/2/3 for hero level <=5 / 6-10 / 11+.","r":45,"t":0},{"n":"Heroic Strike","s":5,"l":0,"c":8,"u":0,"x":0,"d":"All units' critical-hit chance 10% -> 20% (crit = 12 damage).","r":45,"t":0},{"n":"Heroic Presence","s":5,"l":0,"c":6,"u":0,"x":0,"d":"Your morale +2 for the next battle.","r":50,"t":0},{"n":"Heroic Expertise","s":5,"l":0,"c":12,"u":0,"x":0,"d":"All units do +1 damage on every strike (misses included).","r":55,"t":0},{"n":"Heroes Feast","s":5,"l":0,"c":10,"u":0,"x":0,"d":"All units get +2 Life for the next battle.","r":50,"t":0}],"premades":[{"name":"Adraxia","cls":25,"race":6,"level":10,"skills":{"1":1,"2":1,"12":3,"15":3},"buildings":[0,4,9,13,14,16,19],"ret":[[6,3,4],[7,4,6],[6,5,8]]},{"name":"Asmodeus","cls":1,"race":6,"level":10,"skills":{"2":2,"8":1,"9":4,"12":3},"buildings":[0,4,10,13,17],"ret":[[7,4,4],[5,4,6],[6,5,8]]},{"name":"Darragon","cls":32,"race":8,"level":10,"skills":{"5":1,"10":3,"13":3,"16":3},"buildings":[0,4,10,13,14],"ret":[[9,4,4],[8,2,6],[9,5,8]]},{"name":"Dhruus","cls":15,"race":2,"level":10,"skills":{"3":1,"11":1,"13":4,"14":3},"buildings":[0,4,10,12,13,18],"ret":[[3,3,4],[1,4,6],[2,5,8]]},{"name":"Emyla","cls":19,"race":9,"level":10,"skills":{"2":2,"4":1,"12":3,"14":4},"buildings":[0,4,9,11,13],"ret":[[0,3,4],[8,4,6],[8,5,8]]},{"name":"Galad","cls":8,"race":1,"level":10,"skills":{"7":2,"10":2,"12":3,"13":2},"buildings":[0,4,8,10,12,13],"ret":[[2,4,4],[0,4,6],[0,5,8]]},{"name":"Lash","cls":34,"race":5,"level":10,"skills":{"5":1,"11":1,"15":3,"16":3},"buildings":[0,4,8,10,11,13,17],"ret":[[4,3,4],[6,2,6],[5,5,8]]},{"name":"Mankor","cls":16,"race":5,"level":10,"skills":{"3":1,"11":1,"13":3,"15":3},"buildings":[0,4,5,6,9,10,12,13,18],"ret":[[5,4,4],[6,4,6],[4,5,8]]},{"name":"Narax","cls":4,"race":0,"level":10,"skills":{"8":1,"9":4,"11":1,"15":3},"buildings":[0,4,10,11,13,17],"ret":[[1,4,4],[1,2,6],[9,5,8]]},{"name":"Talon","cls":10,"race":7,"level":10,"skills":{"7":1,"11":1,"12":3,"15":3},"buildings":[0,4,8,9,10,12,17],"ret":[[6,4,4],[7,4,6],[8,5,8]]},{"name":"Tarn","cls":26,"race":5,"level":10,"skills":{"1":1,"10":2,"13":3,"15":3},"buildings":[0,4,9,13,14,19],"ret":[[4,4,4],[5,2,6],[4,5,8]]},{"name":"Vilgar","cls":18,"race":3,"level":10,"skills":{"0":1,"4":2,"6":3,"14":3},"buildings":[0,4,8,9,11,13],"ret":[[3,4,4],[3,4,6],[2,5,8]]},{"name":"Aurum Kiril","cls":27,"race":0,"level":15,"skills":{"1":1,"11":1,"14":5,"15":5},"buildings":[0,4,8,9,13,14,17,21],"ret":[[9,4,8],[1,4,10],[1,5,12]]},{"name":"Brionne Elcora","cls":21,"race":9,"level":15,"skills":{"4":1,"11":1,"14":15},"buildings":[0,4,8,9,11,13],"ret":[[0,3,8],[8,4,10],[9,5,12]]},{"name":"Bromgrax Raj","cls":17,"race":4,"level":15,"skills":{"3":2,"11":1,"13":5,"16":3},"buildings":[0,4,10,11,12,13,14,18,22],"ret":[[5,4,8],[3,3,10],[4,5,12]]},{"name":"Engor Scararan","cls":20,"race":6,"level":15,"skills":{"4":3,"10":2,"13":4,"14":3},"buildings":[0,4,9,10,11,13,19,22],"ret":[[6,4,8],[5,4,10],[7,5,12]]},{"name":"Filia Casix","cls":29,"race":6,"level":15,"skills":{"1":1,"11":1,"15":5,"16":5},"buildings":[0,4,8,9,13,14,17,19],"ret":[[7,4,8],[6,4,10],[6,5,12]]},{"name":"Fortel Keldor","cls":3,"race":9,"level":15,"skills":{"8":3,"9":6,"11":1,"14":4},"buildings":[0,4,8,9,11,13],"ret":[[0,4,8],[0,2,10],[0,5,12]]},{"name":"Ganthos Tarn","cls":2,"race":4,"level":15,"skills":{"8":4,"9":5,"10":2,"13":3},"buildings":[0,4,8,9,11,13],"ret":[[5,4,8],[4,4,10],[3,5,12]]},{"name":"Grak'dor Kazdor","cls":13,"race":2,"level":15,"skills":{"2":3,"3":3,"12":3,"13":3},"buildings":[0,4,10,12,13,14,16,18],"ret":[[1,4,8],[3,4,10],[3,5,12]]},{"name":"Metella Verix","cls":9,"race":0,"level":15,"skills":{"7":3,"11":1,"12":3,"14":3},"buildings":[0,4,8,9,10,11,12,13,14,22],"ret":[[1,2,8],[1,4,10],[9,5,12]]},{"name":"Morik Dunax","cls":31,"race":3,"level":15,"skills":{"2":3,"5":1,"12":3,"16":5},"buildings":[0,4,8,9,10,11,13,14],"ret":[[3,3,8],[3,2,10],[2,5,12]]},{"name":"Sable Narthos","cls":33,"race":7,"level":15,"skills":{"5":1,"11":1,"14":3,"16":5},"buildings":[0,4,8,9,10,11,12,13,14,20],"ret":[[8,3,8],[7,4,10],[7,5,12]]},{"name":"Zedrax Gor","cls":11,"race":8,"level":15,"skills":{"7":4,"11":1,"12":3,"16":3},"buildings":[0,4,8,9,10,11,12,13,17],"ret":[[7,4,8],[9,2,10],[7,5,12]]},{"name":"Andor Denthor IV","cls":0,"race":0,"level":20,"skills":{"0":3,"6":1,"8":7,"9":7},"buildings":[0,4,8,9,10,11,22],"ret":[[9,3,12],[1,4,14],[1,5,16]]},{"name":"Anselm Angord III","cls":24,"race":8,"level":20,"skills":{"0":3,"1":5,"6":3,"15":6},"buildings":[0,4,9,13,14,17,19,21],"ret":[[8,4,12],[7,4,14],[7,5,16]]},{"name":"Anton Enrik V","cls":7,"race":0,"level":20,"skills":{"2":4,"7":6,"12":10},"buildings":[0,4,8,9,10,12,13,14],"ret":[[0,2,12],[0,4,14],[1,5,16]]},{"name":"Christof Delnar III","cls":6,"race":1,"level":20,"skills":{"0":3,"6":3,"7":6,"12":5},"buildings":[0,4,8,9,10,12,13,14],"ret":[[2,2,12],[2,4,14],[2,5,16]]},{"name":"Denrak Santhas II","cls":5,"race":6,"level":20,"skills":{"8":3,"9":4,"11":5,"16":6},"buildings":[0,4,8,9,10,13,21],"ret":[[7,4,12],[7,4,14],[6,5,16]]},{"name":"Frasrik Bordo IV","cls":28,"race":1,"level":20,"skills":{"1":6,"11":1,"15":15},"buildings":[0,4,9,13,14,19],"ret":[[1,3,12],[2,4,14],[0,5,16]]},{"name":"Khaz Draktor III","cls":14,"race":2,"level":20,"skills":{"3":3,"10":6,"13":10},"buildings":[0,4,9,10,11,12,13,14,15],"ret":[[3,4,12],[3,4,14],[2,5,16]]},{"name":"Kriztor K'Tell II","cls":12,"race":2,"level":20,"skills":{"0":3,"3":4,"6":3,"13":6},"buildings":[0,4,8,10,11,12,13,14,15],"ret":[[1,2,12],[1,4,14],[3,5,16]]},{"name":"Soctora Solin III","cls":35,"race":7,"level":20,"skills":{"5":1,"11":5,"16":15},"buildings":[0,4,10,11,13,14,20],"ret":[[7,4,12],[7,4,14],[8,5,16]]},{"name":"Tiberia Noraga II","cls":23,"race":7,"level":20,"skills":{"4":4,"11":1,"14":5,"16":6},"buildings":[0,4,9,10,11,12,13,16,22],"ret":[[8,4,12],[7,3,14],[8,5,16]]},{"name":"Vildor Drak V","cls":22,"race":6,"level":20,"skills":{"4":1,"11":5,"14":4,"15":6},"buildings":[0,4,8,9,11,12,13,19,22],"ret":[[7,2,12],[7,4,14],[5,5,16]]},{"name":"Zeldok Krand II","cls":30,"race":5,"level":20,"skills":{"0":3,"5":1,"6":5,"16":6},"buildings":[0,4,8,9,10,11,13,14,19,20],"ret":[[6,4,12],[5,3,14],[4,5,16]]}],"units":[[[5,10,2,10,1,30,1,3],[4,9,4,1,1,17,1,2],[8,16,8,32,1,34,1,5],[3,15,12,31,1,0,0,0],[11,20,20,4,1,19,1,5],[10,18,0,22,1,0,0,0]],[[4,10,2,17,1,2,1,3],[5,7,4,1,1,31,1,3],[7,15,8,34,1,59,1,2],[2,18,12,31,1,0,0,0],[10,19,16,25,1,30,1,5],[8,20,0,22,1,0,0,0]],[[5,13,2,26,1,6,1,2],[5,12,4,1,1,20,1,2],[6,22,12,7,1,2,1,5],[5,16,10,31,1,0,0,0],[7,30,16,38,1,7,1,5],[8,24,0,22,1,0,0,0]],[[4,8,2,30,1,37,1,3],[6,10,6,28,1,11,1,5],[9,18,12,5,1,12,1,5],[8,20,14,31,1,0,0,0],[11,21,20,7,1,36,1,3],[10,22,0,15,1,0,0,0]],[[4,9,1,35,1,13,1,2],[6,12,3,5,1,41,1,2],[8,15,5,11,1,34,1,3],[4,16,8,31,1,0,0,0],[10,20,20,27,3,0,0,0],[9,20,0,15,1,0,0,0]],[[5,9,2,21,1,38,1,2],[5,13,4,9,1,23,1,5],[9,14,8,33,1,3,1,5],[3,10,12,31,1,0,0,0],[12,21,20,8,3,0,0,0],[8,23,0,15,1,0,0,0]],[[5,9,1,27,1,14,1,2],[6,11,3,3,1,17,1,3],[8,15,10,25,1,34,1,3],[4,12,8,31,1,1,1,2],[9,19,16,36,1,29,1,5],[8,20,0,15,1,0,0,0]],[[4,8,2,35,1,29,1,3],[5,9,4,37,1,21,1,3],[6,19,8,16,1,35,1,5],[5,11,12,31,1,0,0,0],[9,23,20,24,1,27,1,5],[10,22,0,15,1,0,0,0]],[[4,13,2,17,1,18,1,3],[6,16,8,11,3,0,0,0],[9,20,12,36,3,0,0,0],[3,15,10,31,1,16,1,3],[12,22,20,16,3,0,0,0],[9,21,0,22,1,0,0,0]],[[3,8,3,1,1,30,1,2],[5,9,2,14,1,23,1,3],[9,14,4,34,1,34,2,2],[7,15,10,19,1,32,1,5],[8,27,20,38,1,31,1,3],[10,18,0,22,1,0,0,0]]],"items":[null,["Grotesque Helm",0,0,36,1],["Helm of Sight",0,0,30,2],["Ruby Helm",0,0,16,1],["Helm of Speed",0,0,34,1],["Gladiator's Helm",0,0,39,2],["Warrior's Helm",0,0,39,1],["Archer's Helm",0,0,1,2],["Helm of Night",0,0,15,1],["Elven Crown",0,0,22,1],["Helm of Seeking",0,0,29,2],["Helm of Truth",0,0,30,2],["Helm of Life",0,0,40,2],["Knight's Helm",0,0,39,2],["Lysean Crown",1,0,20,4],["Kinslayer Helm",1,0,21,3],["Medusa Helm",1,0,9,3],["Witch's Crown",1,0,8,3],["Scorpion Helm",1,0,27,4],["Helm of War",1,0,39,3],["Crown of Etheria",2,0,19,5],["Helm of Sartek",2,0,8,5],["Vampiric Blade",0,1,37,1],["Oaken Staff",0,1,39,2],["Bloodkrys",0,1,40,3],["Sword of the Golem",0,1,7,3],["Assassin's Blade",0,1,3,2],["Axe of Malice",0,1,5,2],["Rod of Building",0,1,6,2],["Mace of Crushing",0,1,7,1],["Paladin's Blade",0,1,10,2],["Giantblade",0,1,18,2],["Wand of Healing",0,1,19,2],["Doubleblade",0,1,24,1],["Orcslayer",0,1,26,2],["Dagger of Venom",0,1,27,2],["Vampiric Blade",0,1,37,1],["Darksword",0,1,39,1],["Bow of Accuracy",0,1,1,1],["Redblade",0,1,39,1],["Sword of Ankh",0,1,39,1],["Bow of Eldros",1,1,1,3],["Axe of Slaying",1,1,3,3],["Staff of Ruling",1,1,22,3],["Staff of Striking",1,1,17,3],["Mace of Disruption",1,1,10,5],["Dragonblade",1,1,12,5],["Staff of Striking",1,1,17,3],["Stormblade",1,1,18,5],["Flail of Madness",1,1,24,3],["Wand of Negation",1,1,25,3],["Lightblade",1,1,39,3],["Bow of Brianna",2,1,1,5],["Sword of Sirian",2,1,32,5],["Titan's Maul",2,1,7,5],["Sword of Etheria",2,1,4,5],["Melkor's Staff",2,1,16,5],["Armor of Brilliance",0,2,23,1],["Dwarven Mail",0,2,14,2],["Elven Mail",0,2,13,2],["Blessed Armor",0,2,4,1],["Aelfwine's Armor",0,2,10,2],["Midnight Armor",0,2,15,2],["Shining Armor",0,2,17,1],["Armor of Warding",0,2,38,1],["Druid's Necklace",0,2,28,1],["Azrak's Armor",0,2,40,2],["Necklace of Missiles",0,2,1,2],["Merchant's Jewels",1,2,20,4],["Healer's Torc",1,2,19,3],["Dragonscale Armor",1,2,2,3],["Holy Mail",1,2,4,2],["Daemongold Armor",1,2,40,5],["Antharg's Armor",2,2,11,5],["Mithril Mail",2,2,2,5],["Armor of Etheria",2,2,38,5],["Ring of Regeneration",0,3,28,1],["Elspeth's Ring",0,3,19,1],["Cursed Shield",0,3,8,1],["Basilisk Shield",0,3,9,1],["Banner of Plague",0,3,11,2],["Dragon Banner",0,3,12,2],["Ruby Ring",0,3,16,1],["Golden Ring",0,3,20,2],["Banner of Might",0,3,22,1],["Warder's Shield",0,3,38,1],["Shield of Negation",0,3,25,1],["Ring of Darkness",0,3,36,1],["Ring of Sight",0,3,30,2],["Ring of Taunting",0,3,35,2],["Ring of Health",0,3,40,2],["Boots of Agility",0,3,39,1],["Ring of Trolls",1,3,28,2],["Ring of Building",1,3,6,4],["Banner of Rage",1,3,5,3],["Orb of Fire",1,3,16,3],["Albion's Shield",1,3,38,3],["Boots of Speed",1,3,34,3],["Boots of Dancing",1,3,35,4],["Orb of Etheria",2,3,30,5],["Ring of Doom",2,3,36,5],["Dragonwizard's Orb",1,3,8,3],["Greenblade's Sword",1,1,12,5],["Crown of KGB",1,0,56,2],["Moonwine Cup",0,3,57,3],["Heathen's Hammer",0,1,31,1],["WizIce's Robe",1,2,23,5],["Medal of Valor",1,2,60,5],["Beedub's Horn",1,3,52,1],["Figurine of Kor",1,3,58,1],["Golden Chest",0,3,50,2],["Paladin's Armor",0,2,61,1],["Cross of Power",1,1,61,2],["Gloves of Skill",0,3,62,1],["Mask of Vulcan",1,0,62,2],["Sheppards's Staff",0,1,63,1],["Four Leaf Clover",1,3,63,2],["Summoning Orb",0,3,64,1],["Daemon's Heart",1,3,64,2],["Tome of Necromancy",0,3,65,1],["Talking Skull",1,3,65,2],["Daemonic CrossBow",0,1,59,2],["Hero's Torch",1,1,66,5],["Ranger's Cloak",0,2,49,1],["Ring of Escape",2,3,68,1],["A Kings Ransom",1,3,67,1],["Dwarven Ale",0,3,73,2]],"abn":{"1":"Archery","2":"Armor","3":"Assassin","4":"Bless","5":"Bloodlust","7":"Crushing Blow","8":"Curse","9":"Death Gaze","10":"Deathslayer","11":"Disease","12":"Dragonslayer","13":"Dwarfslayer","14":"Elfslayer","15":"Fear","16":"Fire","17":"First Strike","18":"Giantslayer","19":"Heal","21":"Manslayer","22":"Leadership","23":"Magic Immunity","24":"Multi-attack","25":"Negate","26":"Orcslayer","27":"Poison","28":"Regeneration","30":"Scouting","31":"Siege","32":"Smite Evil","33":"Smite Good","35":"Taunt","36":"Terror","37":"Vampirism","38":"Warding","39":"Combat","40":"Life","59":"Daemonslayer","66":"Monsterslayer","34":"Speed","6":"Build","20":20,"41":"Extra Tough","29":29,"56":"Mana Regeneration","57":"Maximum Mana","60":"Combat XP Bonus","52":"Morale","58":"Chaos","50":"City Gold","61":"Divine Magic","62":"Rune Magic","63":"Nature Magic","64":"Summoning Magic","65":"Necromancy","49":"Move Bonus","68":"Escape","67":"Fealty","73":"Recruit Allies"},"rec":{"weak":30,"builds":{"0":{"picks":["b17","s9","s9","s9","s9","s9","s9","s9","s9","s9","b19","b8","b9","b10","b11","b22","b21","s6","s6","s6","s6","s6","s6","s6","s6","b12","b16","s8","s8","s8","s8","s8","s8","s8","s8","s8","b5","b6","b18","b13","s0","s0","s0","s0","s0","s0","s0","s0","s0","b20","b1","b2","b3","b7","s6","b14","b15"],"weakAt":39},"1":{"picks":["b13","b17","s9","s9","s9","s9","s9","s9","s9","s9","s9","b19","b8","b9","b10","b11","b22","b21","b12","b16","s8","s8","s8","s8","s8","s8","s8","s8","s8","s12","s12","s12","b5","b6","b18","b14","b15","s2","s2","s2","s2","s2","s2","s2","s2","s2","s12","s12","s12","s12","s12","s12","b20","b1","b2","b3","b7"],"weakAt":35},"2":{"picks":["b13","b17","s9","s9","s9","s9","s9","s9","s9","s9","s9","b19","b8","b9","b10","b11","b22","b21","b12","b16","s8","s8","s8","s8","s8","s8","s8","s8","s8","s13","s13","s13","b5","b6","b18","b14","b15","s10","s10","s10","s10","s10","s10","s10","s10","s10","s13","s13","s13","s13","s13","s13","b20","b1","b2","b3","b7"],"weakAt":35},"3":{"picks":["b13","b17","s9","s9","s9","s9","s9","s9","s9","s9","s9","b19","b8","b9","b10","b11","b22","b21","b12","b16","s8","s8","s8","s8","s8","s8","s8","s8","s8","s14","s14","s14","b5","b6","b18","s11","s11","s11","s11","s11","s11","s11","s11","b14","b15","s14","s14","s14","s14","s14","s14","b20","s11","b1","b2","b3","b7"],"weakAt":43},"4":{"picks":["b13","b17","s9","s9","s9","s9","s9","s9","s9","s9","s9","b19","b8","b9","b10","b11","b22","b21","b12","b16","s8","s8","s8","s8","s8","s8","s8","s8","s8","s15","s15","s15","b5","b6","b18","s11","s11","s11","s11","s11","s11","s11","s11","b14","b15","s15","s15","s15","s15","s15","s15","b20","s11","b1","b2","b3","b7"],"weakAt":43},"5":{"picks":["b13","b17","s9","s9","s9","s9","s9","s9","s9","s9","s9","b19","b8","b9","b10","b11","b22","b21","b12","b16","s8","s8","s8","s8","s8","s8","s8","s8","s8","s16","s16","s16","b5","b6","b18","s11","s11","s11","s11","s11","s11","s11","s11","b14","b15","s16","s16","s16","s16","s16","s16","b20","s11","b1","b2","b3","b7"],"weakAt":43},"6":{"picks":["b12","b13","b14","b11","b16","b10","b8","s12","s12","s12","b9","b17","s6","s6","s6","s6","s6","s6","s6","s6","b19","b20","b21","s12","s12","s12","s12","s12","s12","s7","s7","s7","s7","s7","s7","s7","s7","s7","b15","b22","s0","s0","s0","s0","s0","s0","s0","s0","s0","b18","b1","b2","b3","b5","b6","b7","s6"],"weakAt":38},"7":{"picks":["b12","b13","b14","b11","b16","b10","b8","b9","b17","b19","b20","b21","s12","s12","s12","s12","s12","s12","s12","s7","s7","s7","s7","s7","s7","s7","s7","s7","b15","b22","s2","s2","s2","s2","s2","s2","s2","s2","s2","b18","b1","b2","b3","b5","b6","b7","s12","s12","s12"],"weakAt":28},"8":{"picks":["b12","b13","b14","b11","b16","b10","b8","s12","s12","s12","b9","b17","b19","b20","b21","s12","s12","s12","s12","s12","s12","s13","s13","s13","s7","s7","s7","s7","s7","s7","s7","s7","s7","b15","b22","s10","s10","s10","s10","s10","s10","s10","s10","s10","s13","s13","s13","s13","s13","s13","b18","b1","b2","b3","b5","b6","b7"],"weakAt":33},"9":{"picks":["b12","b13","b14","b11","b16","b10","b8","s12","s12","s12","b9","b17","b19","b20","b21","s12","s12","s12","s12","s12","s12","s14","s14","s14","s7","s7","s7","s7","s7","s7","s7","s7","s7","s11","s11","s11","s11","s11","s11","s11","s11","b15","b22","s14","s14","s14","s14","s14","s14","b18","s11","b1","b2","b3","b5","b6","b7"],"weakAt":41},"10":{"picks":["b12","b13","b14","b11","b16","b10","b8","s12","s12","s12","b9","b17","b19","b20","b21","s12","s12","s12","s12","s12","s12","s15","s15","s15","s7","s7","s7","s7","s7","s7","s7","s7","s7","s11","s11","s11","s11","s11","s11","s11","s11","b15","b22","s15","s15","s15","s15","s15","s15","b18","s11","b1","b2","b3","b5","b6","b7"],"weakAt":41},"11":{"picks":["b12","b13","b14","b11","b16","b10","b8","s12","s12","s12","b9","b17","b19","b20","b21","s12","s12","s12","s12","s12","s12","s16","s16","s16","s7","s7","s7","s7","s7","s7","s7","s7","s7","s11","s11","s11","s11","s11","s11","s11","s11","b15","b22","s16","s16","s16","s16","s16","s16","b18","s11","b1","b2","b3","b5","b6","b7"],"weakAt":41},"12":{"picks":["b13","b14","b15","b18","b9","b12","b22","b10","b17","s13","s13","s13","b11","s3","s3","s3","s3","s3","s3","s3","s3","s3","b20","b21","s6","s6","s6","s6","s6","s6","s6","s6","s13","s13","s13","s13","s13","s13","b16","b8","s0","s0","s0","s0","s0","s0","s0","s0","s0","b19","b1","b2","b3","b5","b6","b7","s6"],"weakAt":38},"13":{"picks":["b13","b14","b15","b18","b9","b12","b22","b10","b17","s13","s13","s13","b11","s3","s3","s3","s3","s3","s3","s3","s3","s3","b20","b21","s13","s13","s13","s13","s13","s13","s12","s12","s12","b16","b8","s2","s2","s2","s2","s2","s2","s2","s2","s2","s12","s12","s12","s12","s12","s12","b19","b1","b2","b3","b5","b6","b7"],"weakAt":33},"14":{"picks":["b13","b14","b15","b18","b9","b12","b22","b10","b17","b11","s3","s3","s3","s3","s3","s3","s3","s3","s3","b20","b21","s13","s13","s13","s13","s13","s13","s13","b16","b8","s10","s10","s10","s10","s10","s10","s10","s10","s10","b19","b1","b2","b3","b5","b6","b7","s13","s13","s13"],"weakAt":28},"15":{"picks":["b13","b14","b15","b18","b9","b12","b22","b10","b17","s13","s13","s13","b11","s3","s3","s3","s3","s3","s3","s3","s3","s3","b20","b21","s13","s13","s13","s13","s13","s13","s14","s14","s14","s11","s11","s11","s11","s11","s11","s11","s11","b16","b8","s14","s14","s14","s14","s14","s14","b19","s11","b1","b2","b3","b5","b6","b7"],"weakAt":41},"16":{"picks":["b13","b14","b15","b18","b9","b12","b22","b10","b17","s13","s13","s13","b11","s3","s3","s3","s3","s3","s3","s3","s3","s3","b20","b21","s13","s13","s13","s13","s13","s13","s15","s15","s15","s11","s11","s11","s11","s11","s11","s11","s11","b16","b8","s15","s15","s15","s15","s15","s15","b19","s11","b1","b2","b3","b5","b6","b7"],"weakAt":41},"17":{"picks":["b13","b14","b15","b18","b9","b12","b22","b10","b17","s13","s13","s13","b11","s3","s3","s3","s3","s3","s3","s3","s3","s3","b20","b21","s13","s13","s13","s13","s13","s13","s16","s16","s16","s11","s11","s11","s11","s11","s11","s11","s11","b16","b8","s16","s16","s16","s16","s16","s16","b19","s11","b1","b2","b3","b5","b6","b7"],"weakAt":41},"18":{"picks":["b9","b13","b19","b10","b12","b11","s14","s14","s14","b8","b16","b22","s6","s6","s6","s6","s6","s6","s6","s6","b21","s14","s14","s14","s14","s14","s14","b5","b6","b18","s4","s4","s4","s4","s4","s4","s4","s4","s4","b14","b15","b17","s0","s0","s0","s0","s0","s0","s0","s0","s0","b20","b1","b2","b3","b7","s6"],"weakAt":30},"19":{"picks":["b9","b13","b19","b10","b12","b11","s14","s14","s14","b8","b16","b22","b21","s14","s14","s14","s14","s14","s14","s12","s12","s12","b5","b6","b18","s4","s4","s4","s4","s4","s4","s4","s4","s4","b14","b15","b17","s2","s2","s2","s2","s2","s2","s2","s2","s2","s12","s12","s12","s12","s12","s12","b20","b1","b2","b3","b7"],"weakAt":25},"20":{"picks":["b9","b13","b19","b10","b12","b11","s14","s14","s14","b8","b16","b22","b21","s14","s14","s14","s14","s14","s14","s13","s13","s13","b5","b6","b18","s4","s4","s4","s4","s4","s4","s4","s4","s4","b14","b15","b17","s10","s10","s10","s10","s10","s10","s10","s10","s10","s13","s13","s13","s13","s13","s13","b20","b1","b2","b3","b7"],"weakAt":25},"21":{"picks":["b9","b13","b19","b10","b12","b11","b8","b16","b22","b21","s14","s14","s14","s14","s14","s14","s14","s11","s11","s11","s11","s11","s11","s11","s11","b5","b6","b18","s4","s4","s4","s4","s4","s4","s4","s4","s4","b14","b15","b17","b20","s11","b1","b2","b3","b7","s14","s14","s14"],"weakAt":28},"22":{"picks":["b9","b13","b19","b10","b12","b11","s14","s14","s14","b8","b16","b22","b21","s14","s14","s14","s14","s14","s14","s15","s15","s15","s11","s11","s11","s11","s11","s11","s11","s11","b5","b6","b18","s4","s4","s4","s4","s4","s4","s4","s4","s4","b14","b15","b17","s15","s15","s15","s15","s15","s15","b20","s11","b1","b2","b3","b7"],"weakAt":33},"23":{"picks":["b9","b13","b19","b10","b12","b11","s14","s14","s14","b8","b16","b22","b21","s14","s14","s14","s14","s14","s14","s16","s16","s16","s11","s11","s11","s11","s11","s11","s11","s11","b5","b6","b18","s4","s4","s4","s4","s4","s4","s4","s4","s4","b14","b15","b17","s16","s16","s16","s16","s16","s16","b20","s11","b1","b2","b3","b7"],"weakAt":33},"24":{"picks":["b13","b14","b16","b11","b19","b8","b17","b9","b10","s15","s15","s15","s1","s1","s1","s1","s1","b22","s6","s6","s6","s6","s6","s6","s6","s6","b12","b18","b21","s15","s15","s15","s15","s15","s15","b15","s1","s1","s1","s1","s0","s0","s0","s0","s0","s0","s0","s0","s0","b20","b1","b2","b3","b5","b6","b7","s6"],"weakAt":35},"25":{"picks":["b13","b14","b16","b11","b19","b8","b17","b9","b10","s15","s15","s15","s1","s1","s1","s1","s1","b22","b12","b18","b21","s15","s15","s15","s15","s15","s15","s12","s12","s12","b15","s1","s1","s1","s1","s2","s2","s2","s2","s2","s2","s2","s2","s2","s12","s12","s12","s12","s12","s12","b20","b1","b2","b3","b5","b6","b7"],"weakAt":30},"26":{"picks":["b13","b14","b16","b11","b19","b8","b17","b9","b10","s15","s15","s15","s1","s1","s1","s1","s1","b22","b12","b18","b21","s15","s15","s15","s15","s15","s15","s13","s13","s13","b15","s1","s1","s1","s1","s10","s10","s10","s10","s10","s10","s10","s10","s10","s13","s13","s13","s13","s13","s13","b20","b1","b2","b3","b5","b6","b7"],"weakAt":30},"27":{"picks":["b13","b14","b16","b11","b19","b8","b17","b9","b10","s15","s15","s15","s1","s1","s1","s1","s1","b22","b12","b18","b21","s15","s15","s15","s15","s15","s15","s14","s14","s14","s11","s11","s11","s11","s11","s11","s11","s11","b15","s1","s1","s1","s1","s14","s14","s14","s14","s14","s14","b20","s11","b1","b2","b3","b5","b6","b7"],"weakAt":38},"28":{"picks":["b13","b14","b16","b11","b19","b8","b17","b9","b10","s1","s1","s1","s1","s1","b22","b12","b18","b21","s15","s15","s15","s15","s15","s15","s15","s11","s11","s11","s11","s11","s11","s11","s11","b15","s1","s1","s1","s1","b20","s11","b1","b2","b3","b5","b6","b7","s15","s15","s15"],"weakAt":33},"29":{"picks":["b13","b14","b16","b11","b19","b8","b17","b9","b10","s15","s15","s15","s1","s1","s1","s1","s1","b22","b12","b18","b21","s15","s15","s15","s15","s15","s15","s16","s16","s16","s11","s11","s11","s11","s11","s11","s11","s11","b15","s1","s1","s1","s1","s16","s16","s16","s16","s16","s16","b20","s11","b1","b2","b3","b5","b6","b7"],"weakAt":38},"30":{"picks":["b13","b14","b11","b19","b20","b8","b9","b12","b10","s16","s16","s16","b22","s6","s6","s6","s6","s6","s6","s6","s6","b16","b21","s16","s16","s16","s16","s16","s16","b15","b17","s0","s0","s0","s0","s0","s0","s0","s0","s0","s5","s5","s5","s5","s5","s5","s5","s5","s5","b18","b1","b2","b3","b5","b6","b7","s6"],"weakAt":29},"31":{"picks":["b13","b14","b11","b19","b20","b8","b9","b12","b10","s16","s16","s16","b22","b16","b21","s16","s16","s16","s16","s16","s16","s12","s12","s12","b15","b17","s2","s2","s2","s2","s2","s2","s2","s2","s2","s5","s5","s5","s5","s5","s5","s5","s5","s5","s12","s12","s12","s12","s12","s12","b18","b1","b2","b3","b5","b6","b7"],"weakAt":24},"32":{"picks":["b13","b14","b11","b19","b20","b8","b9","b12","b10","s16","s16","s16","b22","b16","b21","s16","s16","s16","s16","s16","s16","s13","s13","s13","b15","b17","s5","s5","s5","s5","s5","s5","s5","s5","s5","s10","s10","s10","s10","s10","s10","s10","s10","s10","s13","s13","s13","s13","s13","s13","b18","b1","b2","b3","b5","b6","b7"],"weakAt":24},"33":{"picks":["b13","b14","b11","b19","b20","b8","b9","b12","b10","s16","s16","s16","b22","b16","b21","s16","s16","s16","s16","s16","s16","s14","s14","s14","s11","s11","s11","s11","s11","s11","s11","s11","b15","b17","s5","s5","s5","s5","s5","s5","s5","s5","s5","s14","s14","s14","s14","s14","s14","b18","s11","b1","b2","b3","b5","b6","b7"],"weakAt":32},"34":{"picks":["b13","b14","b11","b19","b20","b8","b9","b12","b10","s16","s16","s16","b22","b16","b21","s16","s16","s16","s16","s16","s16","s15","s15","s15","s11","s11","s11","s11","s11","s11","s11","s11","b15","b17","s5","s5","s5","s5","s5","s5","s5","s5","s5","s15","s15","s15","s15","s15","s15","b18","s11","b1","b2","b3","b5","b6","b7"],"weakAt":32},"35":{"picks":["b13","b14","b11","b19","b20","b8","b9","b12","b10","b22","b16","b21","s16","s16","s16","s16","s16","s16","s16","s11","s11","s11","s11","s11","s11","s11","s11","b15","b17","s5","s5","s5","s5","s5","s5","s5","s5","s5","b18","s11","b1","b2","b3","b5","b6","b7","s16","s16","s16"],"weakAt":27}},"spell":{"0":{"score":49,"top":["Heroic Expertise","Heroic Presence","Heroes Feast","Heroes Mount","Heroic Strike"],"overall":56,"rank":36},"1":{"score":62,"top":["Heal","Inspiration","Prosperity","Endurance","Heroic Expertise","Paladin"],"overall":63,"rank":16},"2":{"score":62,"top":["Strength","Doomstones","Earth Spirit","Pathfinding","Heroic Expertise","Heroic Presence"],"overall":63,"rank":17},"3":{"score":63,"top":["Thorns","Bounty","Venom","Growth","Heroic Expertise","Pegasus"],"overall":64,"rank":9},"4":{"score":56,"top":["Pyrohydra","Hellfire","Heroic Expertise","Soulharvest","Ring of Fire","Heroic Presence"],"overall":60,"rank":33},"5":{"score":59,"top":["Skeleton Horde","Deathplague","Raise Dead","Heroic Expertise","Unholy Armor","Heroic Presence"],"overall":62,"rank":25},"6":{"score":70,"top":["Altar of Battle","Heal","Archangel","Inspiration","Prosperity","Endurance"],"overall":61,"rank":31},"7":{"score":70,"top":["Altar of Battle","Heal","Archangel","Inspiration","Prosperity","Endurance"],"overall":61,"rank":32},"8":{"score":76,"top":["Strength","Altar of Battle","Heal","Archangel","Inspiration","Doomstones"],"overall":65,"rank":8},"9":{"score":75,"top":["Altar of Battle","Thorns","Heal","Archangel","Inspiration","Bounty"],"overall":64,"rank":13},"10":{"score":72,"top":["Altar of Battle","Heal","Archangel","Inspiration","Pyrohydra","Prosperity"],"overall":63,"rank":21},"11":{"score":73,"top":["Altar of Battle","Heal","Archangel","Skeleton Horde","Inspiration","Deathplague"],"overall":63,"rank":22},"12":{"score":65,"top":["Strength","Doomstones","Meteor Storm","Earth Spirit","Pathfinding","Altar of Stone"],"overall":61,"rank":28},"13":{"score":71,"top":["Strength","Heal","Inspiration","Doomstones","Meteor Storm","Prosperity"],"overall":64,"rank":10},"14":{"score":65,"top":["Strength","Doomstones","Meteor Storm","Earth Spirit","Pathfinding","Altar of Stone"],"overall":61,"rank":29},"15":{"score":72,"top":["Strength","Thorns","Doomstones","Bounty","Meteor Storm","Venom"],"overall":65,"rank":5},"16":{"score":68,"top":["Strength","Doomstones","Pyrohydra","Meteor Storm","Earth Spirit","Pathfinding"],"overall":63,"rank":18},"17":{"score":70,"top":["Strength","Skeleton Horde","Doomstones","Meteor Storm","Deathplague","Raise Dead"],"overall":64,"rank":11},"18":{"score":74,"top":["Tentacles","Thorns","Nature's Feast","Call of Kargoth","Bounty","Venom"],"overall":62,"rank":27},"19":{"score":76,"top":["Tentacles","Thorns","Heal","Nature's Feast","Call of Kargoth","Inspiration"],"overall":64,"rank":14},"20":{"score":77,"top":["Strength","Tentacles","Thorns","Nature's Feast","Call of Kargoth","Doomstones"],"overall":64,"rank":15},"21":{"score":74,"top":["Tentacles","Thorns","Nature's Feast","Call of Kargoth","Bounty","Venom"],"overall":60,"rank":35},"22":{"score":75,"top":["Tentacles","Thorns","Nature's Feast","Call of Kargoth","Pyrohydra","Bounty"],"overall":63,"rank":23},"23":{"score":75,"top":["Tentacles","Thorns","Nature's Feast","Skeleton Horde","Call of Kargoth","Bounty"],"overall":63,"rank":24},"24":{"score":74,"top":["Gate","Pyrohydra","Doombat","Altar of Fire","Soulharvest","Hellfire"],"overall":65,"rank":6},"25":{"score":79,"top":["Gate","Pyrohydra","Doombat","Heal","Altar of Fire","Inspiration"],"overall":68,"rank":4},"26":{"score":80,"top":["Gate","Strength","Pyrohydra","Doombat","Altar of Fire","Doomstones"],"overall":69,"rank":1},"27":{"score":80,"top":["Gate","Pyrohydra","Doombat","Thorns","Altar of Fire","Bounty"],"overall":69,"rank":2},"28":{"score":74,"top":["Gate","Pyrohydra","Doombat","Altar of Fire","Soulharvest","Hellfire"],"overall":65,"rank":7},"29":{"score":81,"top":["Gate","Skeleton Horde","Pyrohydra","Doombat","Raise Dead","Altar of Fire"],"overall":69,"rank":3},"30":{"score":66,"top":["Legion of Doom","Skeleton Horde","Deathplague","Raise Dead","Bane","Heroic Expertise"],"overall":61,"rank":30},"31":{"score":71,"top":["Legion of Doom","Heal","Skeleton Horde","Inspiration","Deathplague","Raise Dead"],"overall":63,"rank":19},"32":{"score":73,"top":["Strength","Legion of Doom","Skeleton Horde","Doomstones","Deathplague","Raise Dead"],"overall":64,"rank":12},"33":{"score":72,"top":["Legion of Doom","Thorns","Skeleton Horde","Bounty","Deathplague","Venom"],"overall":63,"rank":20},"34":{"score":69,"top":["Legion of Doom","Skeleton Horde","Pyrohydra","Deathplague","Raise Dead","Bane"],"overall":62,"rank":26},"35":{"score":66,"top":["Legion of Doom","Skeleton Horde","Deathplague","Raise Dead","Bane","Heroic Expertise"],"overall":60,"rank":34}},"styles":{"caster":{"0":"TIJKRjjjjjjjjjLWVggggggggMQiiiiiiiiiNFGSaaaaaaaaaUBCDHgOP","1":"NTIJKRjjjjjjjjjmmmLWOPVMQiiiiiiiiimmFGScccccccccmmmmUBCDH","2":"NTIJKRjjjjjjjjjnnnLWOPVMQiiiiiiiiinnFGSnnnnkkkkkkkkkUBCDH","3":"NTIJKRjjjjjjjjjoooLWOPVllllllllMQiiiiiiiiiooFGSoooolUBCDH","4":"NTIJKRjjjjjjjjjpppLWOPVllllllllMQiiiiiiiiippFGSpppplUBCDH","5":"NTIJKRjjjjjjjjjqqqLWOPVllllllllMQiiiiiiiiiqqFGSqqqqlUBCDH","6":"MNOmmmLQKmmmmmmIJRggggggggTUVhhhhhhhhhPWaaaaaaaaaSBCDFGHg","7":"MNOLQKmmmmmmmIJRTUVhhhhhhhhhPWcccccccccSBCDFGHmmm","8":"MNOmmmLQKmmmmmmnnnIJRTUVhhhhhhhhhPWnnnnnnkkkkkkkkkSBCDFGH","9":"MNOmmmLQKmmmmmmoooIJRllllllllTUVhhhhhhhhhPWoooooolSBCDFGH","10":"MNOmmmLQKmmmmmmpppIJRllllllllTUVhhhhhhhhhPWpppppplSBCDFGH","11":"MNOmmmLQKmmmmmmqqqIJRllllllllTUVhhhhhhhhhPWqqqqqqlSBCDFGH","12":"NOPnnnJMWSnnnnnnKRLdddddddddUVggggggggQIaaaaaaaaaTBCDFGHg","13":"NOPnnnJMWSnnnnnnmmmKRLdddddddddUVQmmIcccccccccmmmmTBCDFGH","14":"NOPJMWSnnnnnnnKRLdddddddddUVQIkkkkkkkkkTBCDFGHnnn","15":"NOPnnnJMWSnnnnnnoooKRLdddddddddUVllllllllQooIoooolTBCDFGH","16":"NOPnnnJMWSnnnnnnpppKRLdddddddddUVllllllllQppIpppplTBCDFGH","17":"NOPnnnJMWSnnnnnnqqqKRLdddddddddUVllllllllQqqIqqqqlTBCDFGH","18":"JNoooTKMooooooLIQOPWggggggggVFGSeeeeeeeeeRaaaaaaaaaUBCDHg","19":"JNoooTKMoooooommmLIQOPWVFGSeeeeeeeeeRmmcccccccccmmmmUBCDH","20":"JNoooTKMoooooonnnLIQOPWVFGSeeeeeeeeeRnnnnnnkkkkkkkkkUBCDH","21":"JNTKMoooooooLIQOPWllllllllVFGSeeeeeeeeeRlUBCDHooo","22":"JNoooTKMoooooopppLIQOPWllllllllVFGSeeeeeeeeeRpppppplUBCDH","23":"JNoooTKMooooooqqqLIQOPWllllllllVFGSeeeeeeeeeRqqqqqqlUBCDH","24":"NOpppLTbbbbbIRJKQppppppPWggggggggbbbbMSVaaaaaaaaaUBCDFGHg","25":"NOpppLTbbbbbIRJKQppppppmmmPWbbbbMSVmmcccccccccmmmmUBCDFGH","26":"NOpppLTbbbbbIRJKQppppppnnnPWbbbbMSVnnnnnnkkkkkkkkkUBCDFGH","27":"NOpppLTbbbbbIRJKQppppppoooPWbbbbllllllllMSVoooooolUBCDFGH","28":"NOLTbbbbbIRJKQpppppppPWbbbbllllllllMSVlUBCDFGHppp","29":"NOpppLTbbbbbIRJKQppppppqqqPWbbbbllllllllMSVqqqqqqlUBCDFGH","30":"NOqqqLTUIJMqqqqqqKPWggggggggQVRaaaaaaaaafffffffffSBCDFGHg","31":"NOqqqLTUIJMqqqqqqmmmKPWQVRmmcccccccccmmmmfffffffffSBCDFGH","32":"NOqqqLTUIJMqqqqqqnnnKPWQVRnnnnnnfffffffffkkkkkkkkkSBCDFGH","33":"NOqqqLTUIJMqqqqqqoooKPWllllllllQVRooooooffffffffflSBCDFGH","34":"NOqqqLTUIJMqqqqqqpppKPWllllllllQVRppppppffffffffflSBCDFGH","35":"NOLTUIJMqqqqqqqKPWllllllllQVRffffffffflSBCDFGHqqq"},"war":{"0":"TRjjjjjjjjjIJKLWiiiiiiiiiggggggggVMQFGSaaaaaaaaaNUgBCDHOP","1":"TRjjjjjjjjjIJKLWNiiiiiiiiiVMQFGScccccccccmmmOPUmmBCDHmmmm","2":"TRjjjjjjjjjIJKLWNiiiiiiiiiVMQFGSnnnkkkkkkkkkOPUnnBCDHnnnn","3":"TRjjjjjjjjjIJKLWNiiiiiiiiiVMQFGSooollllllllOPUooBCDHooool","4":"TRjjjjjjjjjIJKLWNiiiiiiiiiVMQFGSpppllllllllOPUppBCDHppppl","5":"TRjjjjjjjjjIJKLWNiiiiiiiiiVMQFGSqqqllllllllOPUqqBCDHqqqql","6":"LQKIJMNOgggggggghhhhhhhhhRTUVmmmPWaaaaaaaaammmmmmSgBCDFGH","7":"LQKIJMNOhhhhhhhhhRTUVPWcccccccccmmmmmmmSBCDFGHmmm","8":"LQKIJMNOhhhhhhhhhRTUVmmmPWmmmmmmnnnkkkkkkkkkSnnBCDFGHnnnn","9":"LQKIJMNOhhhhhhhhhRTUVmmmPWmmmmmmooollllllllSooBCDFGHooool","10":"LQKIJMNOhhhhhhhhhRTUVmmmPWmmmmmmpppllllllllSppBCDFGHppppl","11":"LQKIJMNOhhhhhhhhhRTUVmmmPWmmmmmmqqqllllllllSqqBCDFGHqqqql","12":"JSMWKLNOPggggggggRdddddddddUVnnnQIaaaaaaaaannnnnnTgBCDFGH","13":"JSMWKLNOPRdddddddddUVnnnQIcccccccccnnnnnnmmmTmmBCDFGHmmmm","14":"JSMWKLNOPRdddddddddUVQInnnnnnnkkkkkkkkkTBCDFGHnnn","15":"JSMWKLNOPRdddddddddUVnnnQInnnnnnooollllllllTooBCDFGHooool","16":"JSMWKLNOPRdddddddddUVnnnQInnnnnnpppllllllllTppBCDFGHppppl","17":"JSMWKLNOPRdddddddddUVnnnQInnnnnnqqqllllllllTqqBCDFGHqqqql","18":"TKMLIQJNggggggggWFGSVoooeeeeeeeeeRaaaaaaaaaooooooOPUgBCDH","19":"TKMLIQJNWFGSVoooeeeeeeeeeRcccccccccoooooommmOPUmmBCDHmmmm","20":"TKMLIQJNWFGSVoooeeeeeeeeeRoooooonnnkkkkkkkkkOPUnnBCDHnnnn","21":"TKMLIQJNWFGSVeeeeeeeeeRooooooollllllllOPUBCDHlooo","22":"TKMLIQJNWFGSVoooeeeeeeeeeRoooooopppllllllllOPUppBCDHppppl","23":"TKMLIQJNWFGSVoooeeeeeeeeeRooooooqqqllllllllOPUqqBCDHqqqql","24":"LQTIRJKNOVggggggggbbbbbWMSpppbbbbaaaaaaaaappppppPUgBCDFGH","25":"LQTIRJKNOVbbbbbWMSpppbbbbcccccccccppppppmmmPUmmBCDFGHmmmm","26":"LQTIRJKNOVbbbbbWMSpppbbbbppppppnnnkkkkkkkkkPUnnBCDFGHnnnn","27":"LQTIRJKNOVbbbbbWMSpppbbbbppppppooollllllllPUooBCDFGHooool","28":"LQTIRJKNOVbbbbbWMSbbbbpppppppllllllllPUBCDFGHlppp","29":"LQTIRJKNOVbbbbbWMSpppbbbbppppppqqqllllllllPUqqBCDFGHqqqql","30":"TLUIJMKNOggggggggWQVqqqRaaaaaaaaaqqqqqqfffffffffPSgBCDFGH","31":"TLUIJMKNOWQVqqqRcccccccccqqqqqqfffffffffmmmPSmmBCDFGHmmmm","32":"TLUIJMKNOWQVqqqRqqqqqqfffffffffnnnkkkkkkkkkPSnnBCDFGHnnnn","33":"TLUIJMKNOWQVqqqRqqqqqqfffffffffooollllllllPSooBCDFGHooool","34":"TLUIJMKNOWQVqqqRqqqqqqfffffffffpppllllllllPSppBCDFGHppppl","35":"TLUIJMKNOWQVRqqqqqqqfffffffffllllllllPSBCDFGHlqqq"},"economy":{"0":"RjjjjjjjjjTMQIJKLWVggggggggaaaaaaaaaiiiiiiiiiFGSNUBCDHgOP","1":"NRjjjjjjjjjTMQIJKLWVccccccccciiiiiiiiimmmFGSOPmmmmmmUBCDH","2":"NRjjjjjjjjjTMQIJKLWViiiiiiiiinnnkkkkkkFGSkkkOPnnnnnnUBCDH","3":"NRjjjjjjjjjTMQIJKLWViiiiiiiiioooFGSllllllllOPooooooUlBCDH","4":"NRjjjjjjjjjTMQIJKLWViiiiiiiiipppFGSllllllllOPppppppUlBCDH","5":"NRjjjjjjjjjTMQIJKLWViiiiiiiiiqqqFGSllllllllOPqqqqqqUlBCDH","6":"MNOILQTUVKmmmJPWRggggggggmmmmmmaaaaaaaaahhhhhhhhhSBCDFGHg","7":"MNOILQTUVKJPWRmmmmmmmccccccccchhhhhhhhhSBCDFGHmmm","8":"MNOILQTUVKmmmJPWRmmmmmmnnnhhhhhhhhhkkkkkkkkknnnnnnSBCDFGH","9":"MNOILQTUVKmmmJPWRmmmmmmooohhhhhhhhhllllllllooooooSlBCDFGH","10":"MNOILQTUVKmmmJPWRmmmmmmppphhhhhhhhhllllllllppppppSlBCDFGH","11":"MNOILQTUVKmmmJPWRmmmmmmqqqhhhhhhhhhllllllllqqqqqqSlBCDFGH","12":"NOPRdddddddddUVSJKMWnnnLQggggggggnnnnnnIaaaaaaaaaTBCDFGHg","13":"NOPRdddddddddUVSJKMWnnnLQnnnnnnIcccccccccmmmmmmmmmTBCDFGH","14":"NOPRdddddddddUVSJKMWLQnnnnnnnIkkkkkkkkkTBCDFGHnnn","15":"NOPRdddddddddUVSJKMWnnnLQnnnnnnIooollllllllooooooTlBCDFGH","16":"NOPRdddddddddUVSJKMWnnnLQnnnnnnIpppllllllllppppppTlBCDFGH","17":"NOPRdddddddddUVSJKMWnnnLQnnnnnnIqqqllllllllqqqqqqTlBCDFGH","18":"JNLTVKMoooIQRWggggggggooooooaaaaaaaaaFGSeeeeeeeeeOPUBCDHg","19":"JNLTVKMoooIQRWoooooocccccccccmmmFGSeeeeeeeeeOPmmmmmmUBCDH","20":"JNLTVKMoooIQRWoooooonnnkkkkkkFGSkkkeeeeeeeeeOPnnnnnnUBCDH","21":"JNLTVKMIQRWooooooollllllllFGSeeeeeeeeeOPUlBCDHooo","22":"JNLTVKMoooIQRWoooooopppllllllllFGSeeeeeeeeeOPppppppUlBCDH","23":"JNLTVKMoooIQRWooooooqqqllllllllFGSeeeeeeeeeOPqqqqqqUlBCDH","24":"NOQJKLTMSIRpppbbbbbWggggggggVppppppaaaaaaaaaPbbbbUBCDFGHg","25":"NOQJKLTMSIRpppbbbbbWVppppppcccccccccmmmPbbbbmmmmmmUBCDFGH","26":"NOQJKLTMSIRpppbbbbbWVppppppnnnkkkkkkkkkPbbbbnnnnnnUBCDFGH","27":"NOQJKLTMSIRpppbbbbbWVppppppooollllllllPbbbbooooooUlBCDFGH","28":"NOQJKLTMSIRbbbbbWVpppppppllllllllPbbbbUlBCDFGHppp","29":"NOQJKLTMSIRpppbbbbbWVppppppqqqllllllllPbbbbqqqqqqUlBCDFGH","30":"NOKLTUQVIJMqqqRWggggggggqqqqqqaaaaaaaaaPfffffffffSBCDFGHg","31":"NOKLTUQVIJMqqqRWqqqqqqcccccccccmmmPfffffffffmmmmmmSBCDFGH","32":"NOKLTUQVIJMqqqRWqqqqqqnnnkkkkkkkkkPfffffffffnnnnnnSBCDFGH","33":"NOKLTUQVIJMqqqRWqqqqqqooollllllllPfffffffffooooooSlBCDFGH","34":"NOKLTUQVIJMqqqRWqqqqqqpppllllllllPfffffffffppppppSlBCDFGH","35":"NOKLTUQVIJMRWqqqqqqqllllllllPfffffffffSlBCDFGHqqq"}},"skillVal":{"Morale":{"*":[72,"+1 Morale for every stack: 3% chance of an extra strike per point you lead by. Total Morale stops at 15."]},"Chaos":{"odd":[72,"-1 enemy Morale"],"*":[8,"No Morale change. It only lowers how far Chaos can push."]},"Weaponmaster":{"*":[35,"+10% battle XP, and new units start with 1 more XP"]},"Fame":{"*":[25,"+4% ally offer chance and 5% off their cost"]},"Glory":{"*":[25,"+4% hero offer chance and 5% off their cost"]},"Merchant":{"*":[45,"+10% income (building gold is not multiplied), more and cheaper item offers"]},"Anti-Magic":{"*":[22,"+5% chance an enemy spell fails on your stacks"]},"Engineer":{"*":[15,"Cheaper city upgrades and +1 Tower Life"],"4":[30,"Also lets you upgrade a Forge to a Foundry"],"6":[20,"City upgrades are priced one city level lower"],"7":[30,"Also lets you upgrade a Farm to an Inn"],"10":[30,"Also lets you upgrade a Timbermill to a Windmill"]},"Defender":{"odd":[32,"+1 unit Life when defending any city"],"*":[26,"+1 Tower Damage in every city"],"10":[36,"+1 unit Life and +1 Tower Damage in every city"]},"Crusader":{"*":[10,"Only a better siege roll, which needs a Siege unit in the stack"],"4":[40,"+1 unit Life when attacking"],"7":[35,"+1 unit Life when attacking"],"9":[35,"+1 unit Life when attacking"],"6":[75,"+1 Movement"],"10":[75,"+1 Movement"]},"Archmage":{"*":[12,"Only +1 starting and maximum mana"],"5":[85,"+1 mana each turn"],"9":[85,"+1 mana each turn"]},"Gate":{"*":[30,"+1 Life for summoned units"],"5":[65,"Summoned units arrive one level higher"],"6":[70,"+1 Combat for summoned units"],"7":[22,"+1 Life for summoned units"],"8":[22,"+1 Life for summoned units"],"9":[22,"+1 Life for summoned units"],"10":[40,"One more summon level. For an Elemental it goes to Life and Warding, good only against towers."]},"magic-major":{"*":[38,"Arcane spells research 1 turn faster"],"2":[50,"Faster arcane research, and summons away from the capital cost 1 less mana"],"3":[50,"Faster arcane research, and summons away from the capital cost 1 less mana"],"4":[50,"Faster arcane research, and summons away from the capital cost 1 less mana"]},"magic-same":{"*":[38,"Arcane spells research 1 turn faster"],"13":[3,"Arcane research gets slower: 6 turns, from 5 at +12"],"14":[3,"Arcane research stays at 6 turns, slower than at +12"],"15":[10,"Arcane research returns to 5 turns, the same as +12"]},"magic-minor":{"*":[20,"Rare or common spells research 1 turn faster"],"2":[35,"Rare spells 1 turn faster, summons away from the capital 1 mana cheaper"],"3":[35,"Common spells 1 turn faster, summons away from the capital 1 mana cheaper"],"4":[35,"Rare spells 1 turn faster, and the near-capital summon surcharge is gone"],"5":[5,"No research gain. Only helps summons cast more than 20 tiles from the capital."],"6":[30,"Common and rare spells both 1 turn faster"],"7":[5,"No research gain. Only helps summons cast more than 20 tiles from the capital."]}},"bldVal":{"Mana Regeneration +1":[90,25,"+1 mana every turn, wherever you are"],"Morale +1":[72,72,"+1 Morale for every stack: 3% chance of an extra strike per point you lead by"],"Enemy Morale -1":[70,70,"-1 Morale for every enemy"],"Unit Movement +1":[70,70,"+1 Movement for every stack you own"],"Unit Combat +2":[62,62,"+2 Combat, but only for units produced in your capital"],"Production Time -1":[50,50,"Units in your capital are built 1 turn faster"],"Income +50":[50,50,"+50 gold a turn"],"Income +40":[44,44,"+40 gold a turn"],"Income +30":[38,38,"+30 gold a turn"],"Unit Life +3":[45,45,"+3 Life, but only for units produced in your capital"],"Unit Life +2":[38,38,"+2 Life, but only for units produced in your capital"],"Quests":[40,40,"Lets you take quests"],"Maximum Mana":[28,5,"A bigger mana store, which rarely limits you"],"Hero Cost -20%":[28,28,"Heroes cost 20% less"],"Hero Cost -15%":[25,25,"Heroes cost 15% less"],"Gold per defending unit +20":[14,14,"20 gold per defending unit after a battle at one of your cities"],"Tower Damage +1":[10,10,"+1 Tower Damage in your capital only"],"Tower Life":[10,10,"More Tower Life in your capital only"]}}};
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const dot = i => `<span class="sph" style="background:var(--s${i})"></span>`;
+
+// A build is only choices: name, class, race and the ordered picks ("s15" = skill 15, "b13" = building slot 13).
+const EXAMPLE = { name: 'Example: Conjuror', cls: 26, race: 6,
+  picks: ['b13', 'b14', 's1', 's1', 's1', 's1', 's1', 's13', 's13', 's13', 'b16', 'b19'] };
+const S = { ...EXAMPLE, picks: D.rec.builds[EXAMPLE.cls].picks.slice(0, 19), view: null, ret: [null, null, null] };
+
+const cls = () => D.classes[S.cls];
+const tree = c => D.buildings[c.major];
+const skill = id => D.skills[id];
+
+function startState(c) {
+  return { skills: { ...c.start }, built: new Set(tree(c).filter(b => b.start).map(b => b.slot)) };
+}
+function check(c, st, p) {
+  const n = +p.slice(1);
+  if (p[0] === 's') {
+    if (!c.skills.includes(n)) return `${skill(n).name} is not a ${c.name} skill`;
+    return st.skills[n] >= c.max[n] ? `${skill(n).name} is already at its cap of +${c.max[n]}` : '';
+  }
+  const b = tree(c)[n];
+  if (!b) return 'That building is not in this tree';
+  if (st.built.has(n)) return `${b.name} is already built`;
+  return b.req != null && !st.built.has(b.req) ? `Needs ${tree(c)[b.req].name} first` : '';
+}
+function apply(st, p) {
+  const n = +p.slice(1);
+  if (p[0] === 's') st.skills[n]++; else st.built.add(n);
+}
+// Walk the picks in order. Returns a row per pick and the state after the first k picks.
+function walk(k = S.picks.length) {
+  const c = cls(), st = startState(c), rows = [];
+  let at = null;
+  S.picks.forEach((p, i) => {
+    if (i === k) at = { skills: { ...st.skills }, built: new Set(st.built) };
+    const err = check(c, st, p), n = +p.slice(1);
+    if (!err) apply(st, p);
+    const text = p[0] === 's' ? `${skill(n).name} +${st.skills[n] ?? ''}` : (tree(c)[n] ? tree(c)[n].name : 'Unknown building');
+    const v = err ? null : valOf(c, p, st.skills[n]);
+    rows.push({ p, err, text, sub: v ? v[1] : '', v });
+  });
+  return { rows, st: at || st };
+}
+const maxPicks = c => c.skills.reduce((t, id) => t + c.max[id] - c.start[id], 0) + tree(c).filter(b => !b.start).length;
+
+// ---- skill effects -------------------------------------------------------------------------
+const FX = {
+  allyChancePct: ['Ally offer chance', '+', '%'], allyDiscountPct: ['Ally cost', '−', '%'],
+  summonCombat: ['Summoned units: Combat', '+', ''], summonLife: ['Summoned units: Life', '+', ''],
+  summonExtraLevels: ['Summoned units: extra levels', '+', ''],
+  heroChancePct: ['Hero offer chance', '+', '%'], heroDiscountPct: ['Hero cost', '−', '%'],
+  incomePct: ['Income', '+', '%'], itemOfferPct: ['Item offer chance', '+', '%'], itemPriceCutPct: ['Item prices', '−', '%'],
+  unitLifeInCity: ['Unit Life when defending a city', '+', ''], towerDamage: ['Tower Damage', '+', ''],
+  magicResistPct: ['Magic resistance', '+', '%'], suppressEnemySpellPctPerUnit: ['Chance per unit to stop an enemy spell', '', '%'],
+  enemyMorale: ['Enemy Morale', '', ''], enemyMoraleFloor: ['Can push enemy Morale down to', '', ''],
+  moveBonus: ['Movement', '+', ''], unitLifeWhenAttacking: ['Unit Life when attacking', '+', ''], siegePct: ['Siege', '+', '%'],
+  stackXpPct: ['Battle XP', '+', '%'], newUnitStartXp: ['New units start with XP', '', ''], morale: ['Morale', '+', ''],
+  fortifyDiscountPct: ['Fortify cost', '−', '%'], towerLife: ['Tower Life', '+', ''],
+  startManaBonus: ['Starting mana', '+', ''], maxManaBonus: ['Maximum mana', '+', ''], manaRegenBonus: ['Mana each turn', '+', ''],
+};
+// ---- pick values (from builds.py) -------------------------------------------------------
+function roleOf(c, id) {
+  const s = skill(id);
+  if (s.sphere == null) return s.name;
+  return c.major === s.sphere && c.minor === s.sphere ? 'magic-same' : c.major === s.sphere ? 'magic-major' : 'magic-minor';
+}
+function valOf(c, p, levelAfter) {
+  const n = +p.slice(1), R = D.rec;
+  if (p[0] === 's') { const t = R.skillVal[roleOf(c, n)]; return t[levelAfter] || (t.odd && levelAfter % 2 ? t.odd : t['*']); }
+  const e = tree(c)[n].effect, v = R.bldVal[e] || R.bldVal[e.replace(/\s\S+$/, '')];
+  return [c.id === 0 ? v[1] : v[0], v[2]];
+}
+const badge = v => v[0] >= 65 ? ' <em class="rate good">Strong</em>' : v[0] < D.rec.weak ? ' <em class="rate weak">Weak</em>' : '';
+function fxLines(id, L) {
+  const s = skill(id), out = [];
+  if (s.sphere != null) {
+    out.push(`Research turns off: common ${Math.floor(L / 3)}, rare ${Math.floor(L / 2)}, arcane ${L}`);
+    out.push(`Summons cast away from the capital cost up to ${L} less mana`);
+    return out;
+  }
+  for (const [k, v] of Object.entries(s.per || {})) {
+    if (FX[k] && Array.isArray(v) && L >= 1 && v[Math.min(L, v.length) - 1] !== 0) out.push(`${FX[k][0]} ${FX[k][1]}${v[Math.min(L, v.length) - 1]}${FX[k][2]}`);
+  }
+  if (s.per && s.per.siteUpgrades) {
+    for (const [lv, what] of Object.entries(s.per.siteUpgrades)) if (L >= +lv) out.push(`Can upgrade: ${what}`);
+  }
+  return out;
+}
+
+// ---- totals --------------------------------------------------------------------------------
+function buildingTotals(c, st) {
+  const sums = new Map();
+  for (const b of tree(c)) {
+    if (!st.built.has(b.slot)) continue;
+    const m = /^(.*?)\s*([+-]\d+)(%?)$/.exec(b.effect);
+    const key = m ? m[1] + '|' + m[3] : b.effect + '|';
+    sums.set(key, (sums.get(key) || 0) + (m ? +m[2] : 0));
+  }
+  return sums;
+}
+const bsum = (sums, name) => sums.get(name + '|') || 0;
+const lv = (st, name) => { const s = D.skills.find(x => x.name === name); return s && st.skills[s.id] != null ? st.skills[s.id] : 0; };
+
+function researchTurns(c, sphere, tier, L) {
+  const base = [5, 10, 20][tier], off = [Math.floor(L / 3), Math.floor(L / 2), L][tier];
+  const t = Math.max(2, base - (c.major === sphere ? 3 : 0) - off);
+  return tier === 2 && t < 5 ? (L < 13 ? 7 : L < 15 ? 6 : 5) : t; // the game's floor on arcane research
+}
+
+// ---- rendering -----------------------------------------------------------------------------
+function renderIdentity() {
+  const c = cls(), r = D.races[S.race];
+  $('raceinfo').innerHTML = `Beside ${r.nb.map(i => esc(D.races[i].name)).join(' and ')} on the race wheel, opposite
+    ${esc(D.races[r.opp].name)}. A stack of four or more gets +2 Morale if it is all one race, +1 if its races sit
+    side by side, and −1 if it mixes opposites. Its heroes roll one of: ${r.abil.map(esc).join(', ')}.`;
+  let h = '<thead><tr><th>Major ↓ &nbsp; Minor →</th>' + D.trees.map((t, i) => `<th>${dot(i)}${esc(t)}</th>`).join('') + '</tr></thead><tbody>';
+  D.trees.forEach((t, maj) => {
+    h += `<tr><th>${dot(maj)}${esc(t)}</th>`;
+    D.trees.forEach((_, min) => {
+      const k = D.classes[maj * 6 + min];
+      h += `<td><button type="button" data-act="class" data-id="${k.id}" aria-pressed="${k.id === S.cls}">${esc(k.name)}</button></td>`;
+    });
+    h += '</tr>';
+  });
+  $('matrix').innerHTML = h + '</tbody>';
+  const names = c.skills.map(id => `${esc(skill(id).name)} (starts +${c.start[id]}, cap +${c.max[id]})`).join(', ');
+  $('classline').innerHTML = `<b>${esc(c.name)}</b>: ${esc(D.trees[c.major])} major, ${esc(D.trees[c.minor])} minor.
+    Skills: ${names}. Builds from the ${esc(D.trees[c.major])} tree. Picks run out at level ${maxPicks(c) + 1}.
+    <br>Spell score ${D.rec.spell[c.id].score} of 100. With picks and spells together this class ranks ${D.rec.spell[c.id].rank} of 36.
+    Its best spells: ${esc(D.rec.spell[c.id].top.join(', '))}.`;
+}
+
+function renderNext(w) {
+  const c = cls(), st = walk().st, n = S.picks.length;
+  if (n >= maxPicks(c)) { $('next').innerHTML = '<p class="hint">Nothing is left to buy. This Warlord has every skill point and building.</p>'; return; }
+  let h = `<p class="hint">Level ${n + 2} pick. Choose a skill point or a building.</p><p class="tag">Skills</p><div class="picks">`;
+  for (const id of c.skills) {
+    const L = st.skills[id], cap = L >= c.max[id];
+    const v = cap ? null : valOf(c, 's' + id, L + 1);
+    h += `<button type="button" class="pick" data-act="add" data-p="s${id}" ${cap ? 'disabled' : ''}>
+      <b>${esc(skill(id).name)} +${L}${cap ? '' : ' → +' + (L + 1)}${v ? badge(v) : ''}</b>
+      <small>${v ? esc(v[1]) : 'At its cap'}</small></button>`;
+  }
+  h += `</div><p class="tag">${esc(D.trees[c.major])} capital buildings</p><div class="bgrid">`;
+  for (const b of tree(c)) {
+    const at = S.picks.indexOf('b' + b.slot);
+    const built = st.built.has(b.slot), locked = !built && b.req != null && !st.built.has(b.req);
+    const note = b.start ? 'Built at the start' : built ? `Picked at level ${at + 2}` : locked ? `Needs ${tree(c)[b.req].name}` : '';
+    const v = valOf(c, 'b' + b.slot);
+    h += `<button type="button" class="bld ${built ? 'built' : locked ? 'locked' : ''}" data-act="add" data-p="b${b.slot}"
+      ${built || locked ? 'disabled' : ''}><span>${esc(b.name)}${built ? '' : badge(v)}</span>
+      <small>${esc(b.effect + (note ? ' · ' + note : ''))}</small><small>${built ? '' : esc(v[1])}</small></button>`;
+  }
+  $('next').innerHTML = h + '</div>';
+}
+
+function renderOrder(w) {
+  const shown = S.view == null ? S.picks.length : S.view;
+  $('order').innerHTML = w.rows.length ? w.rows.map((r, i) => `<li class="${r.err ? 'err' : i >= shown ? 'off' : ''}">
+      <span class="lv">Lv ${i + 2}</span>
+      <span>${esc(r.text)}${r.v ? badge(r.v) : ''}<small>${esc(r.err || r.sub)}</small></span>
+      <span class="mini">
+        <button type="button" data-act="up" data-i="${i}" aria-label="Move ${esc(r.text)} earlier" ${i ? '' : 'disabled'}>↑</button>
+        <button type="button" data-act="down" data-i="${i}" aria-label="Move ${esc(r.text)} later" ${i < w.rows.length - 1 ? '' : 'disabled'}>↓</button>
+        <button type="button" data-act="del" data-i="${i}" aria-label="Remove ${esc(r.text)}">✕</button>
+      </span></li>`).join('') : '<li><span></span><span class="hint">No picks yet. This is a level 1 Warlord.</span><span></span></li>';
+}
+
+function renderSummary() {
+  const c = cls(), n = S.picks.length, k = S.view == null ? n : Math.min(S.view, n), st = walk(k).st;
+  const v = $('view'); v.max = n + 1; v.value = k + 1; $('viewlvl').textContent = k + 1;
+  const sums = buildingTotals(c, st);
+  const { morale, regen, maxMana, enemy } = nums(c, st);
+  const key = (num, label, how) => `<div class="key"><span>${label}</span><b>${num}</b><small>${how}</small></div>`;
+  $('keys').innerHTML =
+    key((k) * 10, 'Warlord XP needed', '10 XP a level') +
+    key('+' + morale, 'Your Morale', 'skill, buildings, +1 for your capital') +
+    key(enemy || '0', 'Enemy Morale', 'Chaos and buildings') +
+    key(regen, 'Mana each turn', 'base 1, Archmage, buildings') +
+    key(maxMana, 'Maximum mana', 'base 20, Archmage, buildings') +
+    key(maxPicks(c) - k, 'Picks left', `of ${maxPicks(c)} for a ${esc(c.name)}`);
+
+  $('skills').innerHTML = c.skills.map(id => {
+    const L = st.skills[id], s = skill(id);
+    return `<div class="skill"><div class="hd"><b>${esc(s.name)}</b><span>+${L} of ${c.max[id]}</span></div>
+      <div class="bar"><i style="width:${100 * L / c.max[id]}%"></i></div>
+      <ul>${fxLines(id, L).map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+      ${s.desc ? `<p class="hint">${esc(s.desc)}</p>` : ''}</div>`;
+  }).join('');
+
+  const list = [...sums].map(([key2, total]) => {
+    const [name, pct] = key2.split('|');
+    return `<li>${esc(name)} <b>${total ? (total > 0 ? '+' : '−') + Math.abs(total) + pct : ''}</b></li>`;
+  }).join('');
+  $('capital').innerHTML = `<p class="hint">${st.built.size} of ${tree(c).length} built. Unit Combat, Unit Life and Production
+    Time reach only units produced in your capital. Tower effects cover the capital only. Everything else works wherever
+    you are.</p><ul class="fx">${list}</ul>`;
+  renderMagic(c, st);
+  renderExtras();
+}
+
+function renderMagic(c, st) {
+  const tiers = ['Common', 'Rare', 'Arcane'], gate = st.skills[GATE] || 0;
+  const table = (sp, upTo) => `<details><summary>Show the spells</summary><div class="scroll"><table class="spells">
+    <tr><th>Spell</th><th>Tier</th><th>Mana</th><th>Rating</th><th>What it does</th></tr>${D.spells.filter(x => x.s === sp && x.l <= upTo).map(x => ({ x, r: rateOf(x, gate) })).sort((a, b) => b.r - a.r).map(({ x, r }) =>
+      `<tr><td>${esc(x.n)}</td><td>${tiers[x.l]}</td><td class="n">${x.c}${x.u ? ' +' + x.u + ' a turn' : ''}${x.x ? ' *' : ''}</td><td class="n">${r}${r >= 70 ? ' <em class="rate good">Strong</em>' : r < 35 ? ' <em class="rate weak">Weak</em>' : ''}</td><td>${esc(x.d)}${x.t ? ' (from the game text, not proven)' : ''}</td></tr>${summonCell(x, gate)}`).join('')}
+    </table></div><p>* costs more when cast away from your capital. Summon stats and summon ratings follow your Gate skill and change as you move the level slider.</p></details>`;
+  let h = '';
+  for (const sph of D.spheres) {
+    if (sph.classSphere == null) continue;
+    const isMajor = c.major === sph.classSphere, isMinor = c.minor === sph.classSphere;
+    if (!isMajor && !isMinor) continue;
+    const L = st.skills[sph.magicSkillId] || 0, top = isMajor ? 2 : 1;
+    const turns = tiers.slice(0, top + 1).map((t, i) => `${t.toLowerCase()} ${researchTurns(c, sph.classSphere, i, L)}`).join(', ');
+    h += `<div class="sphere"><b>${dot(sph.classSphere)}${esc(sph.name)}</b> (${isMajor ? 'major: common, rare and arcane' : 'minor: common and rare'})
+      <p class="hint">Turns to research one spell: ${turns}.</p>${table(sph.id, top)}</div>`;
+  }
+  const hero = D.spheres.find(x => x.classSphere == null);
+  h += `<div class="sphere"><b>${esc(hero.name)}</b> (open to every class${c.id === 0 ? '; unsure for a Warrior' : ''})
+    <p class="hint">3 turns each to research, 6 for Heroes Mount.</p>${table(hero.id, 2)}</div>`;
+  if (c.major === 0 && c.minor === 0) h = '<p class="hint">A Warrior has no magic sphere.</p>' + h;
+  $('magic').innerHTML = h;
+}
+
+// ---- build code, storage, actions ----------------------------------------------------------
+const enc = p => String.fromCharCode((p[0] === 's' ? 97 : 65) + +p.slice(1));
+const dec = ch => ch >= 'a' ? 's' + (ch.charCodeAt(0) - 97) : 'b' + (ch.charCodeAt(0) - 65);
+// The retinue rides after the picks: ~race-type-level for each slot, joined by _ (an empty slot is empty).
+const retCode = () => S.ret.some(Boolean) ? '~' + S.ret.map(r => r ? r.join('-') : '').join('_') : '';
+const toCode = () => `W4.${S.cls}.${S.race}.${S.picks.map(enc).join('')}${retCode()}.${encodeURIComponent(S.name)}`;
+function parseCode(text) {
+  const m = /^W4\.(\d+)\.(\d+)\.([a-qA-W]*)(?:~([\d_-]*))?\.(.*)$/.exec(text.trim());
+  if (!m || +m[1] > 35 || +m[2] > 9) return null;
+  const slots = (m[4] || '').split('_');
+  const ret = [0, 1, 2].map(i => {
+    const r = (slots[i] || '').split('-').map(Number);
+    return r.length === 3 && r[0] < 10 && r[1] < 6 && r[2] >= 1 ? [r[0], r[1], Math.min(r[2], 99)] : null;
+  });
+  let name = '';
+  try { name = decodeURIComponent(m[5]).slice(0, 31); } catch (e) { /* keep the empty name */ }
+  return { cls: +m[1], race: +m[2], picks: [...m[3]].map(dec), ret, name };
+}
+function fromCode(text) {
+  const b = parseCode(text);
+  if (b) Object.assign(S, b, { view: null });
+  return !!b;
+}
+function note(msg) { const n = $('notice'); n.textContent = msg; n.hidden = !msg; }
+
+function render() {
+  const w = walk();
+  renderIdentity(); renderNext(w); renderOrder(w); renderSummary();
+  $('code').value = toCode();
+  try { localStorage.setItem('w4plan', toCode()); } catch (e) { /* storage is optional */ }
+}
+
+function setClass(id) {
+  const before = S.picks.length;
+  S.cls = id;
+  const c = cls(), st = startState(c);
+  S.picks = S.picks.filter(p => { const ok = !check(c, st, p); if (ok) apply(st, p); return ok; });
+  S.view = null;
+  note(before > S.picks.length ? `${before - S.picks.length} picks did not fit a ${c.name} and were removed.` : '');
+}
+function openPremade(p) {
+  const c = D.classes[p.cls], st = startState(c);
+  S.ret = [0, 1, 2].map(i => (p.ret && p.ret[i]) ? [...p.ret[i]] : null);
+  S.retx = p.retx || [null, null, null];
+  S.name = p.name; S.cls = p.cls; S.race = p.race; S.view = null; S.picks = [];
+  let todo = p.buildings.filter(s => !st.built.has(s)).map(s => 'b' + s), moved = true;
+  for (const id of c.skills) for (let j = c.start[id]; j < (p.skills[id] || 0); j++) todo.push('s' + id);
+  while (todo.length && moved) {
+    moved = false;
+    todo = todo.filter(x => { if (check(c, st, x)) return true; apply(st, x); S.picks.push(x); moved = true; return false; });
+  }
+  note(`Opened ${p.name}, a level ${p.level} ${c.name}. The file holds what the Warlord has, not the order it was picked in, so the order is ours.`);
+}
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]');
+  if (!b) return;
+  const a = b.dataset.act, i = +b.dataset.i;
+  if (a === 'add') { S.picks.push(b.dataset.p); S.view = null; note(''); }
+  else if (a === 'del') { S.picks.splice(i, 1); S.view = null; }
+  else if (a === 'up' && i > 0) [S.picks[i - 1], S.picks[i]] = [S.picks[i], S.picks[i - 1]];
+  else if (a === 'down' && i < S.picks.length - 1) [S.picks[i + 1], S.picks[i]] = [S.picks[i], S.picks[i + 1]];
+  else if (a === 'clear') { S.picks = []; S.view = null; note(''); }
+  else if (a === 'class') setClass(+b.dataset.id);
+  else if (a === 'rec') {
+    S.picks = recPicks().slice(0, +b.dataset.n); S.view = null;
+    note(`Opened the recommended ${STYLE_NAMES[$('style').value]} ${cls().name} build to level ${S.picks.length + 1}.`);
+  }
+  else if (a === 'premade') { openPremade(D.premades[+$('premade').value]); $('wl-name').value = S.name; $('wl-race').value = S.race; }
+  else if (a === 'load') {
+    const ok = fromCode($('code').value);
+    $('codemsg').textContent = ok ? 'Loaded.' : 'That is not a build code.';
+    if (ok) { $('wl-name').value = S.name; $('wl-race').value = S.race; note(''); } else return;
+  } else if (a === 'copy') {
+    const done = () => { $('codemsg').textContent = 'Copied.'; };
+    const fallback = () => { $('code').select(); $('codemsg').textContent = 'Select the code and copy it.'; };
+    if (navigator.clipboard) navigator.clipboard.writeText(toCode()).then(done, fallback); else fallback();
+    return;
+  }
+  render();
+});
+$('view').addEventListener('input', e => { S.view = +e.target.value - 1; renderOrder(walk()); renderSummary(); });
+$('wl-name').addEventListener('input', e => { S.name = e.target.value; $('code').value = toCode(); });
+$('wl-race').addEventListener('change', e => { S.race = +e.target.value; render(); });
+
+function boot() {
+  $('wl-race').innerHTML = D.wheel.map(i => `<option value="${i}">${esc(D.races[i].name)}</option>`).join('');
+  $('premade').innerHTML = D.premades.map((p, i) =>
+    `<option value="${i}">${esc(p.name)} · level ${p.level} ${esc(D.classes[p.cls].name)}</option>`).join('');
+  try { const saved = localStorage.getItem('w4plan'); if (saved) fromCode(saved); } catch (e) { /* storage is optional */ }
+  $('wl-name').value = S.name; $('wl-race').value = S.race;
+  render();
+}
+// ---- second half: play styles, retinue, what you will face, compare, open a Warlord file -------------
+const STYLE_NAMES = { balanced: 'balanced', caster: 'spellcaster', war: 'army', economy: 'economy' };
+function recPicks() {
+  const s = $('style').value;
+  return s === 'balanced' ? D.rec.builds[S.cls].picks : [...D.rec.styles[s][S.cls]].map(dec);
+}
+const viewK = () => S.view == null ? S.picks.length : Math.min(S.view, S.picks.length);
+
+// The state of any build after its first k picks. Picks that break a rule are skipped.
+function stateOf(b, k) {
+  const c = D.classes[b.cls], st = startState(c);
+  b.picks.slice(0, k).forEach(p => { if (!check(c, st, p)) apply(st, p); });
+  return st;
+}
+function nums(c, st) {
+  const sums = buildingTotals(c, st);
+  const of = (name, key) => {
+    const L = lv(st, name), a = D.skills.find(x => x.name === name).per;
+    return L < 1 || !a || !Array.isArray(a[key]) ? 0 : a[key][Math.min(L, a[key].length) - 1];
+  };
+  return {
+    morale: lv(st, 'Morale') + bsum(sums, 'Morale') + 1,
+    enemy: of('Chaos', 'enemyMorale') + bsum(sums, 'Enemy Morale'),
+    regen: 1 + of('Archmage', 'manaRegenBonus') + bsum(sums, 'Mana Regeneration'),
+    maxMana: 20 + lv(st, 'Archmage') + bsum(sums, 'Maximum Mana'),
+    move: of('Crusader', 'moveBonus') + bsum(sums, 'Unit Movement'),
+    income: bsum(sums, 'Income'),
+  };
+}
+
+// ---- retinue -----------------------------------------------------------------------------------
+const TIER = [1, 1, 2, 2, 3, 4]; // added to the joining turn, by unit type; a hero is 4
+const joins = r => Math.floor((r[2] + 1) / 2) + TIER[r[1]];
+S.retx = [null, null, null]; // details read from a Warlord file; used only while the slot still holds that unit
+const ITEM_SLOT = ['Head', 'Weapon', 'Armor', 'Accessory'], ITEM_TIER = ['minor', 'major', 'artifact'];
+const abName = id => D.abn[id] || 'ability ' + id;
+function retDetail(r, i) {
+  const u = D.units[r[0]][r[1]], x = S.retx[i], hero = r[1] === 5, name = D.races[r[0]].units[r[1]];
+  if (!x || x.k !== r.join('-')) {
+    let h = `A level 1 ${esc(name)} has Combat ${u[0]}, Life ${u[1]}${u[3] ? ', ' + abName(u[3]) + ' ' + u[4] : ''}.`;
+    if (u[5]) h += ` It can learn ${esc(abName(u[5]))} ${u[6]} from level ${Math.max(2, u[7])}.`;
+    if (hero) h += ' A hero also has one ability from its race.';
+    if (r[2] > 1) h += ` By level ${r[2]} it has had ${r[2] - 1} level-ups.`;
+    return h + ` Upkeep ${u[2]} gold a turn.`;
+  }
+  const own = x.ab.filter(a => a[0] && a[1]), its = x.items.map((id, s) => [s, D.items[id]]).filter(p => p[1]);
+  let h = `<b>${esc(x.name || name)}</b>: Combat ${x.combat}, Life ${x.life}` +
+    own.map(a => `, ${esc(abName(a[0]))} ${a[1]}`).join('') + `. ${x.xp} XP.`;
+  if (its.length) {
+    h += '<br>Items: ' + its.map(([s, it]) => `${ITEM_SLOT[s]}: ${esc(it[0])} (${esc(abName(it[3]))} +${it[4]}, ${ITEM_TIER[it[1]]})`).join('; ') + '.';
+    if (!hero) h += ' Items do nothing on a unit that is not a hero.';
+  } else if (hero) h += ' No items.';
+  return h;
+}
+function renderRetinue() {
+  $('retinue').innerHTML = S.ret.map((r, i) => {
+    const races = D.wheel.map(id => `<option value="${id}" ${r && r[0] === id ? 'selected' : ''}>${esc(D.races[id].name)}</option>`).join('');
+    const units = r ? D.races[r[0]].units.map((u, t) => `<option value="${t}" ${r[1] === t ? 'selected' : ''}>${esc(u)}</option>`).join('') : '';
+    return `<div class="ret"><span class="tag">Slot ${i + 1}</span>
+      <select data-ret="${i}" data-f="0" aria-label="Slot ${i + 1} race"><option value="">Empty</option>${races}</select>
+      <select data-ret="${i}" data-f="1" aria-label="Slot ${i + 1} unit" ${r ? '' : 'disabled'}>${units}</select>
+      <input type="number" min="1" max="99" data-ret="${i}" data-f="2" aria-label="Slot ${i + 1} unit level" value="${r ? r[2] : ''}" ${r ? '' : 'disabled'}>
+      <span class="when">${r ? 'Level ' + r[2] + ', joins on turn ' + joins(r) + '.<br>' + retDetail(r, i) : ''}</span></div>`;
+  }).join('');
+}
+function setRetinue(el) {
+  const i = +el.dataset.ret, f = +el.dataset.f, v = el.value;
+  if (f === 0) S.ret[i] = v === '' ? null : [+v, S.ret[i] ? S.ret[i][1] : 5, S.ret[i] ? S.ret[i][2] : 1];
+  else if (S.ret[i]) S.ret[i][f] = f === 2 ? Math.max(1, Math.min(99, Math.floor(+v) || 1)) : +v;
+  render();
+}
+
+// ---- what you will face (difficulty.md: AI Warlord and retinue generation) ---------------------------
+function renderFaced() {
+  const H = viewK() + 1, q = Math.floor(H / 4), lo = Math.max(3, H - q), hi = Math.max(3, H + q);
+  const units = S.ret.filter(Boolean).map(r => r[2]);
+  const A = Math.max(3, units.length ? Math.floor(units.reduce((a, b) => a + b, 0) / units.length) : 0);
+  const M = Math.max(3, ...units), uber = Math.max(10, M + 1);
+  const rows = [['Knight', -1, -1, 49], ['Prince', 1, 3, 64], ['King', 1, 7, 74], ['Emperor', 1, 11, 100]].map(([name, a, b, hero]) =>
+    `<tr><td>${name}</td><td class="n">${lo + a === hi + b ? lo + a : (lo + a) + ' to ' + (hi + b)}</td><td class="n">${hero}%</td></tr>`).join('');
+  $('faced').innerHTML = `<p class="hint">Computer Warlords are built from your level, so levelling up does not put you
+    ahead of them. Your edge is a planned build: many of their picks are random. With several human players the game
+    uses the average of their levels.</p>
+    <div class="scroll"><table class="spells"><tr><th>Difficulty</th><th>Their Warlord level, with yours at ${H}</th>
+    <th>Chance each of their retinue slots is a hero</th></tr>${rows}</table></div>
+    <ul class="plain">
+      <li>Their ordinary retinue units are level ${A === M ? A : A + ' to ' + M}, set by your retinue's average and
+        best unit level${units.length ? '' : ' (3 when you have none)'}. Now and then one is up to 3 levels higher.</li>
+      <li>Their ordinary heroes are always level 8, carry no items and join on turn 8.</li>
+      <li>Emperor with Uber Retinue: three heroes at level ${uber}, joining on turn ${Math.floor((uber + 1) / 2) + 4}.
+        Their items get better as your own retinue carries better items.</li>
+    </ul>`;
+}
+
+// ---- compare with another build ------------------------------------------------------------
+function renderCompare() {
+  const text = $('other').value.trim(), box = $('compare');
+  if (!text) { box.innerHTML = '<p class="hint">Paste a build code above to set it beside your build, level for level.</p>'; return; }
+  const o = parseCode(text);
+  if (!o) { box.innerHTML = '<p class="hint">That is not a build code.</p>'; return; }
+  const k = viewK(), ko = Math.min(k, o.picks.length);
+  const side = (b, kk) => { const c = D.classes[b.cls], st = stateOf(b, kk); return { c, st, n: nums(c, st), sp: D.rec.spell[b.cls] }; };
+  const a = side(S, k), b = side(o, ko);
+  // dir: 1 higher is better, -1 lower is better, 0 no winner
+  const row = (label, x, y, dir = 1, show = v => v) => {
+    const win = dir && x !== y ? ((x > y) === (dir > 0) ? 1 : 2) : 0;
+    return `<tr><td>${label}</td><td class="n">${win === 1 ? '<b>' + show(x) + '</b>' : show(x)}</td><td class="n">${win === 2 ? '<b>' + show(y) + '</b>' : show(y)}</td></tr>`;
+  };
+  const plus = v => (v > 0 ? '+' : '') + v;
+  let h = `<tr><th></th><th>${esc(S.name || 'Your build')}</th><th>${esc(o.name || 'Other build')}</th></tr>` +
+    row('Class', esc(a.c.name), esc(b.c.name), 0) +
+    row('Level shown', k + 1, ko + 1, 0) +
+    row('Class rank, of 36', a.sp.rank, b.sp.rank, -1) +
+    row('Spell score', a.sp.score, b.sp.score) +
+    row('Your Morale', a.n.morale, b.n.morale, 1, plus) +
+    row('Enemy Morale', a.n.enemy, b.n.enemy, -1) +
+    row('Mana each turn', a.n.regen, b.n.regen) +
+    row('Maximum mana', a.n.maxMana, b.n.maxMana) +
+    row('Movement', a.n.move, b.n.move, 1, plus) +
+    row('Gold a turn from buildings', a.n.income, b.n.income, 1, plus) +
+    row('Capital buildings', a.st.built.size, b.st.built.size);
+  for (const s of D.skills) {
+    const x = a.st.skills[s.id], y = b.st.skills[s.id];
+    if (x == null && y == null) continue;
+    h += row(esc(s.name), x == null ? -1 : x, y == null ? -1 : y, 1, v => v < 0 ? 'none' : '+' + v);
+  }
+  box.innerHTML = `<div class="scroll"><table class="spells cmp">${h}</table></div>
+    <p class="hint">Both builds are shown at the level on the slider${ko < k ? `. The other build stops at level ${ko + 1}` : ''}.
+    The better number in each row is in bold.</p>
+    <div class="btnrow"><button type="button" class="ghost" data-act="swap">Open the other build, keep mine to compare</button></div>`;
+}
+// ---- summon stats by Gate skill (summons.json, rebuilt from the game's summon builder) -------------
+const GATE = D.skills.find(s => s.name === 'Gate').id;
+function summonCell(x, gate) {
+  if (!x.g) return '';
+  let rows = '', from = 0;
+  for (let i = 1; i <= 11; i++) {
+    if (i < 11 && x.g[i] === x.g[from]) continue;
+    const label = from === i - 1 ? '+' + from : `+${from} to +${i - 1}`;
+    rows += `<tr class="${gate >= from && gate < i ? 'now' : ''}"><td class="n">${label}</td><td>${esc(x.g[from])}</td></tr>`;
+    from = i;
+  }
+  return `<tr class="sumrow"><td colspan="5"><div class="summon">With your Gate +${gate}: <b>${esc(x.g[gate])}</b>
+    <details><summary>Every Gate level</summary><table class="gates"><tr><th>Gate</th><th>You get</th></tr>${rows}</table></details></div></td></tr>`;
+}
+
+// A summon's rating is set for Gate +6. It is scaled by what arrives at your Gate: units x Combat x Life.
+const sumPower = s => [...s.matchAll(/(\d+) [^:;]*: Combat (\d+), Life (\d+)/g)].reduce((a, m) => a + m[1] * m[2] * m[3], 0);
+const rateOf = (x, gate) => !x.g ? x.r : Math.min(100, Math.round(x.r * sumPower(x.g[gate]) / sumPower(x.g[6])));
+
+// ---- levelling forecast (xp_merchant_coop.md: Warlord XP at the end of a game, 0x50cac0) -------------
+function renderForecast() {
+  const d = +$('fc-d').value, en = +$('fc-e').value, al = +$('fc-a').value;
+  const turns = Math.max(1, Math.floor(+$('fc-t').value) || 1), cur = viewK() + 1;
+  const goal = Math.max(2, Math.floor(+$('fc-l').value) || 30);
+  const E = 3 + en * [1, 2, 3, 4][d], A = al * [1, 1, 2, 3][d];
+  const full = Math.max(1, 8 + Math.floor(E / 2) + Math.floor(A / 2)), cap = Math.floor(turns / 3);
+  const win = Math.min(full, cap), loss = Math.min(4, cap), need = Math.max(0, (goal - cur) * 10);
+  const games = x => x > 0 ? Math.ceil(need / x) : 'never';
+  $('forecast').innerHTML = `<ul class="plain">
+    <li>A win pays <b>${win} XP</b>${win < full ? `: the game is worth ${full}, but a game of ${turns} turns pays at most ${cap}.
+      It needs to last ${full * 3} turns to pay in full` : ` (the full award; reached from turn ${full * 3})`}. A loss pays ${loss}.</li>
+    <li>${need ? `From level ${cur} to level ${goal} is ${need} XP: <b>${games(win)} wins</b>${win > 0 ? `, about ${games(win) * turns} turns of play` : ''}.`
+      : `You are already level ${goal} or higher at this point on the slider.`}</li>
+    <li>The award never passes one XP for every 3 turns played. Uber Retinue pays the same as Emperor.
+      Computer allies add a little XP rather than taking it away.</li></ul>`;
+}
+
+// ---- offers each turn (dragonliches.md: purchase events at the start of a turn) -----------------------
+function renderOffers() {
+  const st = stateOf(S, viewK()), fame = lv(st, 'Fame'), glory = lv(st, 'Glory'), mer = lv(st, 'Merchant');
+  const pct = v => Math.max(0, Math.min(100, v)) + '%';
+  $('offers').innerHTML = `<div class="scroll"><table class="spells">
+    <tr><th>Offer</th><th>Chance each turn</th><th>Price</th></tr>
+    <tr><td>Hero</td><td class="n">${pct(20 + 4 * glory)} with no hero, 1% less for each hero you own</td><td class="n">${glory ? '-' + 5 * glory + '%' : 'full'}</td></tr>
+    <tr><td>Allied units</td><td class="n">${pct(20 + 4 * fame)}, never on turn 1</td><td class="n">${fame ? '-' + 5 * fame + '%' : 'full'}</td></tr>
+    <tr><td>Merchant item</td><td class="n">${pct(16 + 3 * mer)} with 1,000 gold, ${pct(20 + 3 * mer)} with 5,000</td><td class="n">${mer ? '-' + 2 * mer + '%' : 'full'}</td></tr>
+    </table></div>
+    <ul class="plain">
+      <li>Only one of these can happen in a turn. The game checks a retinue arrival first, then the hero, then allies,
+        then the merchant, and stops at the first that comes up.</li>
+      <li>Hero: certain on turn 1 if you have none, and 20% more on turns 2 to 5 while you still have none.
+        Each Inn you hold adds 5%.</li>
+      <li>Allies: you get no offer if you cannot pay for it. 4 offers in 10 are top units.</li>
+      <li>Merchant: needs a hero and at least 500 gold. Every 1,000 gold you hold adds 1%.</li>
+      <li>Numbers follow Glory +${glory}, Fame +${fame} and Merchant +${mer} at the level on the slider. Capital buildings are not counted.</li>
+    </ul>`;
+}
+
+function renderExtras() { renderRetinue(); renderFaced(); renderForecast(); renderOffers(); renderCompare(); }
+
+// ---- open a Warlord file (.war): every byte is flipped; premade files carry a 12-byte header ------
+function readWar(buf) {
+  const raw = new Uint8Array(buf);
+  if (raw.length !== 692 && raw.length !== 684) return null;
+  const h = raw.length === 692 ? 12 : 0, r = raw.slice(h, h + 0x2a8).map(x => x ^ 0xff), dv = new DataView(r.buffer);
+  const d = o => dv.getInt32(o, true);
+  let name = '';
+  for (let i = 0; i < 32 && r[i]; i++) name += String.fromCharCode(r[i]);
+  const major = d(0x44), minor = d(0x48), race = d(0x4c);
+  if (major < 0 || major > 5 || minor < 0 || minor > 5 || race < 0 || race > 9) return null;
+  const skills = {}, buildings = [], ret = [], retx = [];
+  for (let i = 0; i < 17; i++) skills[i] = d(0x68 + 4 * i);
+  for (let s = 0; s < 23; s++) if (d(0xac + 4 * s) === 1) buildings.push(s);
+  for (let k = 0; k < 3; k++) {
+    const q = 0x1f4 + k * 0x38, level = dv.getUint16(q + 0x0e, true);
+    const one = level >= 1 && r[q] < 10 && r[q + 1] < 6 ? [r[q], r[q + 1], Math.min(level, 99)] : null;
+    let uname = '';
+    for (let j = 0; j < 32 && r[q + 0x10 + j]; j++) uname += String.fromCharCode(r[q + 0x10 + j]);
+    ret.push(one);
+    retx.push(one && { k: one.join('-'), name: uname, life: r[q + 2], combat: r[q + 3], xp: dv.getUint16(q + 0x0c, true),
+      ab: [[r[q + 7], r[q + 8]], [r[q + 9], r[q + 10]]], items: [...r.slice(q + 0x30, q + 0x34)] });
+  }
+  return { name, cls: major * 6 + minor, race, level: d(0x58), skills, buildings, ret, retx };
+}
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-act="swap"]');
+  if (!b) return;
+  const mine = toCode();
+  if (fromCode($('other').value)) { $('other').value = mine; $('wl-name').value = S.name; $('wl-race').value = S.race; note(''); render(); }
+});
+$('retinue').addEventListener('change', e => { if (e.target.dataset.ret != null) setRetinue(e.target); });
+$('other').addEventListener('input', renderCompare);
+$('fc').addEventListener('input', renderForecast);
+$('warfile').addEventListener('change', e => {
+  const f = e.target.files && e.target.files[0], msg = $('warmsg');
+  if (!f) return;
+  const fr = new FileReader();
+  fr.onload = () => {
+    const p = readWar(fr.result);
+    if (!p) { msg.textContent = 'That is not a Warlords IV Warlord file.'; return; }
+    openPremade(p);
+    const spent = S.picks.length;
+    msg.textContent = `Opened ${p.name}.` + (spent !== p.level - 1 ? ` The file says level ${p.level}, but it holds ${spent} picks.` : '');
+    $('wl-name').value = S.name; $('wl-race').value = S.race;
+    render();
+  };
+  fr.readAsArrayBuffer(f);
+});
+
+boot();
+
+</script>
+</html>
